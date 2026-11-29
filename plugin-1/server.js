@@ -1355,7 +1355,7 @@ const HTML_PAGE = `<!DOCTYPE html>
         ':where(.fsf) *{box-sizing:border-box}:where(.fsf) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit}:where(.fsf) a{color:inherit;text-decoration:none}' +
         '.fsf-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
         '.fsf-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:clamp(5rem,13cqw,11rem) 4cqw clamp(4rem,9cqw,8rem)}' +
-        '.fsf-cluster{position:relative;display:flex;flex-direction:column;align-items:center;font-size:min(8.2cqw,8.75rem);line-height:1}' +
+        '.fsf-cluster{position:relative;display:flex;flex-direction:column;align-items:center;font-size:min(16.4cqw,17.5rem);line-height:1}' +
         '.fsf-head{position:relative;z-index:2;display:flex;align-items:baseline;margin:0;white-space:nowrap;font-family:var(--display);font-size:1em;font-weight:700;letter-spacing:-.02em;line-height:1}' +
         '.fsf-line{display:inline-block}.fsf-ch{display:inline-block;transition:translate .45s ' + EASE_BOUNCE + ',rotate .45s ' + EASE_BOUNCE + '}.fsf-ch:hover{translate:0 -.07em;rotate:-4deg}' +
         '.fsf-script{position:relative;display:inline-block;height:1em;margin-left:.08em;transition:width .7s ' + EASE_OUT + ';cursor:pointer;letter-spacing:0;border-radius:.12em;user-select:none}' +
