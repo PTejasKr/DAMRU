@@ -204,11 +204,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="Output JSON instead of table")
     parser.add_argument("--serve", action="store_true", help="Run persistent local Flagsmith-compatible API server")
     parser.add_argument("--port", type=int, default=8000, help="Port for --serve mode (default: 8000)")
+    parser.add_argument("--mock", action="store_true", help="Use the built-in mock Flagsmith API (offline demo only)")
     args = parser.parse_args(argv)
 
     if args.serve:
-        server, port, _ = start_local_mock_server(args.port, args.admin_token or None)
-        server.shutdown()
         server, port, _ = start_local_mock_server(args.port, args.admin_token or None)
         print(f"Damru Flagsmith Local API running at http://127.0.0.1:{port}", flush=True)
         try:
@@ -221,6 +220,9 @@ def main(argv: list[str] | None = None) -> int:
     mock_server = None
     url = args.url
     admin_token = args.admin_token
+    if not url and not args.mock:
+        print("error: no Flagsmith URL. Set --url or FLAGSMITH_API_URL, or pass --mock for the offline demo.", file=sys.stderr)
+        return 2
     if not url:
         mock_server, port, generated_token = start_local_mock_server(0, admin_token or None)
         url = f"http://127.0.0.1:{port}"

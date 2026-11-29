@@ -1925,6 +1925,13 @@ function createServer(client = new FlagsmithExperimentClient()) {
 }
 
 if (require.main === module) {
+  if (!process.env.FLAGSMITH_ENV_KEY && process.env.FLAGSMITH_REQUIRE_KEY === '1') {
+    console.error('error: FLAGSMITH_REQUIRE_KEY=1 but FLAGSMITH_ENV_KEY is not set. Refusing to run in local fallback mode.');
+    process.exit(2);
+  }
+  if (!process.env.FLAGSMITH_ENV_KEY) {
+    console.warn('warning: FLAGSMITH_ENV_KEY is not set. Running the local experiment engine, not Flagsmith.');
+  }
   const port = Number(process.env.PORT || 3001);
   const server = createServer();
   server.listen(port, () => {

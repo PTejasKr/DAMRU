@@ -1,0 +1,49 @@
+name: damru Rust CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "damru/**"
+      - ".github/workflows/damru-ci.yml"
+  pull_request:
+    paths:
+      - "damru/**"
+
+jobs:
+  rust:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: damru
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo fmt --check
+      - run: cargo clippy -- -D warnings
+      - run: cargo test
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Dependency audit
+        working-directory: damru
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
+      - name: Licence and source policy
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: damru/Cargo.toml
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

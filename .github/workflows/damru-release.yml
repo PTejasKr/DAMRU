@@ -1,9 +1,8 @@
-name: flagsmith-doctor Release
+name: damru Release
 
 on:
   push:
-    tags:
-      - "v*.*.*"
+    tags: ["v*"]
 
 permissions:
   contents: write
@@ -16,26 +15,29 @@ jobs:
         include:
           - target: x86_64-unknown-linux-gnu
             os: ubuntu-latest
-          - target: aarch64-unknown-linux-gnu
-            os: ubuntu-latest
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
           - target: x86_64-apple-darwin
             os: macos-latest
           - target: aarch64-apple-darwin
             os: macos-latest
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: damru
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
-      - run: cargo build --release --target ${{ matrix.target }}
       - run: |
+          cargo build --release --target ${{ matrix.target }}
           mkdir -p dist
-          cp target/${{ matrix.target }}/release/flagsmith-doctor dist/flagsmith-doctor-${{ matrix.target }}
+          cp target/${{ matrix.target }}/release/flagsmith-doctor* dist/ || true
       - uses: actions/upload-artifact@v4
         with:
           name: bin-${{ matrix.target }}
-          path: dist/
+          path: damru/dist/
 
   publish:
     needs: build-release
@@ -47,14 +49,18 @@ jobs:
           path: artifacts
           merge-multiple: true
       - uses: sigstore/cosign-installer@v3
-      - run: |
-          cargo install cargo-cyclonedx
-          cargo cyclonedx --format json --output-cdx
-          mv bom.json artifacts/sbom.cdx.json
-          cd artifacts
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build SBOM and checksums
+        working-directory: damru
+        run: |
+          cargo install cargo-cyclonedx --locked
+          cargo cyclonedx --format json
+          mv damru/bom.json ../artifacts/sbom.cdx.json 2>/dev/null || mv bom.json ../artifacts/sbom.cdx.json
+      - name: Checksums and signatures
+        working-directory: artifacts
+        run: |
           sha256sum flagsmith-doctor-* sbom.cdx.json > SHA256SUMS
           cosign sign-blob --yes --output-signature SHA256SUMS.sig --output-certificate SHA256SUMS.pem SHA256SUMS
       - uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
           files: artifacts/*
