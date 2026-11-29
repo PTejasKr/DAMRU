@@ -1,5 +1,5 @@
-app = "damru-flagsmith-web"
-primary_region = "bom"
+app = "damru"
+primary_region = "sin"
 
 [build]
   dockerfile = "Dockerfile"
