@@ -5,7 +5,7 @@ async function main(): Promise<void> {
   const apiUrl = process.env.FLAGSMITH_API_URL || 'http://localhost:8000/api/v1';
   const apiToken = process.env.FLAGSMITH_API_TOKEN || '';
   const environmentKey = process.env.FLAGSMITH_ENV_KEY || '';
-  const projectId = Number(process.env.FLAGSMITH_PROJECT_ID || '1');
+  const projectId = process.env.FLAGSMITH_PROJECT_ID ? Number(process.env.FLAGSMITH_PROJECT_ID) : undefined;
   const allowRemote = process.argv.includes('--allow-remote');
 
   const result = await verifyFlagsmithEndToEnd({

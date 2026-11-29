@@ -1,6 +1,6 @@
 # Damru (`flagsmith-doctor`)
 
-[![CI](https://github.com/PTejasKr/DAMRU/actions/workflows/ci.yml/badge.svg)](https://github.com/PTejasKr/DAMRU/actions/workflows/ci.yml)
+[![CI](https://github.com/PTejasKr/DAMRU/actions/workflows/damru-ci.yml/badge.svg)](https://github.com/PTejasKr/DAMRU/actions/workflows/damru-ci.yml)
 
 **A standalone contributor-onboarding doctor for Flagsmith.** Checks a new contributor's machine in parallel, selects the smoothest Docker profile, orchestrates Flagsmith's existing Makefiles, and proves the local stack works end to end by creating, evaluating, and deleting a temporary feature flag.
 
@@ -67,5 +67,5 @@ Measured on the compiled `flagsmith-doctor` release binary (`x86_64-unknown-linu
 
 ## Release & Distribution Status
 
-- **Working today:** `cargo build --release`, `cargo test --all`, `ts-verify` (`npm test`), and CI workflow ([ci.yml](./.github/workflows/ci.yml)).
-- **Planned (configured, awaiting first signed `v*.*.*` tag):** [release.yml](./.github/workflows/release.yml) (4-target binaries, `SHA256SUMS`, `cosign`, CycloneDX SBOM) and [install.sh](./install.sh).
+- **Working today:** `cargo build --release`, `cargo test --all`, `ts-verify` (`npm test`), and CI workflow ([damru-ci.yml](../.github/workflows/damru-ci.yml)).
+- **Planned (configured, awaiting first signed `v*.*.*` tag):** [damru-release.yml](../.github/workflows/damru-release.yml) (4-target binaries, `SHA256SUMS`, `cosign`, CycloneDX SBOM) and [install.sh](./install.sh).

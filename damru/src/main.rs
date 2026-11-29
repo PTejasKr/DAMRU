@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
 use clap::{Parser, Subcommand, ValueEnum};
@@ -62,12 +62,73 @@ enum Commands {
     },
 }
 
-fn run_ts_verify(repo_root: &PathBuf) -> bool {
-    let cli = repo_root.join("ts-verify").join("dist").join("cli.js");
-    if !cli.exists() {
-        return false;
+fn find_ts_verify_dir(repo_root: &Path) -> Option<PathBuf> {
+    if let Ok(val) = std::env::var("FLAGSMITH_DOCTOR_TS_VERIFY") {
+        let p = PathBuf::from(val);
+        if p.exists() {
+            return Some(p);
+        }
     }
-    Command::new("node")
+    let candidates = [
+        repo_root.join("ts-verify"),
+        repo_root.join("damru").join("ts-verify"),
+        PathBuf::from("ts-verify"),
+        PathBuf::from("damru/ts-verify"),
+    ];
+    for c in &candidates {
+        if c.join("package.json").exists() {
+            return Some(c.clone());
+        }
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(parent) = exe.parent() {
+            let p1 = parent.join("ts-verify");
+            if p1.join("package.json").exists() {
+                return Some(p1);
+            }
+            if let Some(grand) = parent.parent() {
+                let p2 = grand.join("ts-verify");
+                if p2.join("package.json").exists() {
+                    return Some(p2);
+                }
+            }
+        }
+    }
+    None
+}
+
+fn run_ts_verify(repo_root: &Path) -> bool {
+    let verify_dir = match find_ts_verify_dir(repo_root) {
+        Some(d) => d,
+        None => {
+            eprintln!("TypeScript verifier directory (ts-verify) not found.");
+            return false;
+        }
+    };
+
+    let cli = verify_dir.join("dist").join("cli.js");
+    if !cli.exists() {
+        println!("Building TypeScript verifier...");
+        let npm = if cfg!(windows) { "npm.cmd" } else { "npm" };
+        let build_status = Command::new(npm)
+            .arg("run")
+            .arg("build")
+            .current_dir(&verify_dir)
+            .status();
+        match build_status {
+            Ok(s) if s.success() => {}
+            _ => {
+                eprintln!(
+                    "TypeScript verifier not built. Run 'npm --prefix {} run build'",
+                    verify_dir.display()
+                );
+                return false;
+            }
+        }
+    }
+
+    let node = if cfg!(windows) { "node.exe" } else { "node" };
+    Command::new(node)
         .arg(cli)
         .status()
         .map(|s| s.success())

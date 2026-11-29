@@ -46,7 +46,8 @@ const EMBED_HTML = `<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Damru</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     body { margin: 0; padding: 20px; background: #140f12; color: #fff4de; font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -99,7 +100,8 @@ const HTML_PAGE = `<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Damru</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
@@ -1639,6 +1641,27 @@ function createServer(client = new FlagsmithExperimentClient()) {
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
+
+    if (req.method === 'GET' && url.pathname === '/favicon.png') {
+      const iconPath = path.join(ASSETS_DIR, 'hero', 'icon.png');
+      fs.readFile(iconPath, (err, data) => {
+        if (err) {
+          res.writeHead(200, {
+            'Content-Type': 'image/svg+xml; charset=utf-8',
+            'X-Content-Type-Options': 'nosniff',
+            'Cache-Control': 'public, max-age=3600',
+          });
+          return res.end(FAVICON_SVG);
+        }
+        res.writeHead(200, {
+          'Content-Type': 'image/png',
+          'X-Content-Type-Options': 'nosniff',
+          'Cache-Control': 'public, max-age=3600',
+        });
+        res.end(data);
+      });
+      return;
+    }
 
     if (req.method === 'GET' && (url.pathname === '/favicon.svg' || url.pathname === '/favicon.ico')) {
       res.writeHead(200, {

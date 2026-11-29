@@ -67,6 +67,18 @@ test('HTTP server health, evaluate, track, simulate, and results endpoints work'
     assert.equal(verifyData.overall, 'ready');
     assert.ok(verifyData.flagName.startsWith('doctor-tmp-'));
     assert.equal(verifyData.verification.cleanup_confirmed, true);
+
+    const faviconRes = await fetch(`${baseUrl}/favicon.png`);
+    assert.equal(faviconRes.status, 200);
+    assert.equal(faviconRes.headers.get('content-type'), 'image/png');
+
+    const wallRes = await fetch(`${baseUrl}/assets/hero/hero-wallpaper.png`);
+    assert.equal(wallRes.status, 200);
+    assert.equal(wallRes.headers.get('content-type'), 'image/png');
+
+    const iconRes = await fetch(`${baseUrl}/assets/hero/icon.png`);
+    assert.equal(iconRes.status, 200);
+    assert.equal(iconRes.headers.get('content-type'), 'image/png');
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

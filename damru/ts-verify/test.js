@@ -15,6 +15,10 @@ function startMockFlagsmith({ failEval = false } = {}) {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ status: 'ok' }));
     }
+    if (req.method === 'GET' && url === '/api/v1/projects/') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify([{ id: 1, name: 'Default Project' }]));
+    }
     if (req.method === 'POST' && url === '/api/v1/projects/1/features/') {
       let body = '';
       req.on('data', (c) => (body += c));
@@ -148,4 +152,23 @@ test('SP-01 & SP-12: CLI subprocess never leaks token or env key in stdout/stder
   const combined = `${res.stdout}\n${res.stderr}`;
   assert.ok(!combined.includes(canaryToken), 'API token leaked to output');
   assert.ok(!combined.includes(canaryEnv), 'Env key leaked to output');
+});
+
+test('F6: discovers first project when projectId is omitted', async () => {
+  const { server, flags } = startMockFlagsmith();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  try {
+    const result = await verifyFlagsmithEndToEnd({
+      apiUrl: `http://127.0.0.1:${port}/api/v1`,
+      apiToken: 'test-token-secret',
+      environmentKey: 'test-env-key',
+    });
+    assert.equal(result.healthy, true);
+    assert.equal(result.deletedConfirmed, true);
+    assert.equal(flags.size, 0);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });

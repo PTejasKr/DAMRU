@@ -1,6 +1,6 @@
 # DAMRU
 
-[![CI](https://github.com/PTejasKr/DAMRU/actions/workflows/ci.yml/badge.svg)](https://github.com/PTejasKr/DAMRU/actions/workflows/ci.yml)
+[![CI](https://github.com/PTejasKr/DAMRU/actions/workflows/damru-ci.yml/badge.svg)](https://github.com/PTejasKr/DAMRU/actions/workflows/damru-ci.yml)
 [![Fly.io Deployment](https://img.shields.io/badge/Fly.io-damru.fly.dev-brightgreen)](https://damru.fly.dev/)
 
 **Primary Project:** [`damru/`](./damru) — a standalone Rust + TypeScript contributor-onboarding CLI and verifier for Flagsmith that checks prerequisites in parallel, selects the smoothest Docker Compose profile, orchestrates Flagsmith's Makefiles, and proves the local stack works end to end by creating, evaluating, and deleting a temporary flag.

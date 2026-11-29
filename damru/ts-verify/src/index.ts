@@ -66,7 +66,6 @@ export async function verifyFlagsmithEndToEnd(options: VerifyOptions): Promise<V
   const start = Date.now();
   const rawUrl = options.apiUrl || 'http://localhost:8000/api/v1';
   const baseUrl = assertLocalBaseUrl(rawUrl, Boolean(options.allowRemote));
-  const projectId = options.projectId ?? 1;
   const expectedValue = options.expectedValue ?? 'doctor_ok';
   const flagName = `doctor-tmp-${Date.now()}`;
   const secrets = [options.apiToken, options.environmentKey];
@@ -89,6 +88,24 @@ export async function verifyFlagsmithEndToEnd(options: VerifyOptions): Promise<V
       'Content-Type': 'application/json',
       Authorization: `Token ${options.apiToken}`,
     };
+
+    let projectId = options.projectId;
+    if (!projectId) {
+      try {
+        const projRes = await apiJson<Array<{ id: number }> | { results: Array<{ id: number }> }>(
+          `${baseUrl}/projects/`,
+          { headers: adminHeaders }
+        );
+        const list = Array.isArray(projRes.data) ? projRes.data : (projRes.data?.results || []);
+        if (list.length > 0 && typeof list[0]?.id === 'number') {
+          projectId = list[0].id;
+        } else {
+          projectId = 1;
+        }
+      } catch {
+        projectId = 1;
+      }
+    }
 
     try {
       const createRes = await apiJson<{ id: number; name: string }>(

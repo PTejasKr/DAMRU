@@ -18,6 +18,7 @@ import secrets
 import sys
 import threading
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
 
@@ -131,6 +132,8 @@ class FlagsmithOSSPlugin:
         cleaned = base_url.rstrip("/")
         if not (cleaned.startswith("http://") or cleaned.startswith("https://")):
             raise ValueError("base_url must use http:// or https://")
+        if cleaned.endswith("/api/v1"):
+            cleaned = cleaned[:-len("/api/v1")]
         self.base_url = cleaned
         self.env_key = env_key
         self.admin_token = admin_token or os.environ.get("FLAGSMITH_ADMIN_TOKEN", "")
@@ -150,7 +153,14 @@ class FlagsmithOSSPlugin:
             method=method,
             headers=headers,
         )
-        with urllib.request.urlopen(req, timeout=5) as resp:
+        host = urllib.parse.urlparse(self.base_url).hostname
+        # Bypass HTTP(S)_PROXY for loopback addresses so local Flagsmith calls work reliably.
+        opener = (
+            urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            if host in {"127.0.0.1", "localhost", "::1"}
+            else urllib.request.build_opener()
+        )
+        with opener.open(req, timeout=5) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
     def health(self) -> dict[str, Any]:
@@ -163,7 +173,7 @@ class FlagsmithOSSPlugin:
         try:
             return self._request("POST", "/api/v1/admin/toggle", {"environment": self.env_key, "flag": flag_name})
         except urllib.error.HTTPError as exc:
-            if exc.code != 404:
+            if exc.code not in (404, 405):
                 raise
             # Real Flagsmith Admin API fallback
             states = self._request("GET", f"/api/v1/environments/{self.env_key}/featurestates/")
@@ -240,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         if mock_server:
             mock_server.shutdown()
+            mock_server.server_close()
 
 
 if __name__ == "__main__":
