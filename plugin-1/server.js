@@ -47,11 +47,11 @@ const EMBED_HTML = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Damru</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     body { margin: 0; padding: 20px; background: #140f12; color: #fff4de; font-family: 'Plus Jakarta Sans', sans-serif; }
     .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13px; }
-    .title { font-family: 'Groote', 'Fredoka', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .title { font-family: 'Cinzel Decorative', 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: 0.01em; }
     .badge { background: #dc2626; color: #ffffff; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 500; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .card { border: 1px solid rgba(255,206,216,0.28); border-radius: 16px; padding: 14px; background: #0b090a; }
@@ -102,7 +102,7 @@ const HTML_PAGE = `<!DOCTYPE html>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --pink: #ffced8;
@@ -119,7 +119,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       --muted-light: rgba(20, 17, 18, 0.62);
       --line-dark: rgba(255, 206, 216, 0.24);
       --line-light: rgba(20, 17, 18, 0.2);
-      --display: 'Groote', 'Fredoka', 'Outfit', sans-serif;
+      --display: 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
