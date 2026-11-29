@@ -1,0 +1,16 @@
+# Build & dependencies
+target/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.vercel/
+
+# Local runtime & logs
+.env
+.env.*
+!.env.example
+.flagsmith-doctor/
+*.log
+*.token
+*.key
