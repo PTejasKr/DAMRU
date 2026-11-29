@@ -895,8 +895,8 @@ const HTML_PAGE = `<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- 06 / STICKER SLAP FOOTER -->
-  <footer class="ssf" id="ssfFooter" style="--ssf-paper:#fff4de;--ssf-panel:#4a6cf0;--ssf-ink:#141112;--ssf-cream:#fff4de;--ssf-accent:#dc2626;--ssf-sans:var(--sans);--ssf-wmh:46svh;min-height:100svh;position:relative;z-index:7"></footer>
+  <!-- 06 / FRUIT STICKER FOOTER -->
+  <footer class="fsf" id="fsfFooter" style="--fsf-accent:#dc2626;--fsf-shade:#8c1121;--fsf-ink:#141112;--fsf-muted:rgba(20,17,18,0.62);--fsf-bg:#fff4de;--fsf-font:var(--sans);min-height:100svh;position:relative;z-index:7"></footer>
 
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -1224,361 +1224,363 @@ const HTML_PAGE = `<!DOCTYPE html>
 
     init();
 
-    // Sticker Slap Footer (Damru Edition)
-    (function initStickerSlapFooter() {
-      const root = document.getElementById('ssfFooter');
+    // Fruit Sticker Footer (Damru ColorHunt + Red Palette)
+    (function initFruitStickerFooter() {
+      const root = document.getElementById('fsfFooter');
       if (!root) return;
 
-      const SCRIPT = {
-        a: [10.2, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6.1 0 7.6 -2.2 7.6 -5L7.8 -10L7.8 -3C7.8 -0.8 8.8 -1 10.2 -1"],
-        b: [9.4, "M0 -1C2.8 -3 6.2 -12 6 -16.4C5.8 -19.8 1.8 -20 1.8 -16.4L1.8 -1L1.8 -6C2.4 -9 3.4 -10 4.8 -10C6.8 -10 8.2 -8 8.2 -5C8.2 -2 6.6 0 4.8 0C3.4 0 2.4 -0.6 1.8 -1.6C2.4 -0.6 3.4 0 4.8 0C6.6 0 7.8 -0.8 9.4 -1"],
-        c: [8.8, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C5.6 -10 6.6 -9.6 7 -8.6C6.6 -9.6 5.6 -10 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6 0 7 -1 8.8 -1"],
-        d: [10.2, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6.1 0 7.6 -2.2 7.6 -5L7.8 -19L7.8 -3C7.8 -0.8 8.8 -1 10.2 -1"],
-        e: [9.4, "M0 -1C3.4 -2.4 8 -4.4 8 -7.6C8 -9.4 6.6 -10.4 4.8 -10.4C2.2 -10.4 0.8 -7.8 0.8 -5C0.8 -1.8 2.6 0 5 0C6.8 0 8 -1 9.4 -1"],
-        f: [7, "M0 -1C2.8 -3 6.2 -12 6 -16.4C5.8 -19.8 1.8 -20 1.8 -16.4L1.8 7.2C1.8 9.6 3.2 9.6 3.8 7.6C4.4 5 4.8 -1 7 -1", "M-0.4 -9.4L5.4 -9.4"],
-        g: [9.6, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6.1 0 7.6 -2.2 7.6 -5L7.8 -10L7.8 4C7.8 8.6 5.8 9.6 4.2 9.6C2 9.6 1.4 7.6 2.8 6C4.6 4 7.4 1.4 9.6 -1"],
-        h: [10, "M0 -1C2.8 -3 6.2 -12 6 -16.4C5.8 -19.8 1.8 -20 1.8 -16.4L1.8 -1L1.8 -5.6C2.6 -8.6 4 -10 5.6 -10C7.2 -10 7.8 -8.8 7.8 -7L7.8 -3C7.8 -0.8 8.8 -1 10 -1"],
-        i: [5, "M0 -1C1.2 -1.4 2 -6 2.2 -10L2.2 -3C2.2 -0.8 3.4 -1 5 -1", "M2.4 -15.2L2.5 -15.3"],
-        m: [14.6, "M0 -1C1.2 -1.6 1.6 -6 1.8 -9.6L1.8 -1L1.8 -5.6C2.4 -8.6 3.4 -10 4.8 -10C6.2 -10 7 -9 7 -7L7 -1L7 -5.6C7.6 -8.6 8.6 -10 10 -10C11.4 -10 12.2 -9 12.2 -7L12.2 -3C12.2 -0.8 13.2 -1 14.6 -1"],
-        o: [9, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6.1 0 7.6 -2.2 7.6 -5C7.6 -7.8 6.1 -10 4.3 -10C6 -10 7.4 -9.2 9 -9", "", 1],
-        p: [9.6, "M0 -1C1.2 -1.6 1.6 -6 1.8 -9.6L1.8 9L1.8 -5.6C2.4 -8.6 3.4 -10 5 -10C7 -10 8.2 -8 8.2 -5C8.2 -2 6.6 0 4.8 0C3.4 0 2.4 -0.6 1.8 -1.6C2.4 -0.6 3.4 0 4.8 0C6.6 0 7.8 -0.8 9.6 -1"],
-        r: [8.6, "M0 -1C1.2 -1.6 1.6 -6 1.8 -9.6L1.8 -1L1.8 -5.6C2.6 -8.6 4.2 -10 5.8 -10C6.8 -10 7.6 -9.6 8.2 -8.8", "", 1],
-        s: [8.4, "M0 -1C1.6 -2 3 -7 4.4 -10.2C5.6 -8 7.4 -6 7.4 -3.6C7.4 -1.2 5.6 0 3.6 0C2 0 1 -0.6 0.6 -1.6C1 -0.6 2 0 3.6 0C5.6 0 6.8 -0.8 8.4 -1"],
-        t: [6.6, "M0 -1C1 -1.4 2.2 -8 2.4 -15L2.4 -3.2C2.4 -0.8 4 -1 6.6 -1", "M-0.8 -9.6L6.2 -9.6"],
-        u: [10, "M0 -1C1.2 -1.6 1.6 -6 1.8 -9.6L1.8 -3.6C1.8 -1 3 0 4.6 0C6.2 0 7.4 -1.4 7.6 -4L7.6 -9.8L7.6 -3C7.6 -0.8 8.6 -1 10 -1"],
-        w: [12.6, "M0 -1C1.2 -1.6 1.6 -6 1.6 -9.6L1.6 -3.6C1.6 -1 2.6 0 4 0C5.4 0 6.2 -1 6.2 -3.6L6.2 -8L6.2 -3.6C6.2 -1 7 0 8.4 0C9.8 0 10.8 -1 10.8 -3.6L10.8 -9.6C11.2 -9 11.8 -8.8 12.6 -8.8", "", 1],
-        "!": [4, "M2 -16L2 -4.4", "M2 -0.6L2.1 -0.7", 1],
+      const SCRIPT_STROKE = 34, SCRIPT_TOP = -230, SCRIPT_BOTTOM = 125;
+      const IN = 'M0,-14C6,-20 ';
+      const out = (w) => ' ' + (w - 7) + ',-7 ' + w + ',-14';
+      const outFlat = (w) => ' ' + (w - 6) + ',-12 ' + w + ',-14';
+      const bowl = (l, r) => {
+        const m = (l + r) / 2;
+        return 'C' + (m + 6) + ',-104 ' + (l + 2) + ',-92 ' + l + ',-52C' + (l - 1) + ',-18 ' + (l + 12) + ',-3 ' + (m - 2) + ',-3C' + (r - 8) + ',-3 ' + (r + 2) + ',-30 ' + (r + 2) + ',-62';
       };
-      const SX = 1.22, TRACK = 1, WORD_GAP = 6, STROKE = 3.3, CUT = -1.2, SLANT = 0.1584;
-      const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-      const round = (v) => Math.round(v * 100) / 100;
-      const clamp = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : lo);
-      const place = (d, dx) => { let k = 0; return d.replace(/-?\\d*\\.?\\d+/g, (n) => (k++ % 2 === 0 ? String(round(+n * SX + dx)) : n)); };
-      const extent = (d) => (d.match(/-?\\d*\\.?\\d+/g) || []).map(Number).filter((_, i) => i % 2 === 1);
+      const over = (l, r) => IN + (l - 2) + ',-50 ' + (l + 14) + ',-88C' + (l + 26) + ',-104 ' + (r - 10) + ',-104 ' + r + ',-94';
+      const down = (x, w) => 'C' + (x - 1) + ',-60 ' + (x - 4) + ',-24 ' + (x - 2) + ',-12C' + x + ',-2 ' + (x + 8) + ',-1 ' + (x + 14) + ',-4C' + (w - 12) + ',-6' + out(w);
+      const stem = (x, top, w) => 'M' + x + ',' + top + down(x, w);
+      const arch = (x0, x1) => 'C' + (x0 + 4) + ',-60 ' + (x0 + 14) + ',-98 ' + ((x0 + x1) / 2 + 2) + ',-98C' + (x1 + 6) + ',-98 ' + (x1 + 4) + ',-70 ' + (x1 + 1) + ',-44';
+      const loopUp = (x) => IN + (x + 18) + ',-40 ' + (x + 38) + ',-108C' + (x + 52) + ',-152 ' + (x + 48) + ',-200 ' + (x + 26) + ',-198C' + (x + 4) + ',-196 ' + (x - 2) + ',-150 ' + x + ',-110';
+      const loopDown = (x, w) => 'C' + x + ',-30 ' + (x - 1) + ',30 ' + (x - 6) + ',62C' + (x - 12) + ',94 ' + (x - 42) + ',104 ' + (x - 48) + ',82C' + (x - 54) + ',58 ' + (x - 14) + ',8 ' + (x + 12) + ',-6C' + (w - 12) + ',-12' + outFlat(w);
+      const entry = (x) => IN + (x - 4) + ',-50 ' + x + ',-96';
 
-      function layoutScript(text) {
-        const clean = String(text || '').toLowerCase();
-        let x = 0, main = '', lift = true, top = 0, bottom = 0;
-        const extra = [], boxes = [];
-        for (const ch of clean) {
-          const g = SCRIPT[ch];
-          if (!g) { if (main) x += WORD_GAP; lift = true; continue; }
-          const d = place(g[1], x);
-          main += lift ? d : 'L' + d.slice(1);
-          if (g[2]) extra.push(place(g[2], x));
-          const ys = extent(g[1] + (g[2] || ''));
-          const t = Math.min(...ys);
-          top = Math.min(top, t);
-          bottom = Math.max(bottom, ...ys);
-          boxes.push({ x0: round(x), x1: round(x + g[0] * SX), top: t });
-          lift = !!g[3];
-          x += g[0] * SX + TRACK;
+      const GLYPHS = {
+        a: [100, over(18, 70) + bowl(16, 70) + stem(74, -98, 100)],
+        b: [92, loopUp(16) + 'C16,-60 15,-30 14,-8C24,-60 40,-98 58,-96C76,-94 76,-60 66,-30C58,-6 38,0 30,-12C40,-14 60,-14 74,-12C80,-12 86,-13 92,-14'],
+        c: [80, IN + '16,-50 30,-82C42,-104 70,-104 66,-84C64,-76 58,-80 56,-84C50,-98 22,-96 16,-56C12,-24 26,-3 42,-3C58,-3' + out(80)],
+        d: [100, over(18, 70) + bowl(16, 70) + stem(78, -192, 100)],
+        e: [80, IN + '36,-40 52,-56C66,-72 66,-100 46,-100C24,-100 14,-74 14,-50C14,-20 28,-3 44,-3C58,-3' + out(80)],
+        f: [74, loopUp(16) + 'C16,-40 18,30 14,70C12,94 -6,96 -4,74C-2,50 30,-2 46,-8C62,-12' + outFlat(74)],
+        g: [96, over(18, 70) + bowl(16, 70) + 'M72,-98' + loopDown(72, 96)],
+        h: [100, loopUp(16) + 'C16,-60 15,-30 14,-2' + arch(14, 70) + down(71, 100)],
+        i: [52, entry(26) + down(26, 52) + 'M30,-146L30,-146'],
+        j: [62, entry(26) + loopDown(26, 62) + 'M32,-146L32,-146'],
+        k: [96, loopUp(16) + 'C16,-60 15,-30 14,-2C22,-56 40,-100 60,-98C80,-96 72,-56 30,-50C48,-44 56,-12 66,-6C72,-2 78,-3 84,-6C88,-8' + out(96)],
+        l: [60, loopUp(16) + 'C16,-60 14,-30 16,-14C18,-2 26,-1 32,-3C48,-6' + out(60)],
+        m: [138, entry(18) + 'C18,-60 16,-30 14,-2' + arch(14, 56) + 'C56,-30 56,-14 56,-2' + arch(56, 108) + down(109, 138)],
+        n: [102, entry(18) + 'C18,-60 16,-30 14,-2' + arch(14, 72) + down(73, 102)],
+        o: [92, IN + '16,-50 32,-88C30,-104 14,-84 14,-54C14,-22 28,-3 44,-3C62,-3 72,-30 70,-60C68,-90 52,-104 44,-94C38,-86 54,-74 66,-60C72,-52 80,-30 92,-14'],
+        p: [96, entry(20) + 'L14,92M14,-36C18,-60 28,-98 44,-98C76,-98 78,-60 68,-30C60,-6 40,0 30,-12C42,-14 62,-14 76,-13C82,-13 88,-13 96,-14'],
+        q: [100, over(18, 70) + bowl(16, 70) + 'M74,-98C73,-40 72,40 70,80C69,96 58,92 62,74C68,40 80,-6 100,-14'],
+        r: [80, entry(18) + 'C18,-60 16,-30 14,-2C20,-50 34,-90 50,-96C60,-100 64,-90 58,-82C54,-78 50,-82 52,-76C56,-50 56,-16 62,-8C66,-3' + out(80)],
+        s: [76, IN + '20,-60 34,-100C40,-76 66,-54 58,-26C52,-2 22,0 10,-18C24,-6 50,-6 62,-10C66,-11' + out(76)],
+        t: [72, IN + '20,-80 30,-170' + down(30, 72) + 'M8,-104C24,-106 44,-108 62,-110'],
+        u: [100, entry(18) + 'C16,-60 12,-30 14,-16C16,-2 30,-2 42,-6C56,-12 66,-50 70,-96' + down(70, 100)],
+        v: [84, entry(18) + 'C18,-60 22,-10 38,-4C56,2 66,-40 64,-96C66,-60 70,-24 78,-18C80,-16 82,-15 84,-14'],
+        w: [124, entry(18) + 'C16,-60 14,-4 34,-4C50,-4 56,-50 58,-80C58,-50 62,-4 82,-4C98,-4 106,-50 104,-96C106,-60 110,-24 118,-18C120,-16 122,-15 124,-14'],
+        x: [92, IN + '18,-60 28,-80C38,-100 54,-100 54,-80C54,-50 50,-20 60,-8C66,-2 72,-4 80,-8C84,-10' + out(92) + 'M20,-10C38,-40 58,-74 78,-98'],
+        y: [96, entry(18) + 'C16,-60 12,-30 14,-16C16,-2 30,-2 42,-6C56,-12 66,-50 70,-96' + loopDown(70, 96)],
+        z: [88, IN + '20,-60 36,-90C46,-104 70,-104 64,-80C58,-60 34,-34 18,-10C34,-30 64,-24 60,10C56,60 20,96 12,72C6,52 40,-6 70,-12C76,-13 82,-13 88,-14'],
+        '!': [56, 'M42,-194C38,-150 32,-96 28,-52M22,-8L22,-8'],
+        '?': [72, 'M10,-160C14,-196 66,-200 62,-160C60,-128 30,-112 30,-60M26,-8L26,-8'],
+        '.': [36, 'M16,-8L16,-8'],
+        ',': [36, 'M20,-8C18,10 12,22 4,30'],
+        "'": [30, 'M22,-192L16,-140'],
+        ' ': [44, ''],
+      };
+
+      const pathLength = (d) => {
+        const nums = (d.match(/-?\\d*\\.?\\d+/g) || []).map(Number);
+        const cmds = d.match(/[MLC]/g) || [];
+        let i = 0, x = 0, y = 0, len = 0;
+        for (const c of cmds) {
+          if (c === 'M') { x = nums[i++]; y = nums[i++]; }
+          else if (c === 'L') { const nx = nums[i++], ny = nums[i++]; len += Math.hypot(nx - x, ny - y); x = nx; y = ny; }
+          else {
+            const p = nums.slice(i, i + 6); i += 6;
+            let px = x, py = y;
+            for (let k = 1; k <= 16; k++) {
+              const t = k / 16, u = 1 - t;
+              const qx = u*u*u*x + 3*u*u*t*p[0] + 3*u*t*t*p[2] + t*t*t*p[4];
+              const qy = u*u*u*y + 3*u*u*t*p[1] + 3*u*t*t*p[3] + t*t*t*p[5];
+              len += Math.hypot(qx - px, qy - py); px = qx; py = qy;
+            }
+            x = p[4]; y = p[5];
+          }
         }
-        return { main, extra, width: boxes.length ? round(x - TRACK) : 0, top, bottom, boxes };
-      }
+        return len;
+      };
 
-      function starPath(points, outer, inner, cx = 0, cy = 0, wobble = 0, seed = 0) {
-        const n = Math.max(3, Math.floor(points) || 3);
-        const pts = [];
-        for (let i = 0; i < n * 2; i++) {
-          const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2;
-          const r = i % 2 ? inner : outer * (1 + (hash(i * 9.7 + seed) - 0.5) * wobble);
-          pts.push(round(cx + Math.cos(a) * r) + ' ' + round(cy + Math.sin(a) * r));
+      const layoutWord = (word) => {
+        const glyphs = [];
+        let x = 0;
+        for (const ch of word.toLowerCase()) {
+          const g = GLYPHS[ch] || GLYPHS[' '];
+          const strokes = [], dots = [];
+          for (const sub of g[1].split(/(?=M)/)) {
+            if (!sub) continue;
+            const dot = sub.match(/^M(-?[\\d.]+),(-?[\\d.]+)L\\1,\\2$/);
+            if (dot) dots.push([+dot[1], +dot[2]]);
+            else strokes.push({ d: sub, len: pathLength(sub) });
+          }
+          glyphs.push({ ch, x, strokes, dots });
+          x += g[0];
         }
-        return 'M' + pts.join('L') + 'Z';
-      }
+        return { glyphs, width: x };
+      };
 
-      function stickerSpots(word, count, seed = 3) {
-        if (!count || !word.width) return [];
-        return Array.from({ length: count }, (_, i) => {
-          const x = ((i + 0.5) / count) * word.width;
-          const box = word.boxes.find((b) => x >= b.x0 && x <= b.x1 + TRACK) || word.boxes[word.boxes.length - 1];
-          const lift = [1.5, -5, -1, -7, 0.5, -4, -2][i % 7];
-          return {
-            x: round(x + (hash(i * 4.1 + seed) - 0.5) * 3),
-            y: round(clamp(box.top + 2.5 + lift, word.top - 4, -4)),
-            size: round(6.4 + hash(i * 2.3 + seed + 1) * 2.4),
-            rotate: round((hash(i * 7.7 + seed + 2) - 0.5) * 34),
-            depth: round(0.4 + hash(i * 5.5 + seed + 3) * 0.8),
-          };
-        });
-      }
-
-      const SSF_CSS =
-        '.ssf{position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;width:100%;box-sizing:border-box;padding:0 clamp(6px,.9cqw,12px) clamp(6px,.9cqw,12px);background:var(--ssf-paper);color:var(--ssf-ink);font-family:var(--ssf-sans);font-weight:500;-webkit-font-smoothing:antialiased}' +
-        ':where(.ssf) *,:where(.ssf) *::before,:where(.ssf) *::after{box-sizing:border-box}' +
-        ':where(.ssf) button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}' +
-        ':where(.ssf) a{color:inherit;text-decoration:none}' +
-        ':where(.ssf) ul,:where(.ssf) p,:where(.ssf) h3{margin:0;padding:0;list-style:none;font:inherit}' +
-        '.ssf svg{display:block;max-width:none;overflow:visible}' +
-        '.ssf-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}' +
-        '.ssf-top{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:clamp(14px,2cqw,26px) clamp(10px,1.6cqw,22px) clamp(24px,5cqw,80px)}' +
-        '.ssf-nav{justify-self:start;position:relative;display:grid;place-items:center;width:clamp(58px,6.2cqw,80px);height:clamp(42px,4.4cqw,56px);font-weight:800;font-size:clamp(15px,1.6cqw,20px);letter-spacing:-.02em;color:var(--ssf-ink)}' +
-        '.ssf-nav svg{position:absolute;left:-6%;top:-14%;width:72%;height:auto;color:var(--ssf-accent);transition:transform .7s cubic-bezier(.2,1.4,.3,1)}' +
-        '.ssf-nav span{position:relative;transition:transform .4s cubic-bezier(.2,1.6,.3,1)}' +
-        '.ssf-nav:hover svg{transform:rotate(72deg) scale(1.12)}' +
-        '.ssf-nav:hover span{transform:rotate(-6deg) scale(1.06)}' +
-        '.ssf-logo{display:block;color:var(--ssf-ink)}' +
-        '.ssf-logo svg{height:clamp(24px,2.5cqw,34px);width:auto}' +
-        '.ssf-logo path{fill:none;stroke:currentColor;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}' +
-        '.ssf-chat{justify-self:end;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ssf-ink);transition:transform .45s cubic-bezier(.2,1.6,.3,1)}' +
-        '.ssf-chat svg{width:24px;height:24px}' +
-        '.ssf-chat:hover{transform:rotate(-14deg) scale(1.12)}' +
-        '.ssf-panel{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;overflow:hidden;overflow:clip;border-radius:clamp(14px,1.8cqw,24px);background:var(--ssf-panel);color:var(--ssf-cream);transform-origin:50% 100%}' +
-        '.ssf-cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3cqw,44px) clamp(16px,2.4cqw,36px);padding:clamp(26px,5.4cqw,72px) clamp(18px,1.8cqw,26px) clamp(20px,3cqw,40px)}' +
-        '.ssf-col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}' +
-        '.ssf-tag{display:inline-block;margin-bottom:clamp(14px,1.6cqw,22px);padding:.28em .72em .32em;border-radius:999px;background:var(--ssf-cream);color:var(--ssf-ink);font-size:clamp(12px,1.05cqw,14px);font-weight:600;line-height:1.2}' +
-        '.ssf-big{font-family:var(--display);font-size:clamp(19px,2.1cqw,30px);font-weight:700;line-height:1.18;letter-spacing:-.01em}' +
-        '.ssf-line{display:block;overflow:hidden;overflow:clip;padding:0 .08em .06em;margin:0 -.08em -.06em}' +
-        '.ssf-line>*{display:inline-block}' +
-        '.ssf-big a,.ssf-big button{position:relative;text-align:left}' +
-        '.ssf-big a::after,.ssf-big button::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.09em;border-radius:1em;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.6,0,.2,1)}' +
-        '.ssf-big a:hover::after,.ssf-big button:hover::after{transform:scaleX(1);transform-origin:0 50%}' +
-        '.ssf-copy{display:inline-grid !important}' +
-        '.ssf-copy>span{grid-area:1/1;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .3s}' +
-        '.ssf-copy .ssf-done{transform:translateY(105%);opacity:0}' +
-        '.ssf-copy.is-copied .ssf-addr{transform:translateY(-105%);opacity:0}' +
-        '.ssf-copy.is-copied .ssf-done{transform:none;opacity:1}' +
-        '.ssf-map{position:relative;display:inline-block;margin-top:clamp(16px,1.8cqw,24px);font-size:clamp(14px,1.25cqw,17px);font-weight:700;padding-bottom:.55em}' +
-        '.ssf-map svg{position:absolute;left:-2%;bottom:0;width:104%;height:.5em}' +
-        '.ssf-map path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:var(--l,120px) var(--l,120px)}' +
-        '.ssf-map:hover path{animation:ssf-rewrite .7s cubic-bezier(.6,0,.3,1)}' +
-        '.ssf-note{margin-top:clamp(12px,1.3cqw,18px);max-width:34ch;font-size:clamp(11px,.92cqw,13px);line-height:1.45;opacity:.82}' +
-        '.ssf-stage{position:relative;z-index:1;margin-top:auto;width:min(100%,calc(var(--ssf-wmh) * var(--ssf-ar)));align-self:center;padding:0 clamp(6px,.8cqw,12px)}' +
-        '.ssf-stage-in{position:relative;container-type:inline-size}' +
-        '.ssf-wm-btn{display:block;width:100%;cursor:pointer}' +
-        '.ssf-wm{width:100%;height:auto;color:var(--ssf-cream)}' +
-        '.ssf-wm path{fill:none;stroke:currentColor;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}' +
-        '.ssf-st{position:absolute;z-index:3;translate:-50% -50%;touch-action:none;user-select:none;-webkit-user-select:none}' +
-        '.ssf-st-btn{display:block;width:100%;cursor:grab;rotate:calc(var(--r) + var(--tilt,0deg));transition:rotate .5s cubic-bezier(.2,1.4,.3,1)}' +
-        '.ssf-st.is-drag{z-index:9}.ssf-st.is-drag .ssf-st-btn{cursor:grabbing;transition:rotate .12s linear}' +
-        '.ssf-st-lift{display:block;transition:transform .35s cubic-bezier(.2,1.5,.3,1),filter .35s;filter:drop-shadow(0 1px .5px rgba(10,16,60,.28)) drop-shadow(0 4px 6px rgba(10,16,60,.18))}' +
-        '.ssf-st-btn:hover .ssf-st-lift{transform:translateY(-4%) scale(1.06);filter:drop-shadow(0 2px 1px rgba(10,16,60,.2)) drop-shadow(0 14px 16px rgba(10,16,60,.3))}' +
-        '.ssf-st.is-drag .ssf-st-lift{transform:translateY(-7%) scale(1.12)}' +
-        '.ssf-st-slap{display:block}.ssf-st svg{width:100%;height:auto}' +
-        '.ssf-sheen{transform:translateX(-130%);transition:transform 0s}.ssf-st-btn:hover .ssf-sheen{transform:translateX(130%);transition:transform .9s cubic-bezier(.4,0,.2,1)}' +
-        '.ssf-ring{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--ssf-cream);opacity:0;pointer-events:none}' +
-        '.ssf-credits{position:absolute;z-index:6;right:clamp(10px,1.2cqw,16px);bottom:clamp(10px,1.2cqw,16px)}' +
-        '.ssf-pill{display:block;padding:.3em .8em .34em;border-radius:999px;background:var(--ssf-ink);color:var(--ssf-paper);font-size:clamp(12px,1cqw,14px);font-weight:600;transition:transform .4s cubic-bezier(.2,1.6,.3,1)}' +
-        '.ssf-pill:hover{transform:rotate(-5deg) scale(1.06)}' +
-        '.ssf-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(300px,80cqw);padding:14px 16px;border-radius:16px;background:var(--ssf-paper);color:var(--ssf-ink);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(10,16,60,.35);animation:ssf-popin .45s cubic-bezier(.2,1.5,.3,1)}' +
-        '.ssf-pop li{display:flex;flex-direction:column;padding:6px 0;font-size:13px;line-height:1.3}.ssf-pop li+li{border-top:1.5px dashed color-mix(in oklab,var(--ssf-ink) 22%,transparent)}' +
-        '.ssf-pop b{font-size:11px;font-weight:600;opacity:.6}.ssf-pop strong{font-weight:800}' +
-        '@container (max-width: 760px){.ssf-cols{grid-template-columns:minmax(0,1fr)}.ssf-top{padding-bottom:24px}.ssf-stage{width:min(165%,calc(var(--ssf-wmh) * var(--ssf-ar)));max-width:none;margin-left:-6%}}' +
-        '@keyframes ssf-rewrite{0%{stroke-dashoffset:var(--l,120px)}100%{stroke-dashoffset:0}}' +
-        '@keyframes ssf-popin{from{opacity:0;transform:translateY(10px) scale(.7) rotate(4deg)}}' +
-        '@media (prefers-reduced-motion: no-preference){' +
-        '.ssf-panel{scale:calc(.9 + .1 * var(--ssf-sp,1));border-radius:calc(clamp(14px,1.8cqw,24px) + (1 - var(--ssf-sp,1)) * 60px)}' +
-        '.ssf-stage-in{transform:translateY(calc((1 - var(--ssf-sp,1)) * 18%))}' +
-        '.ssf-st{transform:translate(calc(var(--ssf-px,0) * var(--d) * 9px),calc(var(--ssf-py,0) * var(--d) * 6px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}.ssf-st.is-drag{transition:none}' +
-        '.ssf:not(.is-in) .ssf-top>*,.ssf:not(.is-in) .ssf-tag,.ssf:not(.is-in) .ssf-line>*,.ssf:not(.is-in) .ssf-map,.ssf:not(.is-in) .ssf-note,.ssf:not(.is-in) .ssf-pill{opacity:0}' +
-        '.ssf.is-in .ssf-top>*{animation:ssf-fall .8s cubic-bezier(.2,1.3,.3,1) both}.ssf.is-in .ssf-top>:nth-child(2){animation-delay:.08s}.ssf.is-in .ssf-top>:nth-child(3){animation-delay:.16s}' +
-        '.ssf.is-in .ssf-panel{animation:ssf-grow 1.1s cubic-bezier(.7,0,.2,1) both}' +
-        '.ssf.is-in .ssf-tag{animation:ssf-pop .7s cubic-bezier(.2,1.7,.3,1) both;animation-delay:calc(.45s + var(--c) * .1s)}' +
-        '.ssf.is-in .ssf-line>*{animation:ssf-rise .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.55s + var(--c) * .1s + var(--i) * .07s)}' +
-        '.ssf.is-in .ssf-map,.ssf.is-in .ssf-note{animation:ssf-fade .7s ease both;animation-delay:calc(.85s + var(--c) * .1s)}' +
-        '.ssf.is-in .ssf-pill{animation:ssf-pop .6s cubic-bezier(.2,1.7,.3,1) both;animation-delay:var(--end)}' +
-        '.ssf .ssf-wm path{stroke-dasharray:var(--l,3000px) calc(var(--l,3000px) + 8px);stroke-dashoffset:calc(var(--l,3000px) + 4px)}' +
-        '.ssf:not(.is-in) .ssf-wm path{visibility:hidden}.ssf.is-in .ssf-wm path{animation:ssf-write var(--dur) var(--at) cubic-bezier(.55,.1,.35,1) both}' +
-        '.ssf:not(.is-in) .ssf-st-slap{opacity:0}.ssf.is-in .ssf-st-slap{animation:ssf-slap .62s var(--at) cubic-bezier(.3,1.5,.4,1) both}' +
-        '.ssf.is-in .ssf-ring{animation:ssf-ring .7s var(--at) cubic-bezier(.2,.8,.2,1) both}' +
-        '.ssf-logo:hover path{animation:ssf-rewrite 1.1s cubic-bezier(.55,.1,.35,1)}.ssf-logo path{stroke-dasharray:var(--l,3000px) calc(var(--l,3000px) + 8px)}' +
-        '}' +
-        '@keyframes ssf-write{0%{stroke-dashoffset:calc(var(--l,3000px) + 4px);visibility:visible}100%{stroke-dashoffset:0;visibility:visible}}' +
-        '@keyframes ssf-fall{from{opacity:0;transform:translateY(-14px) rotate(-6deg)}}' +
-        '@keyframes ssf-grow{0%{clip-path:inset(30% 12% 0 12% round 80px);transform:translateY(40px)}100%{clip-path:inset(0 0 0 0 round 0);transform:none}}' +
-        '@keyframes ssf-pop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}' +
-        '@keyframes ssf-rise{from{opacity:1;transform:translateY(110%)}to{opacity:1;transform:none}}' +
-        '@keyframes ssf-fade{from{opacity:0;transform:translateY(8px)}}' +
-        '@keyframes ssf-slap{0%{opacity:0;transform:scale(2.1) rotate(24deg) translateY(-30%);filter:blur(1.5px)}55%{opacity:1;transform:scale(.9) rotate(-3deg);filter:none}78%{transform:scale(1.05) rotate(1deg)}100%{opacity:1;transform:none}}' +
-        '@keyframes ssf-ring{0%{opacity:0;transform:scale(.3)}40%{opacity:.75}100%{opacity:0;transform:scale(1)}}';
-
-      const word = layoutScript('damru');
-      const pad = STROKE / 2 + 0.6;
-      const vbX = -1.4 - pad, vbY = word.top - pad;
-      const vbW = Math.max(word.width, 1) + 2.8 + pad * 2 - word.top * SLANT;
-      const vbH = word.bottom + pad - vbY;
-      const cutH = CUT - vbY;
-      const smallVb = [-pad - 1, word.top - pad, Math.max(word.width, 1) + pad * 2 + 2 - word.top * SLANT, -word.top + pad * 2 + 1].map(round).join(' ');
-      root.style.setProperty('--ssf-ar', String(round(vbW / cutH)));
-
-      const drawDur = clamp(0.7 + word.width / 45, 1.1, 2.6);
-      const writeAt = 1.05;
-      const endAt = writeAt + drawDur + word.extra.length * 0.16 + 0.5;
-      const stickers = [
-        { kind: 'burst', text: 'wow', label: 'Wow burst sticker' },
-        { kind: 'smiley', label: 'Smiley sticker' },
-        { kind: 'heart', label: 'Heart sticker' },
-        { kind: 'daisy', label: 'Daisy sticker' },
-        { kind: 'bubble', text: 'ship!', label: 'Speech bubble sticker' },
-        { kind: 'camera', label: 'Camera sticker' },
-      ];
-      const spots = stickerSpots(word, stickers.length, 3);
-      const toPct = (s) => ({ x: ((s.x - s.y * SLANT - vbX) / vbW) * 100, y: ((s.y - vbY) / vbH) * 100 });
-
-      function stickerSvg(kind, text, idx) {
-        const id = 'ssf' + idx;
-        const BURST = starPath(13, 54, 39, 60, 60, 0.2, 4);
-        const HEART = 'M60 100C22 76 10 56 18 38C26 20 50 18 60 38C70 18 94 20 102 38C110 56 98 76 60 100Z';
-        const BUBBLE = 'M24 22H96A14 14 0 0 1 110 36V70A14 14 0 0 1 96 84H56L34 102L38 84H24A14 14 0 0 1 10 70V36A14 14 0 0 1 24 22Z';
-        const sp = (cx, cy, r) => 'M' + cx + ' ' + (cy - r) + 'Q' + cx + ' ' + cy + ' ' + (cx + r) + ' ' + cy + 'Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy + r) + 'Q' + cx + ' ' + cy + ' ' + (cx - r) + ' ' + cy + 'Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy - r) + 'Z';
-        const txt = (t, cx, cy, w, col, sw) => {
-          const lw = layoutScript(t); if (!lw.width) return '';
-          const sc = w / (lw.width + sw), h = (-lw.top + 1) * sc;
-          return '<g transform="translate(' + round(cx - (lw.width * sc) / 2) + ' ' + round(cy + h / 2 - sc) + ') scale(' + round(sc) + ')"><path d="' + lw.main + lw.extra.join('') + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      const timeWord = (glyphs) => {
+        let t = 0;
+        return {
+          glyphs: glyphs.map((g) => {
+            const strokes = g.strokes.map((s) => { const at = { ...s, delay: t, dur: Math.max(0.08, s.len / 1700) }; t += at.dur + 0.05; return at; });
+            const dots = g.dots.map((p) => { const at = { x: p[0], y: p[1], delay: t }; t += 0.08; return at; });
+            return { ...g, strokes, dots };
+          }),
+          total: t,
         };
-        let shape = '', art = '';
-        if (kind === 'burst') {
-          shape = '<path d="' + BURST + '"/>';
-          art = '<path d="' + BURST + '" fill="#ff6a2b"/><path d="' + starPath(13, 44, 33, 60, 60, 0.2, 4) + '" fill="#ff8a4c"/>' + txt(text || 'wow', 60, 58, 62, '#1b1230', 3.4);
-        } else if (kind === 'smiley') {
-          shape = '<circle cx="60" cy="60" r="50"/>';
-          art = '<circle cx="60" cy="60" r="50" fill="#9ab8ff"/><circle cx="60" cy="60" r="40" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><ellipse cx="47" cy="50" rx="4" ry="7.5" fill="#fff"/><ellipse cx="73" cy="50" rx="4" ry="7.5" fill="#fff"/><path d="M36 66Q60 92 84 66M32 63L39 69M88 63L81 69" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
-        } else if (kind === 'heart') {
-          shape = '<path d="' + HEART + '"/><path d="' + sp(100, 20, 14) + '"/><path d="' + sp(18, 92, 10) + '"/>';
-          art = '<path d="' + HEART + '" fill="#b0245e"/><path d="M30 42Q32 30 45 29" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" opacity=".9"/><path d="' + sp(100, 20, 14) + '" fill="#ffd0e3"/><path d="' + sp(18, 92, 10) + '" fill="#ffd0e3"/>';
-        } else if (kind === 'bubble') {
-          shape = '<path d="' + BUBBLE + '"/>';
-          art = '<path d="' + BUBBLE + '" fill="#ffb6e1"/>' + txt(text || 'hi!', 60, 53, 72, '#8a1550', 3.6);
-        } else if (kind === 'daisy') {
-          const petals = Array.from({ length: 9 }, (_, k) => '<ellipse cx="60" cy="31" rx="13" ry="22" transform="rotate(' + k * 40 + ' 60 60)"/>').join('');
-          shape = petals;
-          art = '<g fill="#ffd23f">' + petals + '</g><circle cx="60" cy="60" r="19" fill="#ff6a2b"/><circle cx="53.5" cy="57" r="2.6" fill="#1b1230"/><circle cx="66.5" cy="57" r="2.6" fill="#1b1230"/><path d="M53 65Q60 71 67 65" fill="none" stroke="#1b1230" stroke-width="3" stroke-linecap="round"/>';
-        } else {
-          shape = '<rect x="12" y="36" width="96" height="66" rx="16"/><rect x="38" y="24" width="36" height="20" rx="6"/>';
-          art = '<rect x="12" y="36" width="96" height="66" rx="16" fill="#1d1c22"/><rect x="38" y="24" width="36" height="20" rx="6" fill="#1d1c22"/><circle cx="60" cy="70" r="24" fill="#fff"/><circle cx="60" cy="70" r="17" fill="#1d1c22"/><circle cx="60" cy="70" r="11" fill="#5b7cff"/><circle cx="55" cy="65" r="4" fill="#fff"/><rect x="86" y="46" width="12" height="7" rx="3" fill="#ffd23f"/>';
-        }
-        return '<svg viewBox="-6 -6 132 132" aria-hidden="true"><defs><clipPath id="' + id + 'c">' + shape + '</clipPath><linearGradient id="' + id + 'g" x1="0" x2="1" y1="0" y2="0"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round">' + shape + '</g>' + art + '<g clip-path="url(#' + id + 'c)"><g transform="rotate(20 60 60)"><rect class="ssf-sheen" x="-30" y="-30" width="180" height="180" fill="url(#' + id + 'g)"/></g></g></svg>';
-      }
+      };
 
-      const items = stickers.map((spec, i) => {
-        const spot = spots[i] || { x: 0, y: 0, size: 11, rotate: 0, depth: 1 };
-        const home = toPct(spot);
-        const xf = clamp((home.x / 100) * vbW + vbX, 0, word.width) / Math.max(word.width, 1);
-        return { ...spec, i, home, size: (spot.size / vbW) * 100, rotate: spot.rotate, depth: spot.depth, delay: writeAt + drawDur * Math.pow(xf, 0.92) + 0.08 };
-      });
+      const FRUITS = ['strawberry', 'banana', 'chili', 'orange', 'cherry', 'lemon', 'watermelon', 'pear'];
+      const PAPER = { strawberry: '#ffe8c4', banana: '#ffced8', chili: '#ffdddd', orange: '#ffced8', cherry: '#ffe8c4', lemon: '#ffdddd', watermelon: '#ffe8c4', pear: '#ffced8' };
+      const NAMES = { strawberry: 'Strawberry', banana: 'Banana', chili: 'Chili', orange: 'Orange', cherry: 'Cherries', lemon: 'Lemon', watermelon: 'Watermelon', pear: 'Pear' };
+      const shine = (cx, cy, rx, ry, rot) => '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#fff" opacity="0.38" transform="rotate(' + rot + ' ' + cx + ' ' + cy + ')"/>';
+      const leaf = (d, vein) => '<path d="' + d + '" fill="#46ad4f"/><path d="' + vein + '" fill="none" stroke="#2f8a3c" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>';
+      const SEEDS = [[-21,-13],[-6,-15],[9,-15],[24,-12],[-27,2],[-13,0],[2,0],[17,0],[29,3],[-18,14],[-3,15],[12,14],[-9,27],[5,27]];
+      const ART = {
+        strawberry: '<g><path fill="#e8333d" d="M0,40C-13,40 -37,17 -39,-5C-41,-22 -29,-31 -15,-29C-8,-28 -3,-26 0,-25C3,-26 8,-28 15,-29C29,-31 41,-22 39,-5C37,17 13,40 0,40Z"/><path fill="#c51f2d" d="M39,-5C37,17 13,40 0,40C11,31 27,11 29,-9C30,-19 27,-26 22,-29C33,-28 41,-20 39,-5Z"/>' + shine(-24,-12,7,3.6,-38) + SEEDS.map(([x,y]) => '<ellipse cx="'+x+'" cy="'+y+'" rx="1.7" ry="3" fill="#8c1121" opacity="0.75" transform="rotate('+(x*0.6)+' '+x+' '+y+')"/>').join('') + '<path fill="#43ab4c" stroke="#43ab4c" stroke-width="3" stroke-linejoin="round" d="M0,-24L-22,-30L-10,-33L-17,-43L-4,-37L0,-47L4,-37L17,-43L10,-33L22,-30Z"/><path d="M0,-40C1,-46 3,-50 8,-53" fill="none" stroke="#2f8a3c" stroke-width="4" stroke-linecap="round"/></g>',
+        banana: '<g transform="rotate(-8)"><g transform="translate(-3,-13) rotate(-10)"><path fill="#ffe27a" d="M-38,-14C-34,12 2,30 32,8L36,4C38,2 36,-2 33,-1C10,12 -18,6 -30,-16C-32,-20 -38,-19 -38,-14Z"/><path fill="#efb93a" d="M-38,-14C-34,12 2,30 32,8C4,22 -26,10 -38,-14Z"/><path fill="#7a5a2e" d="M33,-1L40,-6L43,-2L36,4Z"/></g><path fill="#ffd43c" d="M-38,-14C-34,12 2,30 32,8L36,4C38,2 36,-2 33,-1C10,12 -18,6 -30,-16C-32,-20 -38,-19 -38,-14Z"/><path fill="#e9a920" d="M-38,-14C-34,12 2,30 32,8C4,22 -26,10 -38,-14Z"/><path d="M-26,-6C-14,8 6,12 22,6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/><ellipse cx="-36" cy="-16" rx="2.6" ry="3.2" fill="#5b4020"/><path fill="#7a5a2e" d="M33,-1L41,-7L44,-2L36,4Z"/></g>',
+        chili: '<g transform="scale(1.32) rotate(-8)"><path fill="#e8392b" d="M-38,16C-24,26 8,22 26,2C32,-4 30,-12 22,-10C8,0 -12,8 -34,8C-40,8 -42,13 -38,16Z"/><path fill="#c02a1f" d="M-38,16C-24,26 8,22 26,2C10,16 -16,20 -38,16Z"/><path d="M-26,10C-10,8 6,2 16,-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.42"/><path fill="#4aa944" d="M19,-11C23,-18 32,-18 34,-10C35,-4 29,0 24,-2C22,-6 20,-8 19,-11Z"/><path d="M30,-15C31,-24 37,-29 44,-27" fill="none" stroke="#3a8d39" stroke-width="4" stroke-linecap="round"/></g>',
+        orange: '<g transform="scale(1.16)"><circle r="32" fill="#ff8b1d"/><path fill="#ee700f" d="M32,0A32,32 0 0 1 -20,25C2,30 26,20 32,0Z"/>' + shine(-13,-15,8,4.2,-38) + '<circle cx="0" cy="-30" r="3.4" fill="#3b7a2c"/>' + leaf('M2,-31C8,-44 22,-47 29,-41C23,-32 11,-28 2,-31Z','M5,-32C12,-37 19,-40 25,-41') + '</g>',
+        cherry: '<g transform="translate(0,4)"><path d="M-14,4C-12,-14 0,-30 9,-39M16,8C15,-8 13,-26 9,-39" fill="none" stroke="#6f4a26" stroke-width="3.6" stroke-linecap="round"/>' + leaf('M9,-39C17,-51 33,-50 38,-42C28,-35 18,-35 9,-39Z','M12,-39C20,-42 27,-43 34,-43') + '<circle cx="-14" cy="16" r="16" fill="#d21f37"/><path fill="#a8142a" d="M2,16A16,16 0 0 1 -26,26C-14,34 2,30 2,16Z"/>' + shine(-20,9,4.4,2.6,-40) + '<circle cx="16" cy="20" r="16" fill="#e72c45"/><path fill="#b8182f" d="M32,20A16,16 0 0 1 4,30C16,38 32,34 32,20Z"/>' + shine(10,13,4.4,2.6,-40) + '</g>',
+        lemon: '<g transform="rotate(-22) scale(1.12)"><path fill="#ffe24b" d="M-34,0C-34,-18 -17,-28 0,-28C17,-28 34,-18 34,0C34,18 17,28 0,28C-17,28 -34,18 -34,0ZM-33,-4L-41,-2L-33,4ZM33,-4L41,-1L33,4Z"/><path fill="#f3c22a" d="M34,0C34,18 17,28 0,28C-17,28 -34,18 -34,0C-24,16 20,18 34,0Z"/>' + shine(-12,-14,9,4,-8) + leaf('M30,-14C36,-28 50,-30 56,-24C50,-14 38,-10 30,-14Z','M33,-15C40,-20 46,-23 52,-24') + '</g>',
+        watermelon: '<g transform="translate(0,-4) rotate(8)"><path fill="#3d9a49" d="M-42,-10A42,42 0 0 0 42,-10Z"/><path fill="#e9f6cf" d="M-37,-10A37,37 0 0 0 37,-10Z"/><path fill="#ff5068" d="M-33,-10A33,33 0 0 0 33,-10Z"/></g>',
+        pear: '<g transform="rotate(10) translate(0,4)"><path fill="#b6d74b" d="M0,-30C10,-30 12,-18 14,-10C16,0 30,6 30,20C30,34 16,40 0,40C-16,40 -30,34 -30,20C-30,6 -16,0 -14,-10C-12,-18 -10,-30 0,-30Z"/>' + shine(-14,12,5,8,18) + '<path d="M0,-28C0,-36 2,-42 6,-46" fill="none" stroke="#6f4a26" stroke-width="3.6" stroke-linecap="round"/>' + leaf('M3,-38C10,-50 24,-50 28,-43C20,-36 11,-35 3,-38Z','M6,-39C13,-42 19,-43 24,-43') + '</g>',
+      };
 
-      const stickerHtml = items.map((s) =>
-        '<div class="ssf-st" data-i="' + s.i + '" style="left:' + s.home.x + '%;top:' + s.home.y + '%;width:max(' + round(s.size) + 'cqw,46px);z-index:' + (3 + s.i) + ';--r:' + s.rotate + 'deg;--d:' + s.depth + ';--at:' + round(s.delay) + 's">' +
-          '<button type="button" class="ssf-st-btn" aria-label="' + s.label + '"><span class="ssf-st-slap"><span class="ssf-st-lift">' + stickerSvg(s.kind, s.text, s.i) + '</span></span></button>' +
-          '<span class="ssf-ring" aria-hidden="true"></span>' +
-        '</div>'
-      ).join('');
+      const EASE_OUT = 'cubic-bezier(.2,.9,.3,1)', EASE_BOUNCE = 'cubic-bezier(.3,1.6,.5,1)';
+      const FSF_CSS =
+        '.fsf{position:relative;isolation:isolate;container-type:inline-size;display:flex;flex-direction:column;width:100%;box-sizing:border-box;overflow:hidden;overflow:clip;color:var(--fsf-ink);background:var(--fsf-bg);font-family:var(--fsf-font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}' +
+        ':where(.fsf) *{box-sizing:border-box}:where(.fsf) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit}:where(.fsf) a{color:inherit;text-decoration:none}' +
+        '.fsf-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+        '.fsf-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:clamp(5rem,13cqw,11rem) 4cqw clamp(4rem,9cqw,8rem)}' +
+        '.fsf-cluster{position:relative;display:flex;flex-direction:column;align-items:center;font-size:min(8.2cqw,8.75rem);line-height:1}' +
+        '.fsf-head{position:relative;z-index:2;display:flex;align-items:baseline;margin:0;white-space:nowrap;font-family:var(--display);font-size:1em;font-weight:700;letter-spacing:-.02em;line-height:1}' +
+        '.fsf-line{display:inline-block}.fsf-ch{display:inline-block;transition:translate .45s ' + EASE_BOUNCE + ',rotate .45s ' + EASE_BOUNCE + '}.fsf-ch:hover{translate:0 -.07em;rotate:-4deg}' +
+        '.fsf-script{position:relative;display:inline-block;height:1em;margin-left:.08em;transition:width .7s ' + EASE_OUT + ';cursor:pointer;letter-spacing:0;border-radius:.12em;user-select:none}' +
+        '.fsf-script svg{position:absolute;overflow:visible;max-width:none;pointer-events:none;transform-origin:20% 70%}' +
+        '.fsf-g{transform-box:fill-box;transform-origin:50% 100%}.fsf-script:hover .fsf-g{animation:fsf-wig .7s ease both;animation-delay:calc(var(--gi) * 55ms)}' +
+        '.fsf-p{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0}' +
+        '.fsf-m .fsf-p{stroke:var(--fsf-accent)}.fsf-s .fsf-p{stroke:var(--fsf-shade)}.fsf-h .fsf-p{stroke:#fff;stroke-opacity:.18}' +
+        '.fsf-m .fsf-dot{fill:var(--fsf-accent)}.fsf-s .fsf-dot{fill:var(--fsf-shade)}.fsf-h .fsf-dot{fill:#fff;fill-opacity:.18}.fsf-dot{transform-box:fill-box;transform-origin:center}' +
+        '.fsf-sub{position:relative;z-index:2;margin:.45em 0 0;font-size:max(.165em,.875rem);font-weight:500;line-height:1.45;text-align:center}.fsf-sub span{display:block}' +
+        '.fsf-stk{position:absolute;left:var(--x);top:var(--y);z-index:3;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);touch-action:none;will-change:transform}' +
+        '.fsf-stk.is-behind{z-index:1}.fsf-stk.is-top{z-index:4}.fsf-stk-in,.fsf-stk-bob{width:100%;height:100%}' +
+        '.fsf-stk-bob{animation:fsf-bob 6s ease-in-out infinite;animation-delay:var(--bd)}.fsf-stk.is-drag .fsf-stk-bob{animation-play-state:paused}' +
+        '.fsf-stk-body{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--c);rotate:var(--r);cursor:grab;transition:background-color .2s;box-shadow:inset 0 0 0 .028em rgba(255,255,255,.5),inset 0 -.045em .08em rgba(0,0,0,.08),0 calc(.018em + var(--lift,0) * .14em) calc(.035em + var(--lift,0) * .2em) rgba(30,18,6,calc(.2 + var(--lift,0) * .08))}' +
+        '.fsf-stk.is-drag .fsf-stk-body{cursor:grabbing}.fsf-fruit{position:absolute;left:50%;top:50%;width:var(--f);height:var(--f);margin:calc(var(--f) / -2) 0 0 calc(var(--f) / -2);max-width:none;overflow:visible;pointer-events:none}' +
+        '.fsf-contact{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem 2rem;padding:0 1.5rem clamp(2rem,4cqw,3.25rem);font-size:.9375rem}' +
+        '.fsf-mail{position:relative;display:inline-flex;align-items:center;gap:.65em;padding:.55em 1.1em .55em .55em;border-radius:999px;border:1px solid color-mix(in oklab,var(--fsf-ink) 16%,transparent);font-weight:500;transition:background-color .35s,color .35s,border-color .35s,translate .45s ' + EASE_BOUNCE + '}' +
+        '.fsf-mail:hover{background:var(--fsf-ink);color:var(--fsf-bg);border-color:var(--fsf-ink);translate:0 -2px}' +
+        '.fsf-mail-ico{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--fsf-accent);color:#fff;flex:none;transition:rotate .5s ' + EASE_BOUNCE + '}.fsf-mail:hover .fsf-mail-ico{rotate:-14deg}.fsf-mail-ico svg{width:1.05em;height:1.05em}' +
+        '.fsf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem;margin:0;padding:0;list-style:none}' +
+        '.fsf-link{position:relative;display:inline-block;padding:.25em 0;color:var(--fsf-muted);transition:color .25s}.fsf-link:hover{color:var(--fsf-ink)}' +
+        '.fsf-link svg{position:absolute;left:0;bottom:-.2em;width:100%;height:.42em;pointer-events:none}.fsf-link path{fill:none;stroke:var(--fsf-accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset .5s ' + EASE_OUT + '}.fsf-link:hover path{stroke-dashoffset:0}' +
+        '.fsf-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 clamp(1rem,4cqw,3rem);padding:1.1rem 0 1.4rem;border-top:1px solid color-mix(in oklab,var(--fsf-ink) 12%,transparent);font-size:.8125rem;color:var(--fsf-muted)}.fsf-bar p{margin:0}' +
+        '.fsf-top{display:inline-flex;align-items:center;gap:.5em;padding:.3em 0;transition:color .25s}.fsf-top:hover{color:var(--fsf-ink)}' +
+        '.fsf-top i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;border:1px solid color-mix(in oklab,var(--fsf-ink) 16%,transparent);overflow:hidden;font-style:normal}.fsf-top svg{width:.9em;height:.9em}.fsf-top:hover svg{animation:fsf-hop .55s ' + EASE_OUT + '}' +
+        '.fsf:not([data-in]) .fsf-ch,.fsf:not([data-in]) .fsf-p,.fsf:not([data-in]) .fsf-dot,.fsf:not([data-in]) .fsf-stk-in,.fsf:not([data-in]) .fsf-sub span,.fsf:not([data-in]) .fsf-rise{opacity:0}' +
+        '.fsf[data-in] .fsf-ch{animation:fsf-rise .9s ' + EASE_OUT + ' both;animation-delay:calc(var(--i) * 38ms)}' +
+        '.fsf[data-in] .fsf-p{animation:fsf-draw var(--dur) cubic-bezier(.45,.05,.4,1) both;animation-delay:calc(var(--base) + var(--d))}' +
+        '.fsf[data-in] .fsf-dot{animation:fsf-dot .45s ' + EASE_BOUNCE + ' both;animation-delay:calc(var(--base) + var(--d))}' +
+        '.fsf[data-in] .fsf-script svg{animation:fsf-pop .6s ' + EASE_BOUNCE + ' both;animation-delay:calc(var(--base) + var(--total))}' +
+        '.fsf-script[data-out] .fsf-p{animation:fsf-erase .34s cubic-bezier(.55,0,.8,.2) both;animation-delay:calc(var(--d) * .18)}' +
+        '.fsf[data-in] .fsf-stk-in{animation:fsf-slap .75s ' + EASE_OUT + ' both;animation-delay:var(--sd)}' +
+        '.fsf[data-in] .fsf-sub span{animation:fsf-up .8s ' + EASE_OUT + ' both;animation-delay:calc(1.05s + var(--i) * 110ms)}' +
+        '.fsf[data-in] .fsf-rise{animation:fsf-up .8s ' + EASE_OUT + ' both;animation-delay:calc(1.4s + var(--i) * 120ms)}' +
+        '@keyframes fsf-rise{from{opacity:0;transform:translateY(.55em) rotate(9deg)}to{opacity:1;transform:none}}' +
+        '@keyframes fsf-draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}' +
+        '@keyframes fsf-erase{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}' +
+        '@keyframes fsf-dot{from{transform:scale(0)}to{transform:none}}' +
+        '@keyframes fsf-pop{0%,100%{transform:none}35%{transform:scale(1.05,.93)}65%{transform:scale(.98,1.03)}}' +
+        '@keyframes fsf-wig{0%,100%{transform:none}30%{transform:translateY(-14px) rotate(-5deg)}60%{transform:translateY(3px) rotate(2deg)}}' +
+        '@keyframes fsf-slap{0%{opacity:0;transform:translateY(-.5em) scale(1.75) rotate(var(--spin))}45%{opacity:1}60%{transform:scale(.9) rotate(0deg)}80%{transform:scale(1.04)}100%{opacity:1;transform:none}}' +
+        '@keyframes fsf-bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-.035em) rotate(1.6deg)}}' +
+        '@keyframes fsf-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}' +
+        '@keyframes fsf-hop{0%{transform:none}45%{transform:translateY(-160%)}46%{transform:translateY(160%)}100%{transform:none}}' +
+        '@container (max-width: 640px){.fsf-cluster{font-size:10.4cqw}.fsf-stage{padding:26cqw 4cqw 20cqw}.fsf-contact{flex-direction:column;gap:1.1rem}.fsf-bar{flex-direction:column-reverse;gap:.4rem;text-align:center}}';
 
-      root.innerHTML =
-        '<style>' + SSF_CSS + '</style>' +
-        '<div class="ssf-top">' +
-          '<a class="ssf-nav" href="#top"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="' + starPath(11, 48, 30, 0, 0, 0.3, 7) + '" fill="currentColor"/></svg><span>top</span></a>' +
-          '<a class="ssf-logo" href="#top" aria-label="damru, home"><svg viewBox="' + smallVb + '" aria-hidden="true"><path d="' + word.main + word.extra.join('') + '" data-draw="" transform="skewX(-9)"/></svg></a>' +
-          '<span></span>' +
-        '</div>' +
-        '<div class="ssf-panel">' +
-          '<div class="ssf-cols">' +
-            '<div class="ssf-col" style="--c:0"><h3 class="ssf-tag">modules</h3><ul class="ssf-big">' +
-              '<li class="ssf-line" style="--i:0"><a href="#workflow">damru cli</a></li>' +
-              '<li class="ssf-line" style="--i:1"><a href="#experiment">experimentation</a></li>' +
-              '<li class="ssf-line" style="--i:2"><a href="#context-menus">terminal &amp; vscode</a></li>' +
-            '</ul></div>' +
-            '<div class="ssf-col" style="--c:1"><h3 class="ssf-tag">stack</h3><div class="ssf-big">' +
-              '<span class="ssf-line" style="--i:0"><span>flagsmith oss</span></span>' +
-              '<span class="ssf-line" style="--i:1"><span>localhost:8000</span></span>' +
-            '</div><a class="ssf-map" href="#experiment">Open Workbench<svg viewBox="0 0 88 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5C7 1 11 1 15 4S24 8 29 4S38 0 43 4S52 8 57 4S66 1 71 4S80 7 87 3" data-draw=""/></svg></a></div>' +
-            '<div class="ssf-col" style="--c:2"><h3 class="ssf-tag">contact</h3><ul class="ssf-big">' +
-              '<li class="ssf-line" style="--i:0"><a href="https://github.com/PTejasKr" target="_blank" rel="noopener noreferrer">@PTejasKr</a></li>' +
-              '<li class="ssf-line" style="--i:1"><a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer">github repo</a></li>' +
-            '</ul><p class="ssf-note">*built for flagsmith experimentation &amp; open source.</p></div>' +
+      const farewells = ['bye!', 'ship!', 'test!', 'ciao!', 'cheers!'];
+      const stickers = [
+        { fruit: 'strawberry', x: 2, y: 66, size: 0.92, rotate: -8 },
+        { fruit: 'banana', x: 10.5, y: 98, size: 0.72, rotate: 10 },
+        { fruit: 'chili', x: 63, y: -28, size: 0.64, rotate: -10, shape: 'oval', behind: true },
+        { fruit: 'orange', x: 99, y: 84, size: 0.56, rotate: 6, shape: 'oval' },
+      ];
+      const links = [
+        { label: 'Workflow', href: '#workflow' },
+        { label: 'Experiment', href: '#experiment' },
+        { label: 'Modules', href: '#context-menus' },
+        { label: 'Security', href: '#security' },
+      ];
+      let wordIndex = 0, redraw = false, fruits = stickers.map((s) => s.fruit);
+      const SCRIPT_UNIT = 0.0052, SCRIPT_PAD_L = 70, SCRIPT_PAD_R = 90;
+      const fmt = (n) => +n.toFixed(4) + 'em';
+      const clampOffset = (v, min, max) => (min > max ? (min + max) / 2 : Math.min(max, Math.max(min, v)));
+      const spring = (x, v, target, k, damp) => { const nv = (v + (target - x) * k) * damp; return [x + nv, nv]; };
+
+      const charsHtml = [...'Thank You,'].map((ch, i) => '<span class="fsf-ch" style="--i:' + i + '">' + (ch === ' ' ? '&nbsp;' : ch) + '</span>').join('');
+      const stickerHtml = (s, i) => {
+        const h = s.size || 0.8, w = s.shape === 'oval' ? h * 1.3 : h;
+        return '<div class="fsf-stk' + (s.behind ? ' is-behind' : '') + '" data-i="' + i + '" style="--x:' + s.x + '%;--y:' + s.y + '%;--w:' + w + 'em;--h:' + h + 'em">' +
+          '<div class="fsf-stk-in" style="--sd:' + (0.7 + i * 0.13).toFixed(2) + 's;--spin:' + (i % 2 ? 24 : -24) + 'deg">' +
+            '<div class="fsf-stk-bob" style="--bd:' + (-i * 1.7) + 's">' +
+              '<button type="button" class="fsf-stk-body" style="--c:' + PAPER[fruits[i]] + ';--r:' + (s.rotate || 0) + 'deg;--f:' + (h * 0.86) + 'em" aria-label="' + NAMES[fruits[i]] + ' sticker">' +
+                '<svg class="fsf-fruit" viewBox="-50 -50 100 100" aria-hidden="true">' + ART[fruits[i]] + '</svg>' +
+              '</button>' +
+            '</div>' +
           '</div>' +
-          '<div class="ssf-stage"><div class="ssf-stage-in" id="ssfStageIn" style="margin-bottom:' + round(-((vbH - cutH) / vbW) * 100) + '%">' +
-            '<button type="button" class="ssf-wm-btn" id="ssfReplay" aria-label="Write damru again">' +
-              '<svg class="ssf-wm" viewBox="' + [vbX, vbY, vbW, vbH].map(round).join(' ') + '" aria-hidden="true"><g transform="skewX(-9)"><path d="' + word.main + '" data-draw="" style="--dur:' + drawDur + 's;--at:' + writeAt + 's"/>' +
-                word.extra.map((d, k) => '<path d="' + d + '" data-draw="" style="--dur:.28s;--at:' + round(writeAt + drawDur + k * 0.16) + 's"/>').join('') +
-              '</g></svg>' +
-            '</button>' + stickerHtml +
-          '</div></div>' +
-          '<div class="ssf-credits" id="ssfCredits"><button type="button" class="ssf-pill" id="ssfCredBtn" style="--end:' + round(endAt) + 's">credits</button></div>' +
         '</div>';
+      };
 
-      root.querySelectorAll('path[data-draw]').forEach((p) => p.style.setProperty('--l', Math.ceil(p.getTotalLength()) + 1 + 'px'));
+      const renderScript = (word) => {
+        const laid = layoutWord(word);
+        const sc = { ...timeWord(laid.glyphs), width: laid.width };
+        const slotW = sc.width * SCRIPT_UNIT, vbW = sc.width + SCRIPT_PAD_L + SCRIPT_PAD_R, vbH = SCRIPT_BOTTOM - SCRIPT_TOP;
+        const layer = (kind) => {
+          const off = kind === 's' ? 'translate(6,8)' : kind === 'h' ? 'translate(-5,-6)' : '';
+          const w = kind === 'h' ? 7 : SCRIPT_STROKE;
+          return '<g class="fsf-' + kind + '" transform="' + off + '">' + sc.glyphs.map((g, gi) =>
+            '<g transform="translate(' + g.x + ',0)"><g class="fsf-g" style="--gi:' + gi + '">' +
+              g.strokes.map((st) => '<path class="fsf-p" d="' + st.d + '" pathLength="1" stroke-width="' + w + '" style="--d:' + (st.delay + (kind === 's' ? 0.06 : kind === 'h' ? 0.1 : 0)).toFixed(3) + 's;--dur:' + st.dur.toFixed(3) + 's"/>').join('') +
+              g.dots.map((p) => '<circle class="fsf-dot" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (kind === 'h' ? 4 : SCRIPT_STROKE / 2) + '" style="--d:' + p.delay.toFixed(3) + 's"/>').join('') +
+            '</g></g>'
+          ).join('') + '</g>';
+        };
+        return {
+          slotW,
+          svg: '<svg viewBox="' + (-SCRIPT_PAD_L) + ' ' + SCRIPT_TOP + ' ' + vbW + ' ' + vbH + '" style="left:' + fmt(-SCRIPT_PAD_L * SCRIPT_UNIT) + ';top:' + fmt(0.8 + SCRIPT_TOP * SCRIPT_UNIT) + ';width:' + fmt(vbW * SCRIPT_UNIT) + ';height:' + fmt(vbH * SCRIPT_UNIT) + ';--base:' + (redraw ? '0s' : '0.45s') + ';--total:' + sc.total.toFixed(3) + 's" aria-hidden="true"><g transform="rotate(-6 0 0) skewX(-10)">' + layer('s') + layer('m') + layer('h') + '</g></svg>',
+        };
+      };
+
+      const initSc = renderScript(farewells[0]);
+      root.innerHTML =
+        '<style>' + FSF_CSS + '</style>' +
+        '<div class="fsf-stage" id="fsfStage"><div class="fsf-cluster" id="fsfCluster">' +
+          stickers.map((s, i) => s.behind ? stickerHtml(s, i) : '').join('') +
+          '<h2 class="fsf-head"><span class="fsf-line" aria-hidden="true">' + charsHtml + '</span>' +
+            '<button type="button" class="fsf-script" id="fsfScriptBtn" style="width:' + fmt(initSc.slotW) + '" aria-label="Cycle farewell">' + initSc.svg + '</button>' +
+          '</h2>' +
+          '<p class="fsf-sub"><span style="--i:0">From Flag to Winner.</span><span style="--i:1">Built with Flagsmith &amp; Damru.</span></p>' +
+          stickers.map((s, i) => s.behind ? '' : stickerHtml(s, i)).join('') +
+        '</div></div>' +
+        '<div class="fsf-contact">' +
+          '<a class="fsf-mail fsf-rise" style="--i:0" href="https://github.com/PTejasKr" target="_blank" rel="noopener noreferrer">' +
+            '<span class="fsf-mail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>' +
+            '<span>@PTejasKr</span>' +
+          '</a>' +
+          '<ul class="fsf-links fsf-rise" style="--i:1">' + links.map((l) => '<li><a class="fsf-link" href="' + l.href + '">' + l.label + '<svg viewBox="0 0 40 6" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,3C4,0.5 6,0.5 9,3S14,5.5 17,3S22,0.5 25,3S30,5.5 33,3S37,0.5 39,2.5"/></svg></a></li>').join('') + '</ul>' +
+        '</div>' +
+        '<div class="fsf-bar fsf-rise" style="--i:2"><p>&copy; 2026 Damru</p><button type="button" class="fsf-top" id="fsfTopBtn">Back to top<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5L8 3L12.5 7.5"/></svg></i></button></div>';
 
       const io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) { root.classList.add('is-in'); io.disconnect(); }
-      }, { threshold: 0.05 });
+        if (entries.some((e) => e.isIntersecting)) { root.setAttribute('data-in', ''); io.disconnect(); }
+      }, { threshold: 0.1 });
       io.observe(root);
 
-      const updateScroll = () => {
-        const r = root.getBoundingClientRect();
-        const vh = document.documentElement.clientHeight || r.height;
-        const span = Math.min(r.height, vh) || 1;
-        const p = clamp((vh - r.top) / span, 0, 1);
-        root.style.setProperty('--ssf-sp', (1 - Math.pow(1 - p, 2)).toFixed(4));
-      };
-      addEventListener('scroll', () => requestAnimationFrame(updateScroll), { passive: true });
-      updateScroll();
+      const scriptBtn = document.getElementById('fsfScriptBtn');
+      scriptBtn.addEventListener('click', () => {
+        if (scriptBtn.hasAttribute('data-out')) return;
+        scriptBtn.setAttribute('data-out', '');
+        setTimeout(() => {
+          wordIndex = (wordIndex + 1) % farewells.length;
+          redraw = true;
+          const next = renderScript(farewells[wordIndex]);
+          scriptBtn.removeAttribute('data-out');
+          scriptBtn.style.width = fmt(next.slotW);
+          scriptBtn.innerHTML = next.svg;
+        }, 420);
+      });
 
-      const copyBtn = document.getElementById('ssfCopyBtn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText('https://github.com/PTejasKr'); } catch {}
-          copyBtn.classList.add('is-copied');
-          setTimeout(() => copyBtn.classList.remove('is-copied'), 2200);
+      document.getElementById('fsfTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      const cluster = document.getElementById('fsfCluster');
+      const stkEls = [...root.querySelectorAll('.fsf-stk')];
+      const bodyEls = stkEls.map((el) => el.querySelector('.fsf-stk-body'));
+      const anim = { raf: 0, px: 0, py: 0, tpx: 0, tpy: 0, s: stickers.map(() => ({ ox: 0, oy: 0, x: 0, y: 0, vx: 0, vy: 0, tilt: 0, lift: 0, liftT: 0, drag: false, moved: false, sx: 0, sy: 0, ox0: 0, oy0: 0, min: [-1, -1], max: [1, 1] })) };
+
+      const step = () => {
+        const W = cluster.offsetWidth || 1;
+        let busy = false;
+        anim.px += (anim.tpx - anim.px) * 0.07; anim.py += (anim.tpy - anim.py) * 0.07;
+        if (Math.abs(anim.tpx - anim.px) > 0.001 || Math.abs(anim.tpy - anim.py) > 0.001) busy = true;
+        anim.s.forEach((s, i) => {
+          const el = stkEls[i];
+          const depth = 0.6 + ((i * 37) % 10) / 12;
+          const tx = s.ox * W + (s.drag ? 0 : anim.px * 10 * depth);
+          const ty = s.oy * W + (s.drag ? 0 : anim.py * 7 * depth);
+          const k = s.drag ? 0.42 : 0.16, damp = s.drag ? 0.55 : 0.66;
+          [s.x, s.vx] = spring(s.x, s.vx, tx, k, damp);
+          [s.y, s.vy] = spring(s.y, s.vy, ty, k, damp);
+          s.tilt += (Math.max(-16, Math.min(16, s.vx * 1.1)) - s.tilt) * 0.2;
+          s.lift += (s.liftT - s.lift) * 0.2;
+          if (Math.abs(tx - s.x) > 0.05 || Math.abs(ty - s.y) > 0.05 || Math.abs(s.vx) > 0.02 || Math.abs(s.vy) > 0.02 || Math.abs(s.liftT - s.lift) > 0.002) busy = true;
+          el.style.transform = 'translate3d(' + s.x.toFixed(2) + 'px,' + s.y.toFixed(2) + 'px,0) rotate(' + s.tilt.toFixed(2) + 'deg) scale(' + (1 + s.lift * 0.08).toFixed(4) + ')';
+          el.style.setProperty('--lift', s.lift.toFixed(3));
         });
-      }
+        anim.raf = busy ? requestAnimationFrame(step) : 0;
+      };
+      const kick = () => { if (!anim.raf) anim.raf = requestAnimationFrame(step); };
 
-      const credWrap = document.getElementById('ssfCredits');
-      const credBtn = document.getElementById('ssfCredBtn');
-      let popEl = null;
-      credBtn.addEventListener('click', () => {
-        if (popEl) { popEl.remove(); popEl = null; return; }
-        popEl = document.createElement('ul');
-        popEl.className = 'ssf-pop';
-        popEl.innerHTML = '<li><b>design &amp; code</b><strong>damru</strong></li><li><b>flags</b><strong>flagsmith oss</strong></li><li><b>stickers</b><strong>drawn in code, peel freely</strong></li>';
-        credWrap.prepend(popEl);
-      });
+      const swapFruit = (i) => {
+        const cur = fruits[i];
+        let next = cur;
+        for (let k = 1; k <= FRUITS.length; k++) {
+          const f = FRUITS[(FRUITS.indexOf(cur) + k) % FRUITS.length];
+          if (!fruits.includes(f)) { next = f; break; }
+        }
+        fruits[i] = next;
+        const b = bodyEls[i];
+        b.style.setProperty('--c', PAPER[next]);
+        b.querySelector('svg').innerHTML = ART[next];
+        b.animate([{ transform: 'perspective(30em) rotateY(-90deg) scale(1.06)' }, { transform: 'perspective(30em) rotateY(0deg)' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      };
 
-      document.getElementById('ssfReplay').addEventListener('click', () => {
-        root.classList.remove('is-in');
-        void root.offsetWidth;
-        root.classList.add('is-in');
-      });
-
-      const stage = document.getElementById('ssfStageIn');
-      let zTop = 10;
-      root.querySelectorAll('.ssf-st').forEach((host, idx) => {
-        const btn = host.querySelector('.ssf-st-btn');
-        let st = null;
+      bodyEls.forEach((btn, i) => {
         btn.addEventListener('pointerdown', (e) => {
           if (e.button !== 0) return;
-          const r = stage.getBoundingClientRect();
+          const r = root.getBoundingClientRect(), c = cluster.getBoundingClientRect(), W = c.width || 1, sp = stickers[i];
+          const hx = c.left + (sp.x / 100) * c.width, hy = c.top + (sp.y / 100) * c.height, s = anim.s[i];
+          s.min = [(r.left + 24 - hx) / W, (r.top + 24 - hy) / W]; s.max = [(r.right - 24 - hx) / W, (r.bottom - 24 - hy) / W];
           btn.setPointerCapture(e.pointerId);
-          host.style.zIndex = String(++zTop);
-          st = { id: e.pointerId, sx: parseFloat(host.style.left), sy: parseFloat(host.style.top), px: e.clientX, py: e.clientY, lx: e.clientX, t: performance.now(), tilt: 0, w: r.width, h: r.height, went: false };
+          s.drag = true; s.moved = false; s.sx = e.clientX; s.sy = e.clientY; s.ox0 = s.ox; s.oy0 = s.oy; s.liftT = 1;
+          stkEls.forEach((el, j) => el.classList.toggle('is-top', j === i));
+          stkEls[i].classList.add('is-drag');
+          kick();
         });
         btn.addEventListener('pointermove', (e) => {
-          if (!st || st.id !== e.pointerId) return;
-          const dx = e.clientX - st.px, dy = e.clientY - st.py;
-          if (!st.went && Math.hypot(dx, dy) < 4) return;
-          if (!st.went) host.classList.add('is-drag');
-          st.went = true;
-          host.style.left = clamp(st.sx + (dx / st.w) * 100, 1, 99) + '%';
-          host.style.top = clamp(st.sy + (dy / st.h) * 100, -70, 96) + '%';
-          const now = performance.now();
-          st.tilt = st.tilt * 0.75 + clamp(((e.clientX - st.lx) / Math.max(1, now - st.t)) * 22, -24, 24) * 0.25;
-          st.lx = e.clientX; st.t = now;
-          host.style.setProperty('--tilt', st.tilt.toFixed(2) + 'deg');
+          const s = anim.s[i]; if (!s.drag) return;
+          const W = cluster.offsetWidth || 1, dx = e.clientX - s.sx, dy = e.clientY - s.sy;
+          if (!s.moved && Math.hypot(dx, dy) > 5) s.moved = true;
+          if (!s.moved) return;
+          s.ox = clampOffset(s.ox0 + dx / W, s.min[0], s.max[0]);
+          s.oy = clampOffset(s.oy0 + dy / W, s.min[1], s.max[1]);
+          kick();
         });
-        const finish = (e) => {
-          if (!st || st.id !== e.pointerId) return;
-          st = null;
-          host.classList.remove('is-drag');
-          host.style.setProperty('--tilt', '0deg');
+        const end = (e) => {
+          const s = anim.s[i]; if (!s.drag) return;
+          s.drag = false; s.liftT = 0; stkEls[i].classList.remove('is-drag');
+          if (e.type === 'pointerup' && !s.moved) swapFruit(i);
+          kick();
         };
-        btn.addEventListener('pointerup', finish);
-        btn.addEventListener('pointercancel', finish);
-        btn.addEventListener('dblclick', () => {
-          host.style.left = items[idx].home.x + '%';
-          host.style.top = items[idx].home.y + '%';
-        });
+        btn.addEventListener('pointerup', end);
+        btn.addEventListener('pointercancel', end);
       });
+
+      document.getElementById('fsfStage').addEventListener('dblclick', (e) => {
+        if (e.target.closest('button,a')) return;
+        anim.s.forEach((s) => { s.ox = 0; s.oy = 0; });
+        kick();
+      });
+      root.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = root.getBoundingClientRect();
+        anim.tpx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        anim.tpy = ((e.clientY - r.top) / r.height) * 2 - 1;
+        kick();
+      });
+      root.addEventListener('pointerleave', () => { anim.tpx = 0; anim.tpy = 0; kick(); });
     })();
   </script>
 </body>
