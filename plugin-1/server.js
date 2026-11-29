@@ -1470,7 +1470,7 @@ const HTML_PAGE = `<!DOCTYPE html>
         '<div class="ssf-top">' +
           '<a class="ssf-nav" href="#top"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="' + starPath(11, 48, 30, 0, 0, 0.3, 7) + '" fill="currentColor"/></svg><span>top</span></a>' +
           '<a class="ssf-logo" href="#top" aria-label="damru, home"><svg viewBox="' + smallVb + '" aria-hidden="true"><path d="' + word.main + word.extra.join('') + '" data-draw="" transform="skewX(-9)"/></svg></a>' +
-          '<a class="ssf-chat" href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" fill="currentColor"/></svg></a>' +
+          '<span></span>' +
         '</div>' +
         '<div class="ssf-panel">' +
           '<div class="ssf-cols">' +
@@ -1484,7 +1484,7 @@ const HTML_PAGE = `<!DOCTYPE html>
               '<span class="ssf-line" style="--i:1"><span>localhost:8000</span></span>' +
             '</div><a class="ssf-map" href="#experiment">Open Workbench<svg viewBox="0 0 88 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5C7 1 11 1 15 4S24 8 29 4S38 0 43 4S52 8 57 4S66 1 71 4S80 7 87 3" data-draw=""/></svg></a></div>' +
             '<div class="ssf-col" style="--c:2"><h3 class="ssf-tag">contact</h3><ul class="ssf-big">' +
-              '<li class="ssf-line" style="--i:0"><button type="button" class="ssf-copy" id="ssfCopyBtn"><span class="ssf-addr">hello@damru.dev</span><span class="ssf-done" aria-hidden="true">copied, talk soon!</span></button></li>' +
+              '<li class="ssf-line" style="--i:0"><a href="https://github.com/PTejasKr" target="_blank" rel="noopener noreferrer">@PTejasKr</a></li>' +
               '<li class="ssf-line" style="--i:1"><a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer">github repo</a></li>' +
             '</ul><p class="ssf-note">*built for flagsmith experimentation &amp; open source.</p></div>' +
           '</div>' +
@@ -1516,11 +1516,13 @@ const HTML_PAGE = `<!DOCTYPE html>
       updateScroll();
 
       const copyBtn = document.getElementById('ssfCopyBtn');
-      copyBtn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText('hello@damru.dev'); } catch {}
-        copyBtn.classList.add('is-copied');
-        setTimeout(() => copyBtn.classList.remove('is-copied'), 2200);
-      });
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText('https://github.com/PTejasKr'); } catch {}
+          copyBtn.classList.add('is-copied');
+          setTimeout(() => copyBtn.classList.remove('is-copied'), 2200);
+        });
+      }
 
       const credWrap = document.getElementById('ssfCredits');
       const credBtn = document.getElementById('ssfCredBtn');
