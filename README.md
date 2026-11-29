@@ -1,8 +1,15 @@
 # DAMRU
 
 [![CI](https://github.com/PTejasKr/DAMRU/actions/workflows/ci.yml/badge.svg)](https://github.com/PTejasKr/DAMRU/actions/workflows/ci.yml)
+[![Fly.io Deployment](https://img.shields.io/badge/Fly.io-damru.fly.dev-brightgreen)](https://damru.fly.dev/)
 
 **Primary Project:** [`damru/`](./damru) — a standalone Rust + TypeScript contributor-onboarding CLI and verifier for Flagsmith that checks prerequisites in parallel, selects the smoothest Docker Compose profile, orchestrates Flagsmith's Makefiles, and proves the local stack works end to end by creating, evaluating, and deleting a temporary flag.
+
+## Deployment Status
+
+- **Live App:** [https://damru.fly.dev/](https://damru.fly.dev/) (Fly.io · `sin`)
+- **Health Endpoint:** [https://damru.fly.dev/health](https://damru.fly.dev/health)
+- **Live Embed Widget:** [https://damru.fly.dev/embed](https://damru.fly.dev/embed)
 
 ## Screenshots
 
@@ -21,11 +28,12 @@
 ### DAMRU Suite
 ![Damru Suite](./docs/screenshots/damru-suite.png)
 
-## Repository Layout
+## Packages & Repository Layout
 
-- [`damru/`](./damru) — **Core CLI & Verifier**: Rust CLI, data-driven `checks/*.toml`, atomic `status.json`, security protocols SP-01..SP-12, and `ts-verify` (live Flagsmith verifier).
-- [`plugin-1/`](./plugin-1) — **Web Showcase & Live Experimentation App**: Interactive web UI with `/api/evaluate`, `/api/track`, `/api/simulate`, `/api/extract`, `/api/stream` (SSE), and `/embed` widget.
-- [`track3-oss-flagsmith-plugin/`](./track3-oss-flagsmith-plugin) — **Companion Flagsmith Utilities**: Local Flagsmith `docker-compose.yml`, Python terminal dashboard (`flagsmith_cli_plugin.py`), and VS Code inline inspector (`vscode-flagsmith-inline/`).
+- [`damru/`](./damru) — **Core CLI & Verifier (`flagsmith-doctor` & `@damru/flagsmith-verify`)**: Rust CLI ([`Cargo.toml`](./damru/Cargo.toml)), data-driven `checks/*.toml`, atomic `status.json`, security protocols SP-01..SP-12, and `ts-verify` ([`package.json`](./damru/ts-verify/package.json)).
+- [`plugin-1/`](./plugin-1) — **Web Showcase & Live Experimentation App (`damru-frontend`)**: Interactive web UI ([`package.json`](./plugin-1/package.json)) deployed at [https://damru.fly.dev/](https://damru.fly.dev/) with `/api/evaluate`, `/api/track`, `/api/simulate`, `/api/extract`, `/api/stream` (SSE), and `/embed` widget.
+- [`plugin-3/`](./plugin-3) — **Companion Flagsmith Utilities (`flagsmith-inline-inspector`)**: Local Flagsmith `docker-compose.yml`, Python terminal dashboard (`flagsmith_cli_plugin.py`), and VS Code inline inspector ([`vscode-flagsmith-inline/`](./plugin-3/vscode-flagsmith-inline)).
+- **Releases & Packages:** [GitHub Releases](https://github.com/PTejasKr/DAMRU/releases) · [GitHub Packages](https://github.com/PTejasKr?tab=packages)
 
 ## Quickstart
 

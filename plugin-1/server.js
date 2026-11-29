@@ -895,7 +895,12 @@ const HTML_PAGE = `<!DOCTYPE html>
     </div>
 
     <div class="footer-mid">
-      <div style="font-size:18px;font-weight:500">Real telemetry, no guesswork.</div>
+      <div class="footer-links">
+        <a href="https://github.com/PTejasKr/DAMRU#packages--repository-layout" target="_blank" rel="noopener noreferrer">Packages</a>
+        <a href="https://github.com/PTejasKr/DAMRU/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="/health" target="_blank" rel="noopener noreferrer">Status: Live</a>
+      </div>
+      <div style="font-size:18px;font-weight:500">Deployed on Fly.io &middot; Real telemetry, no guesswork.</div>
     </div>
 
     <h2 class="mega-wordmark" style="color:var(--ink-dark)">Damru</h2>
