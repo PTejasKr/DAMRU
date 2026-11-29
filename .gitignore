@@ -14,3 +14,7 @@ __pycache__/
 *.log
 *.token
 *.key
+
+# Video & scratch intermediates
+.tmp/
+*.mp4
