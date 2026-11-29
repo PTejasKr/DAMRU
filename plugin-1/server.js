@@ -370,16 +370,20 @@ const HTML_PAGE = `<!DOCTYPE html>
     .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42; animation: heroZoom 18s ease-in-out infinite alternate; pointer-events: none; }
     @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
     .hero-vignette { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.22) 45%, rgba(0,0,0,0.9) 100%); pointer-events: none; }
-    .hero-inner { position: relative; z-index: 2; }
+    .hero-inner { position: relative; z-index: 2; width: 100%; }
     .mega-wordmark {
+      display: block;
+      width: 100%;
       font-family: var(--display);
       font-weight: 400;
-      font-size: clamp(48px, 12.6vw, 188px);
-      letter-spacing: -0.015em;
-      line-height: 1.1;
+      font-size: clamp(64px, 31vw, 520px);
+      letter-spacing: -0.02em;
+      line-height: 0.98;
       margin: 0;
+      text-align: center;
       user-select: none;
       white-space: nowrap;
+      overflow: hidden;
     }
     .utility-row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; margin-top: 22px; }
     .utility-nav { display: flex; flex-direction: column; gap: 4px; color: var(--muted-dark); font-size: clamp(26px, 3vw, 44px); line-height: 1.12; font-weight: 500; }
@@ -573,7 +577,6 @@ const HTML_PAGE = `<!DOCTYPE html>
       .hero { padding: 16px 16px 28px; }
       .band-cream, .band-dark, .context-band, .band-dark-end { padding: 64px 16px; }
       .footer-full { padding: 84px 16px 20px; }
-      .mega-wordmark { font-size: clamp(40px, 16vw, 72px); }
       .workbench, .embed-card, .tier-card { padding: 18px; }
       .pill-btn { min-height: 40px; }
     }
@@ -913,7 +916,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       <div style="font-size:18px;font-weight:500">Deployed on Fly.io &middot; Real telemetry, no guesswork.</div>
     </div>
 
-    <h2 class="mega-wordmark" style="color:var(--ink-dark)">Damru</h2>
+    <h2 class="mega-wordmark" style="color:var(--ink-dark)"><span>Damru</span></h2>
   </footer>
 
   <script>
@@ -936,6 +939,26 @@ const HTML_PAGE = `<!DOCTYPE html>
       });
       el.appendChild(wrap);
     })();
+
+    // Fit every .mega-wordmark to fill 100% of container width in all orientations
+    function fitWordmarks() {
+      document.querySelectorAll('.mega-wordmark').forEach((el) => {
+        const inner = el.firstElementChild;
+        if (!inner || !el.clientWidth) return;
+        el.style.fontSize = '100px';
+        const measured = inner.getBoundingClientRect().width;
+        if (measured > 0) {
+          const target = Math.floor((100 * el.clientWidth / measured) * 0.99);
+          el.style.fontSize = Math.max(36, target) + 'px';
+        }
+      });
+    }
+    fitWordmarks();
+    window.addEventListener('resize', fitWordmarks, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(fitWordmarks, 120));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitWordmarks);
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       window.scrollTo(0, 0);
