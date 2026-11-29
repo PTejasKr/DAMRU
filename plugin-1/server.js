@@ -1444,7 +1444,7 @@ const HTML_PAGE = `<!DOCTYPE html>
           return '<g class="fsf-' + kind + '" transform="' + off + '">' + sc.glyphs.map((g, gi) =>
             '<g transform="translate(' + g.x + ',0)"><g class="fsf-g" style="--gi:' + gi + '">' +
               g.strokes.map((st) => '<path class="fsf-p" d="' + st.d + '" pathLength="1" stroke-width="' + w + '" style="--d:' + (st.delay + (kind === 's' ? 0.06 : kind === 'h' ? 0.1 : 0)).toFixed(3) + 's;--dur:' + st.dur.toFixed(3) + 's"/>').join('') +
-              g.dots.map((p) => '<circle class="fsf-dot" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (kind === 'h' ? 4 : SCRIPT_STROKE / 2) + '" style="--d:' + p.delay.toFixed(3) + 's"/>').join('') +
+              g.dots.map((p) => '<circle class="fsf-dot" cx="' + p.x + '" cy="' + p.y + '" r="' + (kind === 'h' ? 4 : SCRIPT_STROKE / 2) + '" style="--d:' + p.delay.toFixed(3) + 's"/>').join('') +
             '</g></g>'
           ).join('') + '</g>';
         };
