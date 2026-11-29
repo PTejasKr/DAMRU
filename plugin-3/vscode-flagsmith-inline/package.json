@@ -1,8 +1,17 @@
 {
-  "name": "flagsmith-inline-inspector",
+  "name": "@ptejaskr/flagsmith-inline-inspector",
   "displayName": "Flagsmith Inline Flag Inspector",
   "description": "Track 03: Displays live self-hosted Flagsmith feature flag states inline in your editor.",
   "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PTejasKr/DAMRU.git",
+    "directory": "plugin-3/vscode-flagsmith-inline"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "license": "BSD-3-Clause",
   "engines": {
     "vscode": "^1.85.0"
   },

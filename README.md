@@ -30,10 +30,10 @@
 
 ## Packages & Repository Layout
 
-- [`damru/`](./damru) — **Core CLI & Verifier (`flagsmith-doctor` & `@damru/flagsmith-verify`)**: Rust CLI ([`Cargo.toml`](./damru/Cargo.toml)), data-driven `checks/*.toml`, atomic `status.json`, security protocols SP-01..SP-12, and `ts-verify` ([`package.json`](./damru/ts-verify/package.json)).
-- [`plugin-1/`](./plugin-1) — **Web Showcase & Live Experimentation App (`damru-frontend`)**: Interactive web UI ([`package.json`](./plugin-1/package.json)) deployed at [https://damru.fly.dev/](https://damru.fly.dev/) with `/api/evaluate`, `/api/track`, `/api/simulate`, `/api/extract`, `/api/stream` (SSE), and `/embed` widget.
-- [`plugin-3/`](./plugin-3) — **Companion Flagsmith Utilities (`flagsmith-inline-inspector`)**: Local Flagsmith `docker-compose.yml`, Python terminal dashboard (`flagsmith_cli_plugin.py`), and VS Code inline inspector ([`vscode-flagsmith-inline/`](./plugin-3/vscode-flagsmith-inline)).
-- **Releases & Packages:** [GitHub Releases](https://github.com/PTejasKr/DAMRU/releases) · [GitHub Packages](https://github.com/PTejasKr?tab=packages)
+- [`damru/`](./damru) — **Core CLI & Verifier (`flagsmith-doctor` & `@ptejaskr/flagsmith-verify`)**: Rust CLI ([`Cargo.toml`](./damru/Cargo.toml)), data-driven `checks/*.toml`, atomic `status.json`, security protocols SP-01..SP-12, and `ts-verify` ([`package.json`](./damru/ts-verify/package.json)).
+- [`plugin-1/`](./plugin-1) — **Web Showcase & Live Experimentation App (`@ptejaskr/damru-plugin-1`)**: Interactive web UI ([`package.json`](./plugin-1/package.json)) deployed at [https://damru.fly.dev/](https://damru.fly.dev/) with `/api/evaluate`, `/api/track`, `/api/simulate`, `/api/extract`, `/api/stream` (SSE), `/embed`, and container image `ghcr.io/ptejaskr/damru-plugin-1:latest`.
+- [`plugin-3/`](./plugin-3) — **Companion Flagsmith Utilities (`damru-plugin-3` & `@ptejaskr/flagsmith-inline-inspector`)**: Standalone Python package ([`pyproject.toml`](./plugin-3/pyproject.toml)), local Flagsmith `docker-compose.yml`, and VS Code inline inspector ([`package.json`](./plugin-3/vscode-flagsmith-inline/package.json)).
+- **Releases & Packages:** [GitHub Releases](https://github.com/PTejasKr/DAMRU/releases) · [GitHub Packages](https://github.com/PTejasKr?tab=packages) · [Packages Workflow](./.github/workflows/packages.yml)
 
 ## Quickstart
 

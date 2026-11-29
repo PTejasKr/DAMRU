@@ -1,11 +1,29 @@
 {
-  "name": "damru-frontend",
+  "name": "@ptejaskr/damru-plugin-1",
   "version": "0.1.0",
-  "private": true,
-  "description": "DAMRU web frontend and Flagsmith live experimentation workbench",
-  "main": "server.js",
+  "description": "DAMRU Track 1: Flagsmith experimentation plugin, live SSE server, and web UI",
+  "main": "flagsmith-experiment-plugin.js",
+  "bin": {
+    "damru-plugin-1": "server.js"
+  },
+  "files": [
+    "server.js",
+    "flagsmith-experiment-plugin.js",
+    "assets/",
+    "Dockerfile",
+    "fly.toml"
+  ],
   "scripts": {
     "start": "node server.js",
     "test": "node --test test.js security_test.js"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PTejasKr/DAMRU.git",
+    "directory": "plugin-1"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "license": "BSD-3-Clause"
 }

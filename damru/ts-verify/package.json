@@ -1,7 +1,16 @@
 {
-  "name": "@damru/flagsmith-verify",
+  "name": "@ptejaskr/flagsmith-verify",
   "version": "0.1.0",
   "description": "TypeScript end-to-end verification wrapper for flagsmith-doctor (F6).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PTejasKr/DAMRU.git",
+    "directory": "damru/ts-verify"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "license": "BSD-3-Clause",
   "main": "dist/index.js",
   "bin": {
     "flagsmith-doctor-verify": "dist/cli.js"

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "damru-plugin-3"
+version = "0.1.0"
+description = "DAMRU Track 3: Flagsmith OSS terminal dashboard & local Flagsmith-compatible API server"
+requires-python = ">=3.10"
+license = { text = "BSD-3-Clause" }
+
+[project.urls]
+Repository = "https://github.com/PTejasKr/DAMRU"
+
+[project.scripts]
+damru-flagsmith-cli = "flagsmith_cli_plugin:main"
+
+[tool.setuptools]
+py-modules = ["flagsmith_cli_plugin"]

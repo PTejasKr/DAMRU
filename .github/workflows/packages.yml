@@ -1,0 +1,88 @@
+name: Publish Standalone Packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugin-1/**"
+      - "plugin-3/**"
+      - "damru/ts-verify/**"
+      - ".github/workflows/packages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-npm-packages:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "@ptejaskr/damru-plugin-1"
+            dir: "plugin-1"
+          - name: "@ptejaskr/flagsmith-inline-inspector"
+            dir: "plugin-3/vscode-flagsmith-inline"
+          - name: "@ptejaskr/flagsmith-verify"
+            dir: "damru/ts-verify"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://npm.pkg.github.com"
+      - name: Run tests if present
+        working-directory: ${{ matrix.dir }}
+        run: |
+          if [ -f package-lock.json ]; then npm ci; fi
+          npm test --if-present
+      - name: Publish to GitHub Packages
+        working-directory: ${{ matrix.dir }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "${{ matrix.name }}@${VERSION}" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "${{ matrix.name }}@${VERSION} already published, skipping."
+          else
+            npm publish --access public
+          fi
+
+  publish-docker-plugin-1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./plugin-1
+          push: true
+          tags: |
+            ghcr.io/ptejaskr/damru-plugin-1:latest
+            ghcr.io/ptejaskr/damru-plugin-1:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/PTejasKr/DAMRU
+
+  build-python-plugin-3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test and build plugin-3 wheel
+        working-directory: plugin-3
+        run: |
+          python -m unittest discover -p "test_*.py"
+          python -m pip install --upgrade build
+          python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: damru-plugin-3-dist
+          path: plugin-3/dist/
