@@ -895,29 +895,8 @@ const HTML_PAGE = `<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- 06 / FULL-SCREEN FOOTER (100dvh in #FFCED8) -->
-  <footer class="footer-full">
-    <div class="utility-row" style="margin-top:0">
-      <div class="utility-nav" style="color:rgba(20,17,18,0.75)">
-        <a href="#workflow" data-transition="Workflow">Workflow</a>
-        <a href="#experiment" data-transition="Experiment">Experiment</a>
-        <a href="#context-menus" data-transition="Modules">Modules</a>
-        <a href="#security" data-transition="Security">Security</a>
-      </div>
-      <a href="#top" class="pill-btn solid-red" data-transition="Damru">BACK TO TOP <span class="pill-circle"></span></a>
-    </div>
-
-    <div class="footer-mid">
-      <div class="footer-links">
-        <a href="https://github.com/PTejasKr/DAMRU#packages--repository-layout" target="_blank" rel="noopener noreferrer">Packages</a>
-        <a href="https://github.com/PTejasKr/DAMRU/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a href="/health" target="_blank" rel="noopener noreferrer">Status: Live</a>
-      </div>
-      <div style="font-size:18px;font-weight:500">Deployed on Fly.io &middot; Real telemetry, no guesswork.</div>
-    </div>
-
-    <h2 class="mega-wordmark" style="color:var(--ink-dark)"><span>Damru</span></h2>
-  </footer>
+  <!-- 06 / STICKER SLAP FOOTER -->
+  <footer class="ssf" id="ssfFooter" style="--ssf-paper:#fff4de;--ssf-panel:#4a6cf0;--ssf-ink:#141112;--ssf-cream:#fff4de;--ssf-accent:#dc2626;--ssf-sans:var(--sans);--ssf-wmh:46svh;min-height:100svh;position:relative;z-index:7"></footer>
 
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -1244,6 +1223,361 @@ const HTML_PAGE = `<!DOCTYPE html>
     }
 
     init();
+
+    // Sticker Slap Footer (Damru Edition)
+    (function initStickerSlapFooter() {
+      const root = document.getElementById('ssfFooter');
+      if (!root) return;
+
+      const SCRIPT = {
+        a: [10.2, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6.1 0 7.6 -2.2 7.6 -5L7.8 -10L7.8 -3C7.8 -0.8 8.8 -1 10.2 -1"],
+        b: [9.4, "M0 -1C2.8 -3 6.2 -12 6 -16.4C5.8 -19.8 1.8 -20 1.8 -16.4L1.8 -1L1.8 -6C2.4 -9 3.4 -10 4.8 -10C6.8 -10 8.2 -8 8.2 -5C8.2 -2 6.6 0 4.8 0C3.4 0 2.4 -0.6 1.8 -1.6C2.4 -0.6 3.4 0 4.8 0C6.6 0 7.8 -0.8 9.4 -1"],
+        c: [8.8, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C5.6 -10 6.6 -9.6 7 -8.6C6.6 -9.6 5.6 -10 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6 0 7 -1 8.8 -1"],
+        d: [10.2, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6.1 0 7.6 -2.2 7.6 -5L7.8 -19L7.8 -3C7.8 -0.8 8.8 -1 10.2 -1"],
+        e: [9.4, "M0 -1C3.4 -2.4 8 -4.4 8 -7.6C8 -9.4 6.6 -10.4 4.8 -10.4C2.2 -10.4 0.8 -7.8 0.8 -5C0.8 -1.8 2.6 0 5 0C6.8 0 8 -1 9.4 -1"],
+        f: [7, "M0 -1C2.8 -3 6.2 -12 6 -16.4C5.8 -19.8 1.8 -20 1.8 -16.4L1.8 7.2C1.8 9.6 3.2 9.6 3.8 7.6C4.4 5 4.8 -1 7 -1", "M-0.4 -9.4L5.4 -9.4"],
+        g: [9.6, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6.1 0 7.6 -2.2 7.6 -5L7.8 -10L7.8 4C7.8 8.6 5.8 9.6 4.2 9.6C2 9.6 1.4 7.6 2.8 6C4.6 4 7.4 1.4 9.6 -1"],
+        h: [10, "M0 -1C2.8 -3 6.2 -12 6 -16.4C5.8 -19.8 1.8 -20 1.8 -16.4L1.8 -1L1.8 -5.6C2.6 -8.6 4 -10 5.6 -10C7.2 -10 7.8 -8.8 7.8 -7L7.8 -3C7.8 -0.8 8.8 -1 10 -1"],
+        i: [5, "M0 -1C1.2 -1.4 2 -6 2.2 -10L2.2 -3C2.2 -0.8 3.4 -1 5 -1", "M2.4 -15.2L2.5 -15.3"],
+        m: [14.6, "M0 -1C1.2 -1.6 1.6 -6 1.8 -9.6L1.8 -1L1.8 -5.6C2.4 -8.6 3.4 -10 4.8 -10C6.2 -10 7 -9 7 -7L7 -1L7 -5.6C7.6 -8.6 8.6 -10 10 -10C11.4 -10 12.2 -9 12.2 -7L12.2 -3C12.2 -0.8 13.2 -1 14.6 -1"],
+        o: [9, "M0 -1C1.4 -1.4 1.4 -9.6 4.3 -10C2.5 -10 1 -7.8 1 -5C1 -2.2 2.5 0 4.3 0C6.1 0 7.6 -2.2 7.6 -5C7.6 -7.8 6.1 -10 4.3 -10C6 -10 7.4 -9.2 9 -9", "", 1],
+        p: [9.6, "M0 -1C1.2 -1.6 1.6 -6 1.8 -9.6L1.8 9L1.8 -5.6C2.4 -8.6 3.4 -10 5 -10C7 -10 8.2 -8 8.2 -5C8.2 -2 6.6 0 4.8 0C3.4 0 2.4 -0.6 1.8 -1.6C2.4 -0.6 3.4 0 4.8 0C6.6 0 7.8 -0.8 9.6 -1"],
+        r: [8.6, "M0 -1C1.2 -1.6 1.6 -6 1.8 -9.6L1.8 -1L1.8 -5.6C2.6 -8.6 4.2 -10 5.8 -10C6.8 -10 7.6 -9.6 8.2 -8.8", "", 1],
+        s: [8.4, "M0 -1C1.6 -2 3 -7 4.4 -10.2C5.6 -8 7.4 -6 7.4 -3.6C7.4 -1.2 5.6 0 3.6 0C2 0 1 -0.6 0.6 -1.6C1 -0.6 2 0 3.6 0C5.6 0 6.8 -0.8 8.4 -1"],
+        t: [6.6, "M0 -1C1 -1.4 2.2 -8 2.4 -15L2.4 -3.2C2.4 -0.8 4 -1 6.6 -1", "M-0.8 -9.6L6.2 -9.6"],
+        u: [10, "M0 -1C1.2 -1.6 1.6 -6 1.8 -9.6L1.8 -3.6C1.8 -1 3 0 4.6 0C6.2 0 7.4 -1.4 7.6 -4L7.6 -9.8L7.6 -3C7.6 -0.8 8.6 -1 10 -1"],
+        w: [12.6, "M0 -1C1.2 -1.6 1.6 -6 1.6 -9.6L1.6 -3.6C1.6 -1 2.6 0 4 0C5.4 0 6.2 -1 6.2 -3.6L6.2 -8L6.2 -3.6C6.2 -1 7 0 8.4 0C9.8 0 10.8 -1 10.8 -3.6L10.8 -9.6C11.2 -9 11.8 -8.8 12.6 -8.8", "", 1],
+        "!": [4, "M2 -16L2 -4.4", "M2 -0.6L2.1 -0.7", 1],
+      };
+      const SX = 1.22, TRACK = 1, WORD_GAP = 6, STROKE = 3.3, CUT = -1.2, SLANT = 0.1584;
+      const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+      const round = (v) => Math.round(v * 100) / 100;
+      const clamp = (v, lo, hi) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : lo);
+      const place = (d, dx) => { let k = 0; return d.replace(/-?\\d*\\.?\\d+/g, (n) => (k++ % 2 === 0 ? String(round(+n * SX + dx)) : n)); };
+      const extent = (d) => (d.match(/-?\\d*\\.?\\d+/g) || []).map(Number).filter((_, i) => i % 2 === 1);
+
+      function layoutScript(text) {
+        const clean = String(text || '').toLowerCase();
+        let x = 0, main = '', lift = true, top = 0, bottom = 0;
+        const extra = [], boxes = [];
+        for (const ch of clean) {
+          const g = SCRIPT[ch];
+          if (!g) { if (main) x += WORD_GAP; lift = true; continue; }
+          const d = place(g[1], x);
+          main += lift ? d : 'L' + d.slice(1);
+          if (g[2]) extra.push(place(g[2], x));
+          const ys = extent(g[1] + (g[2] || ''));
+          const t = Math.min(...ys);
+          top = Math.min(top, t);
+          bottom = Math.max(bottom, ...ys);
+          boxes.push({ x0: round(x), x1: round(x + g[0] * SX), top: t });
+          lift = !!g[3];
+          x += g[0] * SX + TRACK;
+        }
+        return { main, extra, width: boxes.length ? round(x - TRACK) : 0, top, bottom, boxes };
+      }
+
+      function starPath(points, outer, inner, cx = 0, cy = 0, wobble = 0, seed = 0) {
+        const n = Math.max(3, Math.floor(points) || 3);
+        const pts = [];
+        for (let i = 0; i < n * 2; i++) {
+          const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2;
+          const r = i % 2 ? inner : outer * (1 + (hash(i * 9.7 + seed) - 0.5) * wobble);
+          pts.push(round(cx + Math.cos(a) * r) + ' ' + round(cy + Math.sin(a) * r));
+        }
+        return 'M' + pts.join('L') + 'Z';
+      }
+
+      function stickerSpots(word, count, seed = 3) {
+        if (!count || !word.width) return [];
+        return Array.from({ length: count }, (_, i) => {
+          const x = ((i + 0.5) / count) * word.width;
+          const box = word.boxes.find((b) => x >= b.x0 && x <= b.x1 + TRACK) || word.boxes[word.boxes.length - 1];
+          const lift = [1.5, -5, -1, -7, 0.5, -4, -2][i % 7];
+          return {
+            x: round(x + (hash(i * 4.1 + seed) - 0.5) * 3),
+            y: round(clamp(box.top + 2.5 + lift, word.top - 4, -4)),
+            size: round(6.4 + hash(i * 2.3 + seed + 1) * 2.4),
+            rotate: round((hash(i * 7.7 + seed + 2) - 0.5) * 34),
+            depth: round(0.4 + hash(i * 5.5 + seed + 3) * 0.8),
+          };
+        });
+      }
+
+      const SSF_CSS =
+        '.ssf{position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;width:100%;box-sizing:border-box;padding:0 clamp(6px,.9cqw,12px) clamp(6px,.9cqw,12px);background:var(--ssf-paper);color:var(--ssf-ink);font-family:var(--ssf-sans);font-weight:500;-webkit-font-smoothing:antialiased}' +
+        ':where(.ssf) *,:where(.ssf) *::before,:where(.ssf) *::after{box-sizing:border-box}' +
+        ':where(.ssf) button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}' +
+        ':where(.ssf) a{color:inherit;text-decoration:none}' +
+        ':where(.ssf) ul,:where(.ssf) p,:where(.ssf) h3{margin:0;padding:0;list-style:none;font:inherit}' +
+        '.ssf svg{display:block;max-width:none;overflow:visible}' +
+        '.ssf-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}' +
+        '.ssf-top{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:clamp(14px,2cqw,26px) clamp(10px,1.6cqw,22px) clamp(24px,5cqw,80px)}' +
+        '.ssf-nav{justify-self:start;position:relative;display:grid;place-items:center;width:clamp(58px,6.2cqw,80px);height:clamp(42px,4.4cqw,56px);font-weight:800;font-size:clamp(15px,1.6cqw,20px);letter-spacing:-.02em;color:var(--ssf-ink)}' +
+        '.ssf-nav svg{position:absolute;left:-6%;top:-14%;width:72%;height:auto;color:var(--ssf-accent);transition:transform .7s cubic-bezier(.2,1.4,.3,1)}' +
+        '.ssf-nav span{position:relative;transition:transform .4s cubic-bezier(.2,1.6,.3,1)}' +
+        '.ssf-nav:hover svg{transform:rotate(72deg) scale(1.12)}' +
+        '.ssf-nav:hover span{transform:rotate(-6deg) scale(1.06)}' +
+        '.ssf-logo{display:block;color:var(--ssf-ink)}' +
+        '.ssf-logo svg{height:clamp(24px,2.5cqw,34px);width:auto}' +
+        '.ssf-logo path{fill:none;stroke:currentColor;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}' +
+        '.ssf-chat{justify-self:end;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ssf-ink);transition:transform .45s cubic-bezier(.2,1.6,.3,1)}' +
+        '.ssf-chat svg{width:24px;height:24px}' +
+        '.ssf-chat:hover{transform:rotate(-14deg) scale(1.12)}' +
+        '.ssf-panel{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;overflow:hidden;overflow:clip;border-radius:clamp(14px,1.8cqw,24px);background:var(--ssf-panel);color:var(--ssf-cream);transform-origin:50% 100%}' +
+        '.ssf-cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3cqw,44px) clamp(16px,2.4cqw,36px);padding:clamp(26px,5.4cqw,72px) clamp(18px,1.8cqw,26px) clamp(20px,3cqw,40px)}' +
+        '.ssf-col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}' +
+        '.ssf-tag{display:inline-block;margin-bottom:clamp(14px,1.6cqw,22px);padding:.28em .72em .32em;border-radius:999px;background:var(--ssf-cream);color:var(--ssf-ink);font-size:clamp(12px,1.05cqw,14px);font-weight:600;line-height:1.2}' +
+        '.ssf-big{font-size:clamp(19px,2.1cqw,30px);font-weight:800;line-height:1.16;letter-spacing:-.022em}' +
+        '.ssf-line{display:block;overflow:hidden;overflow:clip;padding:0 .08em .06em;margin:0 -.08em -.06em}' +
+        '.ssf-line>*{display:inline-block}' +
+        '.ssf-big a,.ssf-big button{position:relative;text-align:left}' +
+        '.ssf-big a::after,.ssf-big button::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.09em;border-radius:1em;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.6,0,.2,1)}' +
+        '.ssf-big a:hover::after,.ssf-big button:hover::after{transform:scaleX(1);transform-origin:0 50%}' +
+        '.ssf-copy{display:inline-grid !important}' +
+        '.ssf-copy>span{grid-area:1/1;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .3s}' +
+        '.ssf-copy .ssf-done{transform:translateY(105%);opacity:0}' +
+        '.ssf-copy.is-copied .ssf-addr{transform:translateY(-105%);opacity:0}' +
+        '.ssf-copy.is-copied .ssf-done{transform:none;opacity:1}' +
+        '.ssf-map{position:relative;display:inline-block;margin-top:clamp(16px,1.8cqw,24px);font-size:clamp(14px,1.25cqw,17px);font-weight:700;padding-bottom:.55em}' +
+        '.ssf-map svg{position:absolute;left:-2%;bottom:0;width:104%;height:.5em}' +
+        '.ssf-map path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:var(--l,120px) var(--l,120px)}' +
+        '.ssf-map:hover path{animation:ssf-rewrite .7s cubic-bezier(.6,0,.3,1)}' +
+        '.ssf-note{margin-top:clamp(12px,1.3cqw,18px);max-width:34ch;font-size:clamp(11px,.92cqw,13px);line-height:1.45;opacity:.82}' +
+        '.ssf-stage{position:relative;z-index:1;margin-top:auto;width:min(100%,calc(var(--ssf-wmh) * var(--ssf-ar)));align-self:center;padding:0 clamp(6px,.8cqw,12px)}' +
+        '.ssf-stage-in{position:relative;container-type:inline-size}' +
+        '.ssf-wm-btn{display:block;width:100%;cursor:pointer}' +
+        '.ssf-wm{width:100%;height:auto;color:var(--ssf-cream)}' +
+        '.ssf-wm path{fill:none;stroke:currentColor;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}' +
+        '.ssf-st{position:absolute;z-index:3;translate:-50% -50%;touch-action:none;user-select:none;-webkit-user-select:none}' +
+        '.ssf-st-btn{display:block;width:100%;cursor:grab;rotate:calc(var(--r) + var(--tilt,0deg));transition:rotate .5s cubic-bezier(.2,1.4,.3,1)}' +
+        '.ssf-st.is-drag{z-index:9}.ssf-st.is-drag .ssf-st-btn{cursor:grabbing;transition:rotate .12s linear}' +
+        '.ssf-st-lift{display:block;transition:transform .35s cubic-bezier(.2,1.5,.3,1),filter .35s;filter:drop-shadow(0 1px .5px rgba(10,16,60,.28)) drop-shadow(0 4px 6px rgba(10,16,60,.18))}' +
+        '.ssf-st-btn:hover .ssf-st-lift{transform:translateY(-4%) scale(1.06);filter:drop-shadow(0 2px 1px rgba(10,16,60,.2)) drop-shadow(0 14px 16px rgba(10,16,60,.3))}' +
+        '.ssf-st.is-drag .ssf-st-lift{transform:translateY(-7%) scale(1.12)}' +
+        '.ssf-st-slap{display:block}.ssf-st svg{width:100%;height:auto}' +
+        '.ssf-sheen{transform:translateX(-130%);transition:transform 0s}.ssf-st-btn:hover .ssf-sheen{transform:translateX(130%);transition:transform .9s cubic-bezier(.4,0,.2,1)}' +
+        '.ssf-ring{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--ssf-cream);opacity:0;pointer-events:none}' +
+        '.ssf-credits{position:absolute;z-index:6;right:clamp(10px,1.2cqw,16px);bottom:clamp(10px,1.2cqw,16px)}' +
+        '.ssf-pill{display:block;padding:.3em .8em .34em;border-radius:999px;background:var(--ssf-ink);color:var(--ssf-paper);font-size:clamp(12px,1cqw,14px);font-weight:600;transition:transform .4s cubic-bezier(.2,1.6,.3,1)}' +
+        '.ssf-pill:hover{transform:rotate(-5deg) scale(1.06)}' +
+        '.ssf-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(300px,80cqw);padding:14px 16px;border-radius:16px;background:var(--ssf-paper);color:var(--ssf-ink);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(10,16,60,.35);animation:ssf-popin .45s cubic-bezier(.2,1.5,.3,1)}' +
+        '.ssf-pop li{display:flex;flex-direction:column;padding:6px 0;font-size:13px;line-height:1.3}.ssf-pop li+li{border-top:1.5px dashed color-mix(in oklab,var(--ssf-ink) 22%,transparent)}' +
+        '.ssf-pop b{font-size:11px;font-weight:600;opacity:.6}.ssf-pop strong{font-weight:800}' +
+        '@container (max-width: 760px){.ssf-cols{grid-template-columns:minmax(0,1fr)}.ssf-top{padding-bottom:24px}.ssf-stage{width:min(165%,calc(var(--ssf-wmh) * var(--ssf-ar)));max-width:none;margin-left:-6%}}' +
+        '@keyframes ssf-rewrite{0%{stroke-dashoffset:var(--l,120px)}100%{stroke-dashoffset:0}}' +
+        '@keyframes ssf-popin{from{opacity:0;transform:translateY(10px) scale(.7) rotate(4deg)}}' +
+        '@media (prefers-reduced-motion: no-preference){' +
+        '.ssf-panel{scale:calc(.9 + .1 * var(--ssf-sp,1));border-radius:calc(clamp(14px,1.8cqw,24px) + (1 - var(--ssf-sp,1)) * 60px)}' +
+        '.ssf-stage-in{transform:translateY(calc((1 - var(--ssf-sp,1)) * 18%))}' +
+        '.ssf-st{transform:translate(calc(var(--ssf-px,0) * var(--d) * 9px),calc(var(--ssf-py,0) * var(--d) * 6px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}.ssf-st.is-drag{transition:none}' +
+        '.ssf:not(.is-in) .ssf-top>*,.ssf:not(.is-in) .ssf-tag,.ssf:not(.is-in) .ssf-line>*,.ssf:not(.is-in) .ssf-map,.ssf:not(.is-in) .ssf-note,.ssf:not(.is-in) .ssf-pill{opacity:0}' +
+        '.ssf.is-in .ssf-top>*{animation:ssf-fall .8s cubic-bezier(.2,1.3,.3,1) both}.ssf.is-in .ssf-top>:nth-child(2){animation-delay:.08s}.ssf.is-in .ssf-top>:nth-child(3){animation-delay:.16s}' +
+        '.ssf.is-in .ssf-panel{animation:ssf-grow 1.1s cubic-bezier(.7,0,.2,1) both}' +
+        '.ssf.is-in .ssf-tag{animation:ssf-pop .7s cubic-bezier(.2,1.7,.3,1) both;animation-delay:calc(.45s + var(--c) * .1s)}' +
+        '.ssf.is-in .ssf-line>*{animation:ssf-rise .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.55s + var(--c) * .1s + var(--i) * .07s)}' +
+        '.ssf.is-in .ssf-map,.ssf.is-in .ssf-note{animation:ssf-fade .7s ease both;animation-delay:calc(.85s + var(--c) * .1s)}' +
+        '.ssf.is-in .ssf-pill{animation:ssf-pop .6s cubic-bezier(.2,1.7,.3,1) both;animation-delay:var(--end)}' +
+        '.ssf .ssf-wm path{stroke-dasharray:var(--l,3000px) calc(var(--l,3000px) + 8px);stroke-dashoffset:calc(var(--l,3000px) + 4px)}' +
+        '.ssf:not(.is-in) .ssf-wm path{visibility:hidden}.ssf.is-in .ssf-wm path{animation:ssf-write var(--dur) var(--at) cubic-bezier(.55,.1,.35,1) both}' +
+        '.ssf:not(.is-in) .ssf-st-slap{opacity:0}.ssf.is-in .ssf-st-slap{animation:ssf-slap .62s var(--at) cubic-bezier(.3,1.5,.4,1) both}' +
+        '.ssf.is-in .ssf-ring{animation:ssf-ring .7s var(--at) cubic-bezier(.2,.8,.2,1) both}' +
+        '.ssf-logo:hover path{animation:ssf-rewrite 1.1s cubic-bezier(.55,.1,.35,1)}.ssf-logo path{stroke-dasharray:var(--l,3000px) calc(var(--l,3000px) + 8px)}' +
+        '}' +
+        '@keyframes ssf-write{0%{stroke-dashoffset:calc(var(--l,3000px) + 4px);visibility:visible}100%{stroke-dashoffset:0;visibility:visible}}' +
+        '@keyframes ssf-fall{from{opacity:0;transform:translateY(-14px) rotate(-6deg)}}' +
+        '@keyframes ssf-grow{0%{clip-path:inset(30% 12% 0 12% round 80px);transform:translateY(40px)}100%{clip-path:inset(0 0 0 0 round 0);transform:none}}' +
+        '@keyframes ssf-pop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}' +
+        '@keyframes ssf-rise{from{opacity:1;transform:translateY(110%)}to{opacity:1;transform:none}}' +
+        '@keyframes ssf-fade{from{opacity:0;transform:translateY(8px)}}' +
+        '@keyframes ssf-slap{0%{opacity:0;transform:scale(2.1) rotate(24deg) translateY(-30%);filter:blur(1.5px)}55%{opacity:1;transform:scale(.9) rotate(-3deg);filter:none}78%{transform:scale(1.05) rotate(1deg)}100%{opacity:1;transform:none}}' +
+        '@keyframes ssf-ring{0%{opacity:0;transform:scale(.3)}40%{opacity:.75}100%{opacity:0;transform:scale(1)}}';
+
+      const word = layoutScript('damru');
+      const pad = STROKE / 2 + 0.6;
+      const vbX = -1.4 - pad, vbY = word.top - pad;
+      const vbW = Math.max(word.width, 1) + 2.8 + pad * 2 - word.top * SLANT;
+      const vbH = word.bottom + pad - vbY;
+      const cutH = CUT - vbY;
+      const smallVb = [-pad - 1, word.top - pad, Math.max(word.width, 1) + pad * 2 + 2 - word.top * SLANT, -word.top + pad * 2 + 1].map(round).join(' ');
+      root.style.setProperty('--ssf-ar', String(round(vbW / cutH)));
+
+      const drawDur = clamp(0.7 + word.width / 45, 1.1, 2.6);
+      const writeAt = 1.05;
+      const endAt = writeAt + drawDur + word.extra.length * 0.16 + 0.5;
+      const stickers = [
+        { kind: 'burst', text: 'wow', label: 'Wow burst sticker' },
+        { kind: 'smiley', label: 'Smiley sticker' },
+        { kind: 'heart', label: 'Heart sticker' },
+        { kind: 'daisy', label: 'Daisy sticker' },
+        { kind: 'bubble', text: 'ship!', label: 'Speech bubble sticker' },
+        { kind: 'camera', label: 'Camera sticker' },
+      ];
+      const spots = stickerSpots(word, stickers.length, 3);
+      const toPct = (s) => ({ x: ((s.x - s.y * SLANT - vbX) / vbW) * 100, y: ((s.y - vbY) / vbH) * 100 });
+
+      function stickerSvg(kind, text, idx) {
+        const id = 'ssf' + idx;
+        const BURST = starPath(13, 54, 39, 60, 60, 0.2, 4);
+        const HEART = 'M60 100C22 76 10 56 18 38C26 20 50 18 60 38C70 18 94 20 102 38C110 56 98 76 60 100Z';
+        const BUBBLE = 'M24 22H96A14 14 0 0 1 110 36V70A14 14 0 0 1 96 84H56L34 102L38 84H24A14 14 0 0 1 10 70V36A14 14 0 0 1 24 22Z';
+        const sp = (cx, cy, r) => 'M' + cx + ' ' + (cy - r) + 'Q' + cx + ' ' + cy + ' ' + (cx + r) + ' ' + cy + 'Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy + r) + 'Q' + cx + ' ' + cy + ' ' + (cx - r) + ' ' + cy + 'Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy - r) + 'Z';
+        const txt = (t, cx, cy, w, col, sw) => {
+          const lw = layoutScript(t); if (!lw.width) return '';
+          const sc = w / (lw.width + sw), h = (-lw.top + 1) * sc;
+          return '<g transform="translate(' + round(cx - (lw.width * sc) / 2) + ' ' + round(cy + h / 2 - sc) + ') scale(' + round(sc) + ')"><path d="' + lw.main + lw.extra.join('') + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
+        };
+        let shape = '', art = '';
+        if (kind === 'burst') {
+          shape = '<path d="' + BURST + '"/>';
+          art = '<path d="' + BURST + '" fill="#ff6a2b"/><path d="' + starPath(13, 44, 33, 60, 60, 0.2, 4) + '" fill="#ff8a4c"/>' + txt(text || 'wow', 60, 58, 62, '#1b1230', 3.4);
+        } else if (kind === 'smiley') {
+          shape = '<circle cx="60" cy="60" r="50"/>';
+          art = '<circle cx="60" cy="60" r="50" fill="#9ab8ff"/><circle cx="60" cy="60" r="40" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><ellipse cx="47" cy="50" rx="4" ry="7.5" fill="#fff"/><ellipse cx="73" cy="50" rx="4" ry="7.5" fill="#fff"/><path d="M36 66Q60 92 84 66M32 63L39 69M88 63L81 69" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+        } else if (kind === 'heart') {
+          shape = '<path d="' + HEART + '"/><path d="' + sp(100, 20, 14) + '"/><path d="' + sp(18, 92, 10) + '"/>';
+          art = '<path d="' + HEART + '" fill="#b0245e"/><path d="M30 42Q32 30 45 29" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" opacity=".9"/><path d="' + sp(100, 20, 14) + '" fill="#ffd0e3"/><path d="' + sp(18, 92, 10) + '" fill="#ffd0e3"/>';
+        } else if (kind === 'bubble') {
+          shape = '<path d="' + BUBBLE + '"/>';
+          art = '<path d="' + BUBBLE + '" fill="#ffb6e1"/>' + txt(text || 'hi!', 60, 53, 72, '#8a1550', 3.6);
+        } else if (kind === 'daisy') {
+          const petals = Array.from({ length: 9 }, (_, k) => '<ellipse cx="60" cy="31" rx="13" ry="22" transform="rotate(' + k * 40 + ' 60 60)"/>').join('');
+          shape = petals;
+          art = '<g fill="#ffd23f">' + petals + '</g><circle cx="60" cy="60" r="19" fill="#ff6a2b"/><circle cx="53.5" cy="57" r="2.6" fill="#1b1230"/><circle cx="66.5" cy="57" r="2.6" fill="#1b1230"/><path d="M53 65Q60 71 67 65" fill="none" stroke="#1b1230" stroke-width="3" stroke-linecap="round"/>';
+        } else {
+          shape = '<rect x="12" y="36" width="96" height="66" rx="16"/><rect x="38" y="24" width="36" height="20" rx="6"/>';
+          art = '<rect x="12" y="36" width="96" height="66" rx="16" fill="#1d1c22"/><rect x="38" y="24" width="36" height="20" rx="6" fill="#1d1c22"/><circle cx="60" cy="70" r="24" fill="#fff"/><circle cx="60" cy="70" r="17" fill="#1d1c22"/><circle cx="60" cy="70" r="11" fill="#5b7cff"/><circle cx="55" cy="65" r="4" fill="#fff"/><rect x="86" y="46" width="12" height="7" rx="3" fill="#ffd23f"/>';
+        }
+        return '<svg viewBox="-6 -6 132 132" aria-hidden="true"><defs><clipPath id="' + id + 'c">' + shape + '</clipPath><linearGradient id="' + id + 'g" x1="0" x2="1" y1="0" y2="0"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round">' + shape + '</g>' + art + '<g clip-path="url(#' + id + 'c)"><g transform="rotate(20 60 60)"><rect class="ssf-sheen" x="-30" y="-30" width="180" height="180" fill="url(#' + id + 'g)"/></g></g></svg>';
+      }
+
+      const items = stickers.map((spec, i) => {
+        const spot = spots[i] || { x: 0, y: 0, size: 11, rotate: 0, depth: 1 };
+        const home = toPct(spot);
+        const xf = clamp((home.x / 100) * vbW + vbX, 0, word.width) / Math.max(word.width, 1);
+        return { ...spec, i, home, size: (spot.size / vbW) * 100, rotate: spot.rotate, depth: spot.depth, delay: writeAt + drawDur * Math.pow(xf, 0.92) + 0.08 };
+      });
+
+      const stickerHtml = items.map((s) =>
+        '<div class="ssf-st" data-i="' + s.i + '" style="left:' + s.home.x + '%;top:' + s.home.y + '%;width:max(' + round(s.size) + 'cqw,46px);z-index:' + (3 + s.i) + ';--r:' + s.rotate + 'deg;--d:' + s.depth + ';--at:' + round(s.delay) + 's">' +
+          '<button type="button" class="ssf-st-btn" aria-label="' + s.label + '"><span class="ssf-st-slap"><span class="ssf-st-lift">' + stickerSvg(s.kind, s.text, s.i) + '</span></span></button>' +
+          '<span class="ssf-ring" aria-hidden="true"></span>' +
+        '</div>'
+      ).join('');
+
+      root.innerHTML =
+        '<style>' + SSF_CSS + '</style>' +
+        '<div class="ssf-top">' +
+          '<a class="ssf-nav" href="#top"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="' + starPath(11, 48, 30, 0, 0, 0.3, 7) + '" fill="currentColor"/></svg><span>top</span></a>' +
+          '<a class="ssf-logo" href="#top" aria-label="damru, home"><svg viewBox="' + smallVb + '" aria-hidden="true"><path d="' + word.main + word.extra.join('') + '" data-draw="" transform="skewX(-9)"/></svg></a>' +
+          '<a class="ssf-chat" href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" fill="currentColor"/></svg></a>' +
+        '</div>' +
+        '<div class="ssf-panel">' +
+          '<div class="ssf-cols">' +
+            '<div class="ssf-col" style="--c:0"><h3 class="ssf-tag">modules</h3><ul class="ssf-big">' +
+              '<li class="ssf-line" style="--i:0"><a href="#workflow">damru cli</a></li>' +
+              '<li class="ssf-line" style="--i:1"><a href="#experiment">experimentation</a></li>' +
+              '<li class="ssf-line" style="--i:2"><a href="#context-menus">terminal &amp; vscode</a></li>' +
+            '</ul></div>' +
+            '<div class="ssf-col" style="--c:1"><h3 class="ssf-tag">stack</h3><div class="ssf-big">' +
+              '<span class="ssf-line" style="--i:0"><span>flagsmith oss</span></span>' +
+              '<span class="ssf-line" style="--i:1"><span>localhost:8000</span></span>' +
+            '</div><a class="ssf-map" href="#experiment">Open Workbench<svg viewBox="0 0 88 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5C7 1 11 1 15 4S24 8 29 4S38 0 43 4S52 8 57 4S66 1 71 4S80 7 87 3" data-draw=""/></svg></a></div>' +
+            '<div class="ssf-col" style="--c:2"><h3 class="ssf-tag">contact</h3><ul class="ssf-big">' +
+              '<li class="ssf-line" style="--i:0"><button type="button" class="ssf-copy" id="ssfCopyBtn"><span class="ssf-addr">hello@damru.dev</span><span class="ssf-done" aria-hidden="true">copied, talk soon!</span></button></li>' +
+              '<li class="ssf-line" style="--i:1"><a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer">github repo</a></li>' +
+            '</ul><p class="ssf-note">*built for flagsmith experimentation &amp; open source.</p></div>' +
+          '</div>' +
+          '<div class="ssf-stage"><div class="ssf-stage-in" id="ssfStageIn" style="margin-bottom:' + round(-((vbH - cutH) / vbW) * 100) + '%">' +
+            '<button type="button" class="ssf-wm-btn" id="ssfReplay" aria-label="Write damru again">' +
+              '<svg class="ssf-wm" viewBox="' + [vbX, vbY, vbW, vbH].map(round).join(' ') + '" aria-hidden="true"><g transform="skewX(-9)"><path d="' + word.main + '" data-draw="" style="--dur:' + drawDur + 's;--at:' + writeAt + 's"/>' +
+                word.extra.map((d, k) => '<path d="' + d + '" data-draw="" style="--dur:.28s;--at:' + round(writeAt + drawDur + k * 0.16) + 's"/>').join('') +
+              '</g></svg>' +
+            '</button>' + stickerHtml +
+          '</div></div>' +
+          '<div class="ssf-credits" id="ssfCredits"><button type="button" class="ssf-pill" id="ssfCredBtn" style="--end:' + round(endAt) + 's">credits</button></div>' +
+        '</div>';
+
+      root.querySelectorAll('path[data-draw]').forEach((p) => p.style.setProperty('--l', Math.ceil(p.getTotalLength()) + 1 + 'px'));
+
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { root.classList.add('is-in'); io.disconnect(); }
+      }, { threshold: 0.2 });
+      io.observe(root);
+
+      const updateScroll = () => {
+        const r = root.getBoundingClientRect();
+        const vh = document.documentElement.clientHeight || r.height;
+        const span = Math.min(r.height, vh) || 1;
+        const p = clamp((vh - r.top) / span, 0, 1);
+        root.style.setProperty('--ssf-sp', (1 - Math.pow(1 - p, 2)).toFixed(4));
+      };
+      addEventListener('scroll', () => requestAnimationFrame(updateScroll), { passive: true });
+      updateScroll();
+
+      const copyBtn = document.getElementById('ssfCopyBtn');
+      copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText('hello@damru.dev'); } catch {}
+        copyBtn.classList.add('is-copied');
+        setTimeout(() => copyBtn.classList.remove('is-copied'), 2200);
+      });
+
+      const credWrap = document.getElementById('ssfCredits');
+      const credBtn = document.getElementById('ssfCredBtn');
+      let popEl = null;
+      credBtn.addEventListener('click', () => {
+        if (popEl) { popEl.remove(); popEl = null; return; }
+        popEl = document.createElement('ul');
+        popEl.className = 'ssf-pop';
+        popEl.innerHTML = '<li><b>design &amp; code</b><strong>damru</strong></li><li><b>flags</b><strong>flagsmith oss</strong></li><li><b>stickers</b><strong>drawn in code, peel freely</strong></li>';
+        credWrap.prepend(popEl);
+      });
+
+      document.getElementById('ssfReplay').addEventListener('click', () => {
+        root.classList.remove('is-in');
+        void root.offsetWidth;
+        root.classList.add('is-in');
+      });
+
+      const stage = document.getElementById('ssfStageIn');
+      let zTop = 10;
+      root.querySelectorAll('.ssf-st').forEach((host, idx) => {
+        const btn = host.querySelector('.ssf-st-btn');
+        let st = null;
+        btn.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          const r = stage.getBoundingClientRect();
+          btn.setPointerCapture(e.pointerId);
+          host.style.zIndex = String(++zTop);
+          st = { id: e.pointerId, sx: parseFloat(host.style.left), sy: parseFloat(host.style.top), px: e.clientX, py: e.clientY, lx: e.clientX, t: performance.now(), tilt: 0, w: r.width, h: r.height, went: false };
+        });
+        btn.addEventListener('pointermove', (e) => {
+          if (!st || st.id !== e.pointerId) return;
+          const dx = e.clientX - st.px, dy = e.clientY - st.py;
+          if (!st.went && Math.hypot(dx, dy) < 4) return;
+          if (!st.went) host.classList.add('is-drag');
+          st.went = true;
+          host.style.left = clamp(st.sx + (dx / st.w) * 100, 1, 99) + '%';
+          host.style.top = clamp(st.sy + (dy / st.h) * 100, -70, 96) + '%';
+          const now = performance.now();
+          st.tilt = st.tilt * 0.75 + clamp(((e.clientX - st.lx) / Math.max(1, now - st.t)) * 22, -24, 24) * 0.25;
+          st.lx = e.clientX; st.t = now;
+          host.style.setProperty('--tilt', st.tilt.toFixed(2) + 'deg');
+        });
+        const finish = (e) => {
+          if (!st || st.id !== e.pointerId) return;
+          st = null;
+          host.classList.remove('is-drag');
+          host.style.setProperty('--tilt', '0deg');
+        };
+        btn.addEventListener('pointerup', finish);
+        btn.addEventListener('pointercancel', finish);
+        btn.addEventListener('dblclick', () => {
+          host.style.left = items[idx].home.x + '%';
+          host.style.top = items[idx].home.y + '%';
+        });
+      });
+    })();
   </script>
 </body>
 </html>`;
