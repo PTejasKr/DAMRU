@@ -26,7 +26,11 @@ impl From<ProfileArg> for RuntimeProfile {
 }
 
 #[derive(Parser)]
-#[command(name = "flagsmith-doctor", version, about = "Damru: Flagsmith local dev doctor & verifier")]
+#[command(
+    name = "flagsmith-doctor",
+    version,
+    about = "Damru: Flagsmith local dev doctor & verifier"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Option<Commands>,
@@ -34,16 +38,29 @@ struct Cli {
     #[arg(long, global = true, help = "Plan without executing setup commands")]
     dry_run: bool,
 
-    #[arg(long, global = true, help = "Describe what each step would do without doing it")]
+    #[arg(
+        long,
+        global = true,
+        help = "Describe what each step would do without doing it"
+    )]
     explain: bool,
 
-    #[arg(long, global = true, value_enum, help = "Override runtime profile (low|default)")]
+    #[arg(
+        long,
+        global = true,
+        value_enum,
+        help = "Override runtime profile (low|default)"
+    )]
     profile: Option<ProfileArg>,
 
     #[arg(long, global = true, help = "Keep containers running if setup fails")]
     keep_running: bool,
 
-    #[arg(long, global = true, help = "Auto-confirm .env creation from .env-local")]
+    #[arg(
+        long,
+        global = true,
+        help = "Auto-confirm .env creation from .env-local"
+    )]
     yes: bool,
 }
 
@@ -241,7 +258,11 @@ fn main() -> ExitCode {
                 }
             };
 
-            let verified = if cli.dry_run { None } else { Some(run_ts_verify(&cwd)) };
+            let verified = if cli.dry_run {
+                None
+            } else {
+                Some(run_ts_verify(&cwd))
+            };
             let rep = DoctorReport {
                 tool: "flagsmith-doctor".into(),
                 command: "check".into(),

@@ -83,10 +83,11 @@ pub fn load_check_definitions(checks_dir: &Path) -> Result<Vec<CheckDefinition>,
                 path: path.display().to_string(),
                 source,
             })?;
-            let def: CheckDefinition = toml::from_str(&raw).map_err(|source| DoctorError::TomlParse {
-                path: path.display().to_string(),
-                source,
-            })?;
+            let def: CheckDefinition =
+                toml::from_str(&raw).map_err(|source| DoctorError::TomlParse {
+                    path: path.display().to_string(),
+                    source,
+                })?;
             if def.version != 1 {
                 return Err(DoctorError::VerificationFailed(format!(
                     "Unsupported check schema version {} in {}",
@@ -109,10 +110,15 @@ pub fn load_check_definitions(checks_dir: &Path) -> Result<Vec<CheckDefinition>,
 
 /// Parse a semver-like `MAJOR.MINOR.PATCH` prefix from tool output.
 pub fn parse_semver(raw: &str) -> Option<(u64, u64, u64)> {
-    let token = raw
-        .split_whitespace()
-        .find(|part| part.trim_start_matches('v').chars().next().is_some_and(|c| c.is_ascii_digit()))?;
-    let cleaned = token.trim_start_matches('v').trim_end_matches(|c: char| !c.is_ascii_digit());
+    let token = raw.split_whitespace().find(|part| {
+        part.trim_start_matches('v')
+            .chars()
+            .next()
+            .is_some_and(|c| c.is_ascii_digit())
+    })?;
+    let cleaned = token
+        .trim_start_matches('v')
+        .trim_end_matches(|c: char| !c.is_ascii_digit());
     let mut nums = cleaned.split('.').map(|n| n.parse::<u64>().ok());
     let major = nums.next()??;
     let minor = nums.next().unwrap_or(Some(0))?;
@@ -196,7 +202,10 @@ pub fn check_uv_version(
                 id: "uv-min-version".into(),
                 description: "uv meets minimum version in api/pyproject.toml".into(),
                 status: Status::Fail,
-                detail: format!("Found {}.{}.{}, require >= {}.{}.{}", actual.0, actual.1, actual.2, min_str.0, min_str.1, min_str.2),
+                detail: format!(
+                    "Found {}.{}.{}, require >= {}.{}.{}",
+                    actual.0, actual.1, actual.2, min_str.0, min_str.1, min_str.2
+                ),
                 fix: Some("Run: uv self update".into()),
             };
         }
@@ -208,8 +217,14 @@ pub fn check_uv_version(
                 id: "uv-version-matches-precommit".into(),
                 description: "uv matches the version pinned in .pre-commit-config.yaml".into(),
                 status: Status::Fail,
-                detail: format!("Found {}.{}.{}, expected {}.{}.{}", actual.0, actual.1, actual.2, pinned.0, pinned.1, pinned.2),
-                fix: Some(format!("Install uv {}.{}.{} (e.g. pipx install uv=={}.{}.{})", pinned.0, pinned.1, pinned.2, pinned.0, pinned.1, pinned.2)),
+                detail: format!(
+                    "Found {}.{}.{}, expected {}.{}.{}",
+                    actual.0, actual.1, actual.2, pinned.0, pinned.1, pinned.2
+                ),
+                fix: Some(format!(
+                    "Install uv {}.{}.{} (e.g. pipx install uv=={}.{}.{})",
+                    pinned.0, pinned.1, pinned.2, pinned.0, pinned.1, pinned.2
+                )),
             };
         }
     }
@@ -232,7 +247,9 @@ pub fn check_node_version(installed: Option<&str>, nvmrc: Option<&str>) -> Check
             description: format!("Node.js {expected_major}.x installed"),
             status: Status::Fail,
             detail: "node not found on PATH".into(),
-            fix: Some(format!("Run `nvm use` or install Node {expected_major}.x from https://nodejs.org/")),
+            fix: Some(format!(
+                "Run `nvm use` or install Node {expected_major}.x from https://nodejs.org/"
+            )),
         };
     };
 
@@ -249,7 +266,9 @@ pub fn check_node_version(installed: Option<&str>, nvmrc: Option<&str>) -> Check
             description: format!("Node.js {expected_major}.x installed"),
             status: Status::Warn,
             detail: format!("Found v{major}.{minor}.{patch}, .nvmrc specifies {expected_major}.x"),
-            fix: Some(format!("Run `nvm install {expected_major} && nvm use {expected_major}`")),
+            fix: Some(format!(
+                "Run `nvm install {expected_major} && nvm use {expected_major}`"
+            )),
         },
         None => CheckResult {
             id: "node-major-24".into(),
@@ -335,7 +354,10 @@ mod tests {
     #[test]
     fn node_and_npm_checks_handle_missing_and_valid() {
         assert_eq!(check_node_version(None, Some("24")).status, Status::Fail);
-        assert_eq!(check_node_version(Some("v24.1.0"), Some("24")).status, Status::Pass);
+        assert_eq!(
+            check_node_version(Some("v24.1.0"), Some("24")).status,
+            Status::Pass
+        );
         assert_eq!(check_npm_version(Some("11.10.1")).status, Status::Pass);
         assert_eq!(check_npm_version(Some("10.9.0")).status, Status::Fail);
     }

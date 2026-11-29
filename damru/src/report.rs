@@ -140,7 +140,11 @@ impl DoctorReport {
             self.environment.memory_gb,
             self.environment.cpu_cores,
             self.environment.container_runtime,
-            if self.environment.runtime_running { "running" } else { "stopped" }
+            if self.environment.runtime_running {
+                "running"
+            } else {
+                "stopped"
+            }
         ));
         out.push_str(&format!("Runtime plan: {}\n\n", self.runtime_plan.reason));
 
@@ -159,7 +163,10 @@ impl DoctorReport {
         if !self.steps.is_empty() {
             out.push_str("\nSetup steps:\n");
             for s in &self.steps {
-                out.push_str(&format!("  - {:<32} {} ({} ms)\n", s.step, s.status, s.duration_ms));
+                out.push_str(&format!(
+                    "  - {:<32} {} ({} ms)\n",
+                    s.step, s.status, s.duration_ms
+                ));
             }
         }
 

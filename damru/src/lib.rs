@@ -56,15 +56,16 @@ pub fn detect_environment() -> EnvironmentInfo {
         .map(|v| v.to_lowercase().contains("microsoft"))
         .unwrap_or(false);
 
-    let (container_runtime, runtime_running) = if run_capture("docker", &["info", "--format", "{{.ServerVersion}}"]).is_some() {
-        ("docker".into(), true)
-    } else if run_capture("podman", &["info"]).is_some() {
-        ("podman".into(), true)
-    } else if run_capture("docker", &["--version"]).is_some() {
-        ("docker".into(), false)
-    } else {
-        ("none".into(), false)
-    };
+    let (container_runtime, runtime_running) =
+        if run_capture("docker", &["info", "--format", "{{.ServerVersion}}"]).is_some() {
+            ("docker".into(), true)
+        } else if run_capture("podman", &["info"]).is_some() {
+            ("podman".into(), true)
+        } else if run_capture("docker", &["--version"]).is_some() {
+            ("docker".into(), false)
+        } else {
+            ("none".into(), false)
+        };
 
     let shell = std::env::var("SHELL")
         .or_else(|_| std::env::var("ComSpec"))

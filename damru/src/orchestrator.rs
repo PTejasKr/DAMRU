@@ -33,7 +33,12 @@ fn run_step(
 ) -> Result<StepTiming, DoctorError> {
     let start = Instant::now();
     if dry_run {
-        println!("[dry-run] (in {}) {} {}", cwd.display(), program, args.join(" "));
+        println!(
+            "[dry-run] (in {}) {} {}",
+            cwd.display(),
+            program,
+            args.join(" ")
+        );
         return Ok(StepTiming {
             step: label.into(),
             status: "planned".into(),
@@ -94,33 +99,77 @@ pub fn run_setup_steps(
             duration_ms: 0,
         });
     } else {
-        timings.push(run_step("api: make install-packages", "make", &["install-packages"], &api_dir, dry_run)?);
+        timings.push(run_step(
+            "api: make install-packages",
+            "make",
+            &["install-packages"],
+            &api_dir,
+            dry_run,
+        )?);
     }
 
-    if npm_len.is_some() && npm_len == prev_cache.npm_lock_len && frontend_dir.join("node_modules").exists() && !dry_run {
+    if npm_len.is_some()
+        && npm_len == prev_cache.npm_lock_len
+        && frontend_dir.join("node_modules").exists()
+        && !dry_run
+    {
         timings.push(StepTiming {
             step: "frontend: npm install".into(),
             status: "skipped (package-lock.json unchanged)".into(),
             duration_ms: 0,
         });
     } else {
-        timings.push(run_step("frontend: npm install", "npm", &["install"], &frontend_dir, dry_run)?);
+        timings.push(run_step(
+            "frontend: npm install",
+            "npm",
+            &["install"],
+            &frontend_dir,
+            dry_run,
+        )?);
     }
 
-    if let Err(err) = run_step("api: make docker-up", "make", &["docker-up"], &api_dir, dry_run) {
+    if let Err(err) = run_step(
+        "api: make docker-up",
+        "make",
+        &["docker-up"],
+        &api_dir,
+        dry_run,
+    ) {
         if !keep_running && !dry_run {
-            let _ = run_step("cleanup: make docker-down", "make", &["docker-down"], &api_dir, false);
+            let _ = run_step(
+                "cleanup: make docker-down",
+                "make",
+                &["docker-down"],
+                &api_dir,
+                false,
+            );
         }
         return Err(err);
     }
     timings.push(StepTiming {
         step: "api: make docker-up".into(),
-        status: if dry_run { "planned".into() } else { "completed".into() },
+        status: if dry_run {
+            "planned".into()
+        } else {
+            "completed".into()
+        },
         duration_ms: Duration::from_millis(0).as_millis(),
     });
 
-    timings.push(run_step("api: make docker-ready", "make", &["docker-ready"], &api_dir, dry_run)?);
-    timings.push(run_step("api: make django-migrate", "make", &["django-migrate"], &api_dir, dry_run)?);
+    timings.push(run_step(
+        "api: make docker-ready",
+        "make",
+        &["docker-ready"],
+        &api_dir,
+        dry_run,
+    )?);
+    timings.push(run_step(
+        "api: make django-migrate",
+        "make",
+        &["django-migrate"],
+        &api_dir,
+        dry_run,
+    )?);
 
     if !dry_run {
         let _ = fs::create_dir_all(&state_dir);

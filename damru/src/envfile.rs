@@ -63,16 +63,22 @@ pub fn ensure_env_from_template(
     }
 
     if !auto_yes {
-        print!("Create {} from {}? [y/N]: ", target.display(), template.display());
+        print!(
+            "Create {} from {}? [y/N]: ",
+            target.display(),
+            template.display()
+        );
         io::stdout().flush().map_err(|source| DoctorError::Io {
             path: "stdout".into(),
             source,
         })?;
         let mut input = String::new();
-        io::stdin().read_line(&mut input).map_err(|source| DoctorError::Io {
-            path: "stdin".into(),
-            source,
-        })?;
+        io::stdin()
+            .read_line(&mut input)
+            .map_err(|source| DoctorError::Io {
+                path: "stdin".into(),
+                source,
+            })?;
         if !matches!(input.trim().to_lowercase().as_str(), "y" | "yes") {
             return Err(DoctorError::Aborted("Skipped creating .env file".into()));
         }
