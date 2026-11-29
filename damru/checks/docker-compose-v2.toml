@@ -1,0 +1,7 @@
+id = "docker-compose-v2"
+description = "Docker Compose v2 available"
+command = "docker"
+args = ["compose", "version"]
+expected_pattern = "Docker Compose version v2"
+fix = "Install Docker Desktop, OrbStack, or Podman Compose v2"
+severity = "fail"

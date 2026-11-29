@@ -1,0 +1,7 @@
+id = "node-major-24"
+description = "Node.js 24.x installed (matches .nvmrc)"
+command = "node"
+args = ["--version"]
+expected_pattern = "^v24\\."
+fix = "Run `nvm install 24 && nvm use 24`"
+severity = "warn"

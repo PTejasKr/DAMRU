@@ -1,0 +1,7 @@
+id = "uv-installed"
+description = "uv package manager is installed"
+command = "uv"
+args = ["--version"]
+expected_pattern = "^uv "
+fix = "Install uv: curl -LsSf https://astral.sh/uv/install.sh | sh"
+severity = "fail"

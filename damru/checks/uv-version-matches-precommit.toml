@@ -1,0 +1,6 @@
+id = "uv-version-matches-precommit"
+description = "uv matches the version in .pre-commit-config.yaml"
+command = "uv"
+args = ["--version"]
+fix = "Install the version listed in .pre-commit-config.yaml"
+severity = "fail"

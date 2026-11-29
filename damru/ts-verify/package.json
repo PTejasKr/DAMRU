@@ -1,0 +1,16 @@
+{
+  "name": "@damru/flagsmith-verify",
+  "version": "0.1.0",
+  "description": "TypeScript end-to-end verification wrapper for flagsmith-doctor (F6).",
+  "main": "dist/index.js",
+  "bin": {
+    "flagsmith-doctor-verify": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

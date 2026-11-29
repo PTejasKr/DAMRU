@@ -1,0 +1,6 @@
+id = "pre-commit-hooks"
+description = "pre-commit hooks installed"
+command = "pre-commit"
+args = ["--version"]
+fix = "Optional: pipx install pre-commit && pre-commit install"
+severity = "info"

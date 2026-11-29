@@ -1,0 +1,6 @@
+id = "npm-min-11-10"
+description = "npm 11.10 or later installed"
+command = "npm"
+args = ["--version"]
+fix = "Upgrade npm: npm install -g npm@^11.10.0"
+severity = "fail"

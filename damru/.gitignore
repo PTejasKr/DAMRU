@@ -1,0 +1,9 @@
+target/
+node_modules/
+ts-verify/dist/
+.env
+.env.*
+.flagsmith-doctor/
+*.log
+*.token
+*.key
