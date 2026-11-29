@@ -1,0 +1,11 @@
+{
+  "name": "damru-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DAMRU web frontend and Flagsmith live experimentation workbench",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test.js security_test.js"
+  }
+}

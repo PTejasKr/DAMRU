@@ -587,7 +587,7 @@ const HTML_PAGE = `<!DOCTYPE html>
           <a href="#intro" data-transition="Overview" onclick="closeMenu()">Overview</a>
           <a href="#workflow" data-transition="Workflow" onclick="closeMenu()">Workflow</a>
           <a href="#experiment" data-transition="Experiment" onclick="closeMenu()">Experiment</a>
-          <a href="#context-menus" data-transition="Context" onclick="closeMenu()">Context Menus</a>
+          <a href="#context-menus" data-transition="Modules" onclick="closeMenu()">Modules</a>
           <a href="#security" data-transition="Security" onclick="closeMenu()">Security</a>
         </div>
         <h2 class="drawer-wordmark">Damru</h2>
@@ -605,7 +605,7 @@ const HTML_PAGE = `<!DOCTYPE html>
         <div class="utility-nav">
           <a href="#workflow" data-transition="Workflow">Workflow</a>
           <a href="#experiment" data-transition="Experiment">Experiment</a>
-          <a href="#context-menus" data-transition="Context">Context Menus</a>
+          <a href="#context-menus" data-transition="Modules">Modules</a>
           <a href="#security" data-transition="Security">Security</a>
         </div>
         <div style="opacity:0.85">flagsmith-doctor // Local Dev &amp; Verify.<br/><span class="mono" style="font-size:11px;opacity:0.7" id="connMode">CONNECTING...</span></div>
@@ -784,30 +784,30 @@ const HTML_PAGE = `<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- 04 / CONTEXT MENUS IMAGE HOLDERS + ACCORDION -->
+  <!-- 04 / DAMRU ECOSYSTEM & ARCHITECTURE ACCORDION -->
   <section class="context-band" id="context-menus">
     <div class="container">
       <div class="context-stage" data-reveal>
-        <h2 class="context-title">Context Menus</h2>
+        <h2 class="context-title">DAMRU Suite</h2>
         <div class="context-grid" id="contextGrid">
-          <div class="context-slot"><img src="/assets/context-menus/generic-menu-1.jpg" alt="Context menu preview" /></div>
-          <div class="context-slot"><div class="context-empty mono">assets/context-menus/<br/>Drop image 2 here</div></div>
-          <div class="context-slot"><div class="context-empty mono">assets/context-menus/<br/>Drop image 3 here</div></div>
+          <div class="context-slot"><img src="/assets/context-menus/generic-menu-1.jpg" alt="DAMRU CLI and Flagsmith diagnostics" /></div>
+          <div class="context-slot"><img src="/assets/workflow/workflow-experiment.jpg" alt="Live Flagsmith experimentation workbench" /></div>
+          <div class="context-slot"><img src="/assets/security/security-device.jpg" alt="Zero-leak security and OSS inspector" /></div>
         </div>
       </div>
 
       <div class="acc-list" data-reveal>
         <div class="acc-row open" onclick="this.classList.toggle('open')">
-          <div class="acc-head"><span>Data-Driven checks/*.toml</span><span class="acc-plus">+</span></div>
-          <div class="acc-body">Contributors can add new prerequisite checks in <code>checks/*.toml</code> with <code>id</code>, <code>command</code>, <code>fix</code>, and <code>severity</code> without touching Rust core code.</div>
+          <div class="acc-head"><span>Track 2 // flagsmith-doctor (Rust CLI + ts-verify)</span><span class="acc-plus">+</span></div>
+          <div class="acc-body">Parallel prerequisite checks in <code>checks/*.toml</code>, automatic <code>low</code> vs <code>default</code> Docker Compose profile selection, idempotent Makefile orchestration, and live <code>doctor-tmp-*</code> flag verification.</div>
         </div>
         <div class="acc-row" onclick="this.classList.toggle('open')">
-          <div class="acc-head"><span>Smart Runtime Profile Selection</span><span class="acc-plus">+</span></div>
-          <div class="acc-body">Machines under 16 GB RAM automatically use the <code>low</code> profile (<code>docker/api/docker-compose.local.yml</code>, ~2.5 GB); 16 GB+ uses <code>default</code> (~4.5 GB), overridable via <code>--profile</code>.</div>
+          <div class="acc-head"><span>Track 1 // Live Experimentation &amp; Bayesian Analytics</span><span class="acc-plus">+</span></div>
+          <div class="acc-body">Deterministic Flagsmith bucketing (<code>signup_form_variant</code>), real-time SSE telemetry, Bayesian win-probability estimation, and an embeddable <code>/embed</code> widget.</div>
         </div>
         <div class="acc-row" onclick="this.classList.toggle('open')">
-          <div class="acc-head"><span>Idempotent Makefile Orchestration</span><span class="acc-plus">+</span></div>
-          <div class="acc-body"><code>make doctor</code> calls <code>flagsmith-doctor setup</code>, skipping unchanged <code>uv.lock</code> and <code>package-lock.json</code> steps on repeat runs.</div>
+          <div class="acc-head"><span>Track 3 // OSS Terminal Dashboard &amp; VS Code Inspector</span><span class="acc-plus">+</span></div>
+          <div class="acc-body">Python CLI dashboard (<code>flagsmith_cli_plugin.py</code>) with self-hosted Docker Compose support plus <code>vscode-flagsmith-inline</code> for live flag inspection directly inside your editor.</div>
         </div>
         <div class="acc-row" onclick="this.classList.toggle('open')">
           <div class="acc-head"><span>Live Flagsmith End-to-End Proof (F6)</span><span class="acc-plus">+</span></div>
@@ -861,7 +861,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       <div class="utility-nav" style="color:rgba(20,17,18,0.75)">
         <a href="#workflow" data-transition="Workflow">Workflow</a>
         <a href="#experiment" data-transition="Experiment">Experiment</a>
-        <a href="#context-menus" data-transition="Context">Context Menus</a>
+        <a href="#context-menus" data-transition="Modules">Modules</a>
         <a href="#security" data-transition="Security">Security</a>
       </div>
       <div>From Flag to Winner.</div>
@@ -871,7 +871,7 @@ const HTML_PAGE = `<!DOCTYPE html>
     <div class="footer-mid">
       <div class="footer-links">
         <a href="#experiment" data-transition="Experiment">Experimentation</a>
-        <a href="#workflow" data-transition="Workflow">Open Source</a>
+        <a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
         <a href="#security" data-transition="Security">Security</a>
       </div>
       <div style="font-size:18px;font-weight:500">Real telemetry, no guesswork.</div>
@@ -1001,23 +1001,15 @@ const HTML_PAGE = `<!DOCTYPE html>
         }
 
         const contextGrid = document.getElementById('contextGrid');
-        if (data.contextMenus && data.contextMenus.length > 0) {
+        if (data.contextMenus && data.contextMenus.length >= 3) {
           contextGrid.replaceChildren();
-          const totalSlots = Math.max(3, data.contextMenus.length);
-          for (let i = 0; i < totalSlots; i++) {
+          for (const src of data.contextMenus) {
             const slot = document.createElement('div');
             slot.className = 'context-slot';
-            if (data.contextMenus[i]) {
-              const img = document.createElement('img');
-              img.src = data.contextMenus[i];
-              img.alt = 'Context menu';
-              slot.appendChild(img);
-            } else {
-              const empty = document.createElement('div');
-              empty.className = 'context-empty mono';
-              empty.textContent = 'assets/context-menus/ (ready for image ' + (i + 1) + ')';
-              slot.appendChild(empty);
-            }
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = 'DAMRU module preview';
+            slot.appendChild(img);
             contextGrid.appendChild(slot);
           }
         }
