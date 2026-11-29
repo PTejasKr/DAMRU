@@ -1,3 +1,4 @@
+version = 1
 id = "uv-version-matches-precommit"
 description = "uv matches the version in .pre-commit-config.yaml"
 command = "uv"

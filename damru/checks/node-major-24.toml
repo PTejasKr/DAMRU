@@ -1,3 +1,4 @@
+version = 1
 id = "node-major-24"
 description = "Node.js 24.x installed (matches .nvmrc)"
 command = "node"

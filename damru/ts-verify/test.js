@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 const { verifyFlagsmithEndToEnd, assertLocalBaseUrl, redactSecrets } = require('./dist/index');
 
 function startMockFlagsmith({ failEval = false } = {}) {
@@ -24,6 +26,16 @@ function startMockFlagsmith({ failEval = false } = {}) {
         res.end(JSON.stringify({ id, name: parsed.name }));
       });
       return;
+    }
+    if (req.method === 'GET' && url === '/api/v1/flags/') {
+      const list = Array.from(flags.values()).map((f) => ({
+        feature: { name: f.name },
+        enabled: f.enabled,
+        feature_state_value: f.value,
+      }));
+      list.push({ feature: { name: 'signup_form_variant' }, enabled: true, feature_state_value: 'control_6_field' });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify(list));
     }
     if (req.method === 'GET' && url.startsWith('/api/v1/identities/')) {
       if (failEval) {
@@ -69,11 +81,14 @@ test('F6: creates, evaluates, and deletes doctor-tmp-* flag', async () => {
       apiToken: 'test-token-secret',
       environmentKey: 'test-env-key',
       projectId: 1,
+      expectedFlags: ['signup_form_variant', 'missing_demo_flag'],
     });
     assert.equal(result.healthy, true);
     assert.ok(result.flagName.startsWith('doctor-tmp-'));
     assert.equal(result.evaluatedValue, 'doctor_ok');
     assert.equal(result.deletedConfirmed, true);
+    assert.equal(result.liveFlagsCount, 1);
+    assert.deepEqual(result.missingExpectedFlags, ['missing_demo_flag']);
     assert.equal(flags.size, 0);
     assert.ok(!JSON.stringify(result).includes('test-token-secret'));
   } finally {
@@ -114,4 +129,23 @@ test('SP-06: temporary flag is still deleted even when evaluation fails', async 
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
+});
+
+test('SP-01 & SP-12: CLI subprocess never leaks token or env key in stdout/stderr', () => {
+  const canaryToken = 'canary_secret_token_999';
+  const canaryEnv = 'canary_env_key_888';
+  const cliPath = path.resolve(__dirname, 'dist', 'cli.js');
+  const res = spawnSync(process.execPath, [cliPath], {
+    env: {
+      ...process.env,
+      FLAGSMITH_API_URL: 'https://remote.example.com/api/v1',
+      FLAGSMITH_API_TOKEN: canaryToken,
+      FLAGSMITH_ENV_KEY: canaryEnv,
+    },
+    encoding: 'utf8',
+  });
+  assert.notEqual(res.status, 0);
+  const combined = `${res.stdout}\n${res.stderr}`;
+  assert.ok(!combined.includes(canaryToken), 'API token leaked to output');
+  assert.ok(!combined.includes(canaryEnv), 'Env key leaked to output');
 });

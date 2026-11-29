@@ -1,3 +1,4 @@
+version = 1
 id = "uv-installed"
 description = "uv package manager is installed"
 command = "uv"

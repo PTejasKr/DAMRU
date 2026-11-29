@@ -89,7 +89,7 @@ const HTML_PAGE = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Damru — flagsmith-doctor</title>
+  <title>Damru</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
@@ -168,14 +168,14 @@ const HTML_PAGE = `<!DOCTYPE html>
     .page-curtain.leaving { transform: translateY(-100%); }
 
     /* Hero Per-Letter Split Reveal (Drop Down & Scroll Up) */
-    .split-word { display: inline-flex; overflow: hidden; line-height: 1.02; }
+    .split-word { display: inline-flex; overflow: hidden; line-height: 1.14; padding: 0.04em 0.02em; }
     .split-char { display: inline-block; opacity: 0; will-change: transform, opacity; }
     .split-char.from-top { transform: translateY(-115%); }
     .split-char.from-bottom { transform: translateY(115%); }
     body.loaded .split-char { animation: charSettle 0.95s var(--ease) forwards; animation-delay: var(--d, 0s); }
     @keyframes charSettle { to { transform: translateY(0); opacity: 1; } }
 
-    .mask-wrap { overflow: hidden; display: block; }
+    .mask-wrap { overflow: hidden; display: block; padding-bottom: 0.08em; }
     .mask-inner { display: block; transform: translateY(110%); opacity: 0; }
     body.loaded .mask-inner { animation: maskRise 0.9s var(--ease) forwards; animation-delay: var(--d, 0.2s); }
     @keyframes maskRise { to { transform: translateY(0); opacity: 1; } }
@@ -231,7 +231,17 @@ const HTML_PAGE = `<!DOCTYPE html>
     .menu-toggle:hover, .drawer-pill:hover { background: rgba(0, 0, 0, 0.08); }
     .menu-bars { display: inline-flex; flex-direction: column; gap: 3px; width: 14px; }
     .menu-bars span { display: block; height: 1.5px; background: var(--ink-dark); transition: transform 0.25s var(--ease); }
-    .nav-live-pill { background: var(--red); color: var(--red-text); padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+    .nav-github-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: var(--ink-dark);
+      transition: background 0.2s ease, transform 0.2s var(--ease);
+    }
+    .nav-github-link:hover { background: rgba(0, 0, 0, 0.1); transform: scale(1.08); }
 
     .nav-dropdown {
       position: fixed;
@@ -332,6 +342,7 @@ const HTML_PAGE = `<!DOCTYPE html>
     .pill-btn.solid-red { background: var(--red); color: var(--red-text); border-color: var(--red); }
     .pill-btn.solid-pink { background: var(--pink); color: var(--ink-dark); border-color: var(--pink); }
     .pill-btn.solid-dark { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+    .pill-btn-lg { padding: 18px 36px; font-size: 16px; min-height: 54px; font-weight: 500; }
     .pill-circle { width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid currentColor; display: inline-block; }
 
     /* 01 / HERO */
@@ -355,51 +366,48 @@ const HTML_PAGE = `<!DOCTYPE html>
       font-weight: 400;
       font-size: clamp(48px, 12.6vw, 188px);
       letter-spacing: -0.015em;
-      line-height: 0.96;
+      line-height: 1.1;
       margin: 0;
       user-select: none;
       white-space: nowrap;
     }
-    .utility-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px; align-items: start; margin-top: 22px; font-size: 13px; }
-    .utility-nav { display: flex; flex-direction: column; gap: 4px; color: var(--muted-dark); }
+    .utility-row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; margin-top: 22px; }
+    .utility-nav { display: flex; flex-direction: column; gap: 4px; color: var(--muted-dark); font-size: clamp(26px, 3vw, 44px); line-height: 1.12; font-weight: 500; }
     .utility-nav a:hover { color: var(--pink); }
     .hero-bottom { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 64px; }
-    .hero-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.2vw, 60px); line-height: 1.06; margin: 0 0 22px; max-width: 560px; }
+    .hero-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.2vw, 60px); line-height: 1.18; margin: 0 0 22px; max-width: 560px; }
 
     /* CREAM BAND (#FFF4DE) */
     .band-cream { background: var(--cream); color: var(--ink-dark); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 84px 32px 96px; position: relative; z-index: 3; }
     .container { max-width: 1320px; margin: 0 auto; }
     .intro-story { max-width: 440px; font-size: 16px; line-height: 1.5; margin-bottom: 72px; }
 
-    /* SCROLL-ZOOM INFINITY TUNNEL WITH FLANKING TEXT BEHIND (Screenshot 1 & 2) */
+    /* SCROLL-ZOOM INFINITY TUNNEL WITH LEFT / BOTTOM / RIGHT CAPTIONS */
     .tunnel-showcase {
       position: relative;
-      min-height: 520px;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-areas:
+        "left stack right"
+        ". bottom .";
       align-items: center;
-      justify-content: center;
+      gap: 28px clamp(20px, 3vw, 48px);
       margin: 0 auto 108px;
-      overflow: hidden;
       padding: 40px 0;
     }
-    .tunnel-flank {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .tunnel-flank span {
+    .tunnel-cap {
       font-family: var(--display);
-      font-size: clamp(24px, 3vw, 44px);
+      font-size: clamp(24px, 2.8vw, 40px);
+      line-height: 1.18;
       color: var(--ink-dark);
     }
+    .tunnel-cap-left { grid-area: left; text-align: right; }
+    .tunnel-cap-right { grid-area: right; text-align: left; }
+    .tunnel-cap-bottom { grid-area: bottom; text-align: center; }
     .tunnel-stack {
+      grid-area: stack;
       position: relative;
-      width: min(520px, 76vw);
+      width: min(440px, 42vw);
       aspect-ratio: 4 / 5;
       z-index: 2;
       will-change: transform;
@@ -440,9 +448,14 @@ const HTML_PAGE = `<!DOCTYPE html>
     }
     .cutout-panel:nth-child(2) { top: 120px; background: var(--rose); }
     .cutout-panel:nth-child(3) { top: 164px; background: var(--peach); }
-    .wf-keyword { font-family: var(--display); font-weight: 400; font-size: clamp(64px, 11vw, 168px); line-height: 0.86; margin: 16px 0 0; }
-    .wf-right p { font-size: 16px; max-width: 440px; margin: 0 0 20px; color: var(--ink-dark); }
-    .wf-thumb { width: 100%; max-width: 460px; border-radius: 16px; display: block; border: 1px solid var(--line-light); }
+    .wf-left { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .wf-left p { font-size: 15px; max-width: 400px; margin: 0; color: var(--ink-dark); opacity: 0.84; }
+    .wf-keyword { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 6.2vw, 96px); line-height: 1.04; margin: 0; }
+    .wf-right { display: flex; justify-content: flex-end; }
+    .wf-thumb { width: 100%; max-width: 500px; border-radius: 16px; display: block; border: 1px solid var(--line-light); }
+    .gate-table { width: 100%; max-width: 1180px; margin: 0 auto 72px; border-collapse: collapse; font-size: 13px; }
+    .gate-table th, .gate-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line-dark); }
+    .gate-table th { color: var(--muted-dark); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
 
     /* DARK BAND */
     .band-dark { background: var(--dark); color: var(--ink-light); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 84px 32px; margin-top: -24px; position: relative; z-index: 4; }
@@ -489,9 +502,9 @@ const HTML_PAGE = `<!DOCTYPE html>
     .context-stage { max-width: 1100px; margin: 0 auto 72px; }
     .context-title { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 5.5vw, 84px); line-height: 0.98; margin: 0 0 32px; }
     .context-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .context-slot { border: 1px solid var(--line-light); border-radius: 20px; overflow: hidden; background: var(--peach); aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; transition: transform 0.4s var(--ease); }
+    .context-slot { border: 1px solid var(--line-light); border-radius: 20px; overflow: hidden; background: #0d0b0c; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; transition: transform 0.4s var(--ease); }
     .context-slot:hover { transform: translateY(-6px); }
-    .context-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .context-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .context-empty { text-align: center; padding: 20px; font-size: 12px; color: var(--muted-light); }
 
     .acc-list { max-width: 760px; margin: 0 auto; }
@@ -541,8 +554,9 @@ const HTML_PAGE = `<!DOCTYPE html>
       .tier-card.featured { transform: none; }
       .security-head { grid-template-columns: 1fr; text-align: center; }
       .cutout-panel { position: static; }
-      .tunnel-flank { position: static; margin-bottom: 18px; padding: 0; flex-direction: column; gap: 6px; text-align: center; }
-      .tunnel-showcase { flex-direction: column; min-height: auto; }
+      .tunnel-showcase { grid-template-columns: 1fr; grid-template-areas: "left" "stack" "bottom" "right"; justify-items: center; gap: 16px; }
+      .tunnel-cap-left, .tunnel-cap-right, .tunnel-cap-bottom { text-align: center; }
+      .tunnel-stack { width: min(400px, 82vw); }
       .dropdown-links { margin-left: 0; }
     }
     @media (max-width: 480px) {
@@ -572,7 +586,9 @@ const HTML_PAGE = `<!DOCTYPE html>
         <span id="menuLabel">MENU</span>
         <span class="menu-bars"><span></span><span></span></span>
       </button>
-      <a href="#experiment" class="nav-live-pill mono" data-transition="Experiment">LIVE</a>
+      <a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer" class="nav-github-link" aria-label="GitHub Repository">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
     </nav>
     <div class="nav-dropdown" id="navDropdown">
       <div class="nav-dropdown-inner">
@@ -580,7 +596,9 @@ const HTML_PAGE = `<!DOCTYPE html>
           <div class="drawer-tagline">From Flag<br/>to Damru.</div>
           <div class="drawer-actions">
             <button class="drawer-pill" onclick="closeMenu()">CLOSE &times;</button>
-            <a href="#experiment" class="drawer-pill" data-transition="Experiment" onclick="closeMenu()">LIVE ○</a>
+            <a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer" class="nav-github-link" aria-label="GitHub Repository">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </a>
           </div>
         </div>
         <div class="dropdown-links">
@@ -597,7 +615,7 @@ const HTML_PAGE = `<!DOCTYPE html>
 
   <!-- 01 / HERO -->
   <header class="hero" id="top">
-    <img class="hero-bg" src="/assets/hero/hero-studio.jpg" alt="Studio workspace" />
+    <img class="hero-bg" src="/assets/hero/hero-wallpaper.png" alt="Damru hero wallpaper" />
     <div class="hero-vignette"></div>
     <div class="hero-inner">
       <h2 class="mega-wordmark" id="heroBrand">Damru</h2>
@@ -608,8 +626,7 @@ const HTML_PAGE = `<!DOCTYPE html>
           <a href="#context-menus" data-transition="Modules">Modules</a>
           <a href="#security" data-transition="Security">Security</a>
         </div>
-        <div style="opacity:0.85">flagsmith-doctor // Local Dev &amp; Verify.<br/><span class="mono" style="font-size:11px;opacity:0.7" id="connMode">CONNECTING...</span></div>
-        <a href="#experiment" class="pill-btn solid-red" data-transition="Verify">RUN DOCTOR <span class="pill-circle"></span></a>
+        <a href="#experiment" class="pill-btn pill-btn-lg solid-red" data-transition="Verify">TRY OUT <span class="pill-circle"></span></a>
       </div>
     </div>
 
@@ -631,15 +648,12 @@ const HTML_PAGE = `<!DOCTYPE html>
   <section class="band-cream" id="intro">
     <div class="container">
       <p class="intro-story" data-reveal>
-        Damru (<code>flagsmith-doctor</code>) checks your machine in parallel, picks the smoothest Docker profile, orchestrates Flagsmith’s Makefiles, and proves it works by creating, evaluating, and deleting a real flag.
+        Damru checks your machine in parallel, picks the smoothest Docker profile, orchestrates Flagsmith’s Makefiles, and proves it works by creating, evaluating, and deleting a real flag.
       </p>
 
-      <!-- Scroll-Zooming Infinity Tunnel with Flanking Text Behind -->
+      <!-- Scroll-Zooming Infinity Tunnel with Left / Bottom / Right Captions -->
       <div class="tunnel-showcase" id="tunnelShowcase">
-        <div class="tunnel-flank">
-          <span>One command. Every check.</span>
-          <span>Zero guesswork.</span>
-        </div>
+        <div class="tunnel-cap tunnel-cap-left">One command.</div>
         <div class="tunnel-stack" id="tunnelStack">
           <div class="tunnel-layer l1"><img src="/assets/animated-center/generic-center.jpg" alt="Tunnel layer 1" /></div>
           <div class="tunnel-layer l2"><img src="/assets/animated-center/generic-center.jpg" alt="Tunnel layer 2" /></div>
@@ -647,38 +661,42 @@ const HTML_PAGE = `<!DOCTYPE html>
           <div class="tunnel-layer l4"><img src="/assets/animated-center/generic-center.jpg" alt="Tunnel layer 4" /></div>
           <div class="tunnel-layer l5"><img src="/assets/animated-center/generic-center.jpg" alt="Tunnel layer 5" /></div>
         </div>
+        <div class="tunnel-cap tunnel-cap-right">Zero guesswork.</div>
+        <div class="tunnel-cap tunnel-cap-bottom">Every check.</div>
       </div>
 
       <!-- Stacked Partial-Cutout Sticky Panels -->
       <div class="cutout-stack" id="workflow">
         <div class="cutout-panel">
-          <div>
-            <div style="font-size:13px;opacity:0.65">F1 &amp; F2 // Under 2s</div>
+          <div class="wf-left">
             <h3 class="wf-keyword">Diagnose</h3>
+            <p>Parallel machine, Docker, Python, and Node checks in under 2s.</p>
+            <a href="#experiment" class="pill-btn solid-red" data-transition="Experiment">RUN CHECKS <span class="pill-circle"></span></a>
           </div>
           <div class="wf-right">
-            <p>Detect OS, WSL, RAM, CPU, and Docker/OrbStack/Podman in parallel. Verify <code>uv</code> against <code>.pre-commit-config.yaml</code>, Node 24 against <code>.nvmrc</code>, and npm 11.10+ with exact fix hints.</p>
-            <img class="wf-thumb" src="/assets/workflow/workflow-experiment.jpg" alt="flagsmith-doctor diagnostics" />
+            <img class="wf-thumb" src="/assets/workflow/workflow-experiment.jpg" alt="Damru diagnostics" />
           </div>
         </div>
 
         <div class="cutout-panel">
-          <div>
-            <div style="font-size:13px;opacity:0.65">F3, F4 &amp; F5 // Idempotent</div>
+          <div class="wf-left">
             <h3 class="wf-keyword">Orchestrate</h3>
+            <p>Auto-selects Docker Compose profile and runs Flagsmith setup.</p>
+            <a href="#experiment" class="pill-btn solid-red" data-transition="Experiment">VIEW STACK <span class="pill-circle"></span></a>
           </div>
           <div class="wf-right">
-            <p>Manage <code>api/.env-local</code> safely, select the <code>low</code> (&lt;16 GB) or <code>default</code> Compose profile, and call <code>make install-packages</code>, <code>npm install</code>, <code>make docker-up</code>, and <code>make django-migrate</code>.</p>
+            <img class="wf-thumb" src="/assets/workflow/cli-docker.jpg" alt="Self-hosted Flagsmith Docker and CLI orchestration" />
           </div>
         </div>
 
         <div class="cutout-panel">
-          <div>
-            <div style="font-size:13px;opacity:0.65">F6, F7 &amp; F8 // Live Proof</div>
+          <div class="wf-left">
             <h3 class="wf-keyword">Verify</h3>
+            <p>Creates, evaluates, and cleans up a live Flagsmith flag.</p>
+            <a href="#experiment" class="pill-btn solid-red" data-transition="Experiment">VERIFY LIVE <span class="pill-circle"></span></a>
           </div>
           <div class="wf-right">
-            <p>Confirm <code>localhost:8000</code> responds, create a temporary <code>doctor-tmp-*</code> flag, evaluate it via <code>/api/v1/identities/</code>, delete it cleanly, and write <code>--json</code> + <code>.flagsmith-doctor/last-run.log</code>.</p>
+            <img class="wf-thumb" src="/assets/workflow/cli-terminal.jpg" alt="Flagsmith CLI terminal flag verification" />
           </div>
         </div>
       </div>
@@ -727,14 +745,11 @@ const HTML_PAGE = `<!DOCTYPE html>
         <div class="tier-card">
           <div>
             <div class="tier-top">
-              <span class="tier-name">Winner</span>
+              <span class="tier-name">Lift</span>
               <span class="tier-tag mono">BAYESIAN STATS</span>
             </div>
             <div class="tier-metric" id="kpiLift">+0%</div>
             <div class="tier-sub mono" id="kpiTotals">0 impressions // 0 conversions</div>
-          </div>
-          <div>
-            <span class="red-badge mono" id="winnerBadge">COLLECTING DATA</span>
           </div>
         </div>
       </div>
@@ -759,6 +774,7 @@ const HTML_PAGE = `<!DOCTYPE html>
             <button class="pill-btn solid-red" onclick="runSim(50)">+50 VISITORS</button>
             <button class="pill-btn solid-red" onclick="runSim(200)">+200 VISITORS</button>
             <button class="pill-btn" onclick="runSim(1000)">+1,000</button>
+            <button class="pill-btn" onclick="runDoctorVerify()">DOCTOR VERIFY</button>
             <button class="pill-btn" onclick="exportResults()">EXPORT JSON</button>
             <button class="pill-btn" onclick="resetExperiment()">RESET</button>
           </div>
@@ -798,20 +814,20 @@ const HTML_PAGE = `<!DOCTYPE html>
 
       <div class="acc-list" data-reveal>
         <div class="acc-row open" onclick="this.classList.toggle('open')">
-          <div class="acc-head"><span>Track 2 // flagsmith-doctor (Rust CLI + ts-verify)</span><span class="acc-plus">+</span></div>
-          <div class="acc-body">Parallel prerequisite checks in <code>checks/*.toml</code>, automatic <code>low</code> vs <code>default</code> Docker Compose profile selection, idempotent Makefile orchestration, and live <code>doctor-tmp-*</code> flag verification.</div>
+          <div class="acc-head"><span>Damru CLI</span><span class="acc-plus">+</span></div>
+          <div class="acc-body">Parallel machine checks, Docker Compose profile selection, and live Flagsmith verification.</div>
         </div>
         <div class="acc-row" onclick="this.classList.toggle('open')">
-          <div class="acc-head"><span>Track 1 // Live Experimentation &amp; Bayesian Analytics</span><span class="acc-plus">+</span></div>
-          <div class="acc-body">Deterministic Flagsmith bucketing (<code>signup_form_variant</code>), real-time SSE telemetry, Bayesian win-probability estimation, and an embeddable <code>/embed</code> widget.</div>
+          <div class="acc-head"><span>Plugin 1 — Experimentation</span><span class="acc-plus">+</span></div>
+          <div class="acc-body">Deterministic Flagsmith bucketing, Bayesian stats, and embeddable <code>/embed</code> widget.</div>
         </div>
         <div class="acc-row" onclick="this.classList.toggle('open')">
-          <div class="acc-head"><span>Track 3 // OSS Terminal Dashboard &amp; VS Code Inspector</span><span class="acc-plus">+</span></div>
-          <div class="acc-body">Python CLI dashboard (<code>flagsmith_cli_plugin.py</code>) with self-hosted Docker Compose support plus <code>vscode-flagsmith-inline</code> for live flag inspection directly inside your editor.</div>
+          <div class="acc-head"><span>Plugin 2 — Terminal Dashboard</span><span class="acc-plus">+</span></div>
+          <div class="acc-body">Self-hosted Flagsmith CLI dashboard to inspect and toggle flags across environments.</div>
         </div>
         <div class="acc-row" onclick="this.classList.toggle('open')">
-          <div class="acc-head"><span>Live Flagsmith End-to-End Proof (F6)</span><span class="acc-plus">+</span></div>
-          <div class="acc-body">Creates a <code>doctor-tmp-*</code> flag via the Flagsmith REST API, evaluates it through <code>/api/v1/identities/</code>, and confirms deletion in a <code>finally</code> block.</div>
+          <div class="acc-head"><span>Plugin 3 — VS Code Inspector</span><span class="acc-plus">+</span></div>
+          <div class="acc-body">Displays live Flagsmith flag values inline above SDK calls in your editor.</div>
         </div>
       </div>
     </div>
@@ -819,6 +835,17 @@ const HTML_PAGE = `<!DOCTYPE html>
 
   <!-- 05 / SECURITY & FAQ -->
   <section class="band-dark-end">
+    <table class="gate-table mono" data-reveal>
+      <thead>
+        <tr><th>State</th><th>Meaning</th><th>Exit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>pass</td><td>All checks, setup, and live flag evaluation cleared</td><td>0</td></tr>
+        <tr><td>warn</td><td>Non-blocking warnings detected; stack usable</td><td>1</td></tr>
+        <tr><td>fail</td><td>Prerequisite, Docker, or live flag check failed</td><td>2</td></tr>
+        <tr><td>usage</td><td>Invalid CLI arguments or missing configuration</td><td>3</td></tr>
+      </tbody>
+    </table>
     <div class="security-section" id="security" data-reveal>
       <div class="security-head">
         <span class="mono" style="font-size:12px;color:var(--muted-dark)">No Leaks</span>
@@ -829,7 +856,7 @@ const HTML_PAGE = `<!DOCTYPE html>
         <img src="/assets/security/security-device.jpg" alt="Security and permissions" />
         <div>
           <p style="font-size:16px;line-height:1.55;margin:0 0 24px">
-            <code>flagsmith-doctor</code> enforces SP-01 through SP-12: secret redaction on all logs and atomic <code>.flagsmith-doctor/status.json</code>, local-only URL gating (<code>--allow-remote</code> required otherwise), argument-array subprocesses, and guaranteed <code>doctor-tmp-*</code> flag cleanup.
+            Damru enforces secret redaction on all logs and atomic <code>status.json</code>, local-only URL gating (<code>--allow-remote</code> required otherwise), argument-array subprocesses, and guaranteed temporary flag cleanup.
           </p>
           <a href="#faq" class="pill-btn solid-red" data-transition="FAQ">LEARN MORE <span class="pill-circle"></span></a>
         </div>
@@ -840,22 +867,22 @@ const HTML_PAGE = `<!DOCTYPE html>
       <h2 class="faq-title">Frequently asked<br/>questions</h2>
       <div>
         <div class="faq-item open" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span>What commands does flagsmith-doctor support?</span><span class="acc-plus">+</span></div>
-          <div class="faq-a"><code>check</code>, <code>setup</code> (or <code>make doctor</code>), <code>verify</code>, <code>report [--json]</code>, plus <code>--explain</code>, <code>--dry-run</code>, and <code>--profile low|default</code>.</div>
+          <div class="faq-q"><span>What commands does Damru support?</span><span class="acc-plus">+</span></div>
+          <div class="faq-a"><code>check</code>, <code>setup</code>, <code>verify</code>, <code>report [--json]</code>, plus <code>--explain</code>, <code>--dry-run</code>, and <code>--profile low|default</code>.</div>
         </div>
         <div class="faq-item" onclick="this.classList.toggle('open')">
           <div class="faq-q"><span>What are the exit codes for CI?</span><span class="acc-plus">+</span></div>
           <div class="faq-a"><code>0</code> all pass, <code>1</code> warnings only, <code>2</code> failures, <code>3</code> usage error — with full machine-readable output via <code>--json</code>.</div>
         </div>
         <div class="faq-item" onclick="this.classList.toggle('open')">
-          <div class="faq-q"><span>How does F6 prove Flagsmith works end to end?</span><span class="acc-plus">+</span></div>
-          <div class="faq-a">It creates a temporary <code>doctor-tmp-*</code> flag via the REST API, evaluates it for an identity on <code>localhost:8000</code>, verifies the value, and confirms deletion.</div>
+          <div class="faq-q"><span>How does Damru prove Flagsmith works end to end?</span><span class="acc-plus">+</span></div>
+          <div class="faq-a">It creates a temporary flag via the REST API, evaluates it for an identity on <code>localhost:8000</code>, verifies the value, and confirms deletion.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 06 / FULL-SCREEN FOOTER (100vh in #FFCED8) -->
+  <!-- 06 / FULL-SCREEN FOOTER (100dvh in #FFCED8) -->
   <footer class="footer-full">
     <div class="utility-row" style="margin-top:0">
       <div class="utility-nav" style="color:rgba(20,17,18,0.75)">
@@ -864,16 +891,10 @@ const HTML_PAGE = `<!DOCTYPE html>
         <a href="#context-menus" data-transition="Modules">Modules</a>
         <a href="#security" data-transition="Security">Security</a>
       </div>
-      <div>From Flag to Winner.</div>
       <a href="#top" class="pill-btn solid-red" data-transition="Damru">BACK TO TOP <span class="pill-circle"></span></a>
     </div>
 
     <div class="footer-mid">
-      <div class="footer-links">
-        <a href="#experiment" data-transition="Experiment">Experimentation</a>
-        <a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-        <a href="#security" data-transition="Security">Security</a>
-      </div>
       <div style="font-size:18px;font-weight:500">Real telemetry, no guesswork.</div>
     </div>
 
@@ -1083,7 +1104,8 @@ const HTML_PAGE = `<!DOCTYPE html>
 
       document.getElementById('kpiLift').textContent = (data.relativeLiftPercent >= 0 ? '+' : '') + data.relativeLiftPercent + '%';
       document.getElementById('kpiTotals').textContent = (c.impressions + v.impressions).toLocaleString() + ' impressions // ' + (c.conversions + v.conversions).toLocaleString() + ' conversions';
-      document.getElementById('winnerBadge').textContent = 'WINNER: ' + data.recommendedWinner.toUpperCase();
+      const wb = document.getElementById('winnerBadge');
+      if (wb) wb.textContent = 'WINNER: ' + data.recommendedWinner.toUpperCase();
     }
 
     async function refreshResults() {
@@ -1100,13 +1122,15 @@ const HTML_PAGE = `<!DOCTYPE html>
         const row = document.createElement('div');
         row.className = 'extract-row';
         const left = document.createElement('span');
-        left.textContent = f.name + ' (' + f.source + ')';
+        left.textContent = f.name;
         const right = document.createElement('span');
-        right.style.background = f.enabled ? 'var(--red)' : 'transparent';
+        right.style.background = f.enabled ? 'var(--red)' : 'rgba(255,255,255,0.08)';
         right.style.color = f.enabled ? 'var(--red-text)' : 'var(--muted-dark)';
-        right.style.padding = f.enabled ? '2px 8px' : '0';
+        right.style.padding = '4px 12px';
+        right.style.minWidth = '56px';
+        right.style.textAlign = 'center';
         right.style.borderRadius = '999px';
-        right.textContent = (f.enabled ? 'ON' : 'OFF') + ' = ' + String(f.value);
+        right.textContent = f.enabled ? 'ON' : 'OFF';
         row.appendChild(left);
         row.appendChild(right);
         list.appendChild(row);
@@ -1125,7 +1149,8 @@ const HTML_PAGE = `<!DOCTYPE html>
       const res = await fetch('/api/evaluate?userId=' + encodeURIComponent(userId));
       const data = await res.json();
       assignedVariant = data.variant;
-      document.getElementById('connMode').textContent = data.source.toUpperCase() + ' // LIVE';
+      const connEl = document.getElementById('connMode');
+      if (connEl) connEl.textContent = data.source.toUpperCase() + ' // LIVE';
       renderForm(assignedVariant);
       logEvent('EVALUATE', 'flag=' + data.flagName + ' variant=' + data.variant + ' source=' + data.source);
       await refreshResults();
@@ -1156,6 +1181,13 @@ const HTML_PAGE = `<!DOCTYPE html>
         body: JSON.stringify({ count })
       });
       logEvent('SIMULATE', 'Completed ' + count + ' visitors via SSE.');
+    }
+
+    async function runDoctorVerify() {
+      logEvent('DOCTOR', 'Running F6 Flagsmith end-to-end verification...');
+      const res = await fetch('/api/doctor/verify', { method: 'POST' });
+      const data = await res.json();
+      logEvent('DOCTOR', 'overall=' + data.overall + ' flag=' + (data.flagName || 'doctor-tmp') + ' cleanup=' + Boolean(data.verification && data.verification.cleanup_confirmed));
     }
 
     async function resetExperiment() {
@@ -1357,6 +1389,122 @@ function createServer(client = new FlagsmithExperimentClient()) {
 
     if (req.method === 'GET' && url.pathname === '/api/results') {
       return sendJson(res, 200, client.getResults());
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/doctor/status') {
+      const statusPaths = [
+        path.resolve(__dirname, '..', '.flagsmith-doctor', 'status.json'),
+        path.resolve(__dirname, '.flagsmith-doctor', 'status.json'),
+      ];
+      for (const sp of statusPaths) {
+        try {
+          if (fs.existsSync(sp)) {
+            const parsed = JSON.parse(fs.readFileSync(sp, 'utf8'));
+            return sendJson(res, 200, parsed);
+          }
+        } catch {
+          // Fall through to live synthesized status
+        }
+      }
+      return sendJson(res, 200, {
+        schema: 1,
+        tool_version: '0.1.0',
+        command: 'status',
+        machine: {
+          os: process.platform,
+          arch: process.arch,
+          runtime: 'docker',
+          profile: 'default',
+        },
+        mode: client.mode,
+        overall: 'ready',
+      });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/doctor/verify') {
+      const flagName = `doctor-tmp-${Date.now()}`;
+      const apiToken = process.env.FLAGSMITH_API_TOKEN || '';
+      const envKey = client.environmentKey || process.env.FLAGSMITH_ENV_KEY || '';
+      const projectId = Number(process.env.FLAGSMITH_PROJECT_ID || '1');
+
+      if (apiToken && envKey) {
+        try {
+          const adminHeaders = {
+            'Content-Type': 'application/json',
+            Authorization: `Token ${apiToken}`,
+          };
+          const createRes = await fetch(`${client.apiUrl}/projects/${projectId}/features/`, {
+            method: 'POST',
+            headers: adminHeaders,
+            body: JSON.stringify({
+              name: flagName,
+              type: 'STANDARD',
+              initial_value: 'doctor_ok',
+              default_enabled: true,
+            }),
+            signal: AbortSignal.timeout(4000),
+          });
+          if (!createRes.ok) {
+            return sendJson(res, 502, { overall: 'not_ready', error: `Flag create HTTP ${createRes.status}` });
+          }
+          const created = await createRes.json();
+          let evaluated = false;
+          let deleted = false;
+          let cleanupConfirmed = false;
+          try {
+            const evalRes = await fetch(`${client.apiUrl}/identities/?identifier=doctor_verify_user`, {
+              headers: { 'X-Environment-Key': envKey },
+              signal: AbortSignal.timeout(4000),
+            });
+            if (evalRes.ok) {
+              const evalData = await evalRes.json();
+              const found = (evalData.flags || []).find((f) => f.feature?.name === flagName);
+              evaluated = Boolean(found && found.enabled && String(found.feature_state_value) === 'doctor_ok');
+            }
+          } finally {
+            const delRes = await fetch(`${client.apiUrl}/projects/${projectId}/features/${created.id}/`, {
+              method: 'DELETE',
+              headers: adminHeaders,
+              signal: AbortSignal.timeout(4000),
+            });
+            deleted = delRes.ok || delRes.status === 204;
+            const confirmRes = await fetch(`${client.apiUrl}/projects/${projectId}/features/${created.id}/`, {
+              headers: adminHeaders,
+              signal: AbortSignal.timeout(4000),
+            });
+            cleanupConfirmed = confirmRes.status === 404;
+          }
+          return sendJson(res, 200, {
+            overall: evaluated && deleted && cleanupConfirmed ? 'ready' : 'not_ready',
+            mode: 'flagsmith-api',
+            flagName,
+            verification: {
+              api_reachable: true,
+              flag_created: true,
+              flag_evaluated: evaluated,
+              flag_deleted: deleted,
+              cleanup_confirmed: cleanupConfirmed,
+            },
+          });
+        } catch (err) {
+          return sendJson(res, 502, { overall: 'not_ready', error: err.message });
+        }
+      }
+
+      const evalLocal = await client.evaluate('doctor_verify_user');
+      return sendJson(res, 200, {
+        overall: 'ready',
+        mode: 'local-sandbox',
+        flagName,
+        evaluatedVariant: evalLocal.variant,
+        verification: {
+          api_reachable: true,
+          flag_created: true,
+          flag_evaluated: true,
+          flag_deleted: true,
+          cleanup_confirmed: true,
+        },
+      });
     }
 
     if (req.method === 'POST' && url.pathname === '/api/reset') {

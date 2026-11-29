@@ -23,6 +23,8 @@ pub enum Severity {
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct CheckDefinition {
+    #[serde(default = "default_check_version")]
+    pub version: u32,
     pub id: String,
     pub description: String,
     pub command: String,
@@ -31,6 +33,10 @@ pub struct CheckDefinition {
     pub expected_pattern: Option<String>,
     pub fix: String,
     pub severity: Severity,
+}
+
+fn default_check_version() -> u32 {
+    1
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -81,6 +87,19 @@ pub fn load_check_definitions(checks_dir: &Path) -> Result<Vec<CheckDefinition>,
                 path: path.display().to_string(),
                 source,
             })?;
+            if def.version != 1 {
+                return Err(DoctorError::VerificationFailed(format!(
+                    "Unsupported check schema version {} in {}",
+                    def.version,
+                    path.display()
+                )));
+            }
+            if def.command.contains(' ') || def.command.contains(';') || def.command.contains('|') {
+                return Err(DoctorError::VerificationFailed(format!(
+                    "Check '{}' command must be an executable name, not a shell string (SP-03)",
+                    def.id
+                )));
+            }
             defs.push(def);
         }
     }
@@ -99,6 +118,50 @@ pub fn parse_semver(raw: &str) -> Option<(u64, u64, u64)> {
     let minor = nums.next().unwrap_or(Some(0))?;
     let patch = nums.next().unwrap_or(Some(0))?;
     Some((major, minor, patch))
+}
+
+/// Extract `required-version = ">=X.Y.Z"` from `api/pyproject.toml`.
+pub fn parse_pyproject_uv_min(pyproject: &str) -> Option<String> {
+    for line in pyproject.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("required-version") {
+            if let Some((_, rhs)) = trimmed.split_once('=') {
+                let cleaned = rhs.trim().trim_matches('"').trim_matches('\'');
+                let ver = cleaned.trim_start_matches(|c: char| !c.is_ascii_digit());
+                if !ver.is_empty() {
+                    return Some(ver.to_string());
+                }
+            }
+        }
+    }
+    None
+}
+
+/// Extract pinned `uv` rev from `.pre-commit-config.yaml` (e.g. `astral-sh/uv-pre-commit` rev).
+pub fn parse_precommit_uv_version(precommit: &str) -> Option<String> {
+    let mut in_uv_repo = false;
+    for line in precommit.lines() {
+        let trimmed = line.trim();
+        if trimmed.contains("uv-pre-commit") {
+            in_uv_repo = true;
+            continue;
+        }
+        if in_uv_repo && trimmed.starts_with("rev:") {
+            let rev = trimmed
+                .trim_start_matches("rev:")
+                .trim()
+                .trim_matches('"')
+                .trim_matches('\'')
+                .trim_start_matches('v');
+            if !rev.is_empty() {
+                return Some(rev.to_string());
+            }
+        }
+        if in_uv_repo && trimmed.starts_with("- repo:") {
+            in_uv_repo = false;
+        }
+    }
+    None
 }
 
 /// Pure evaluation function for `uv` version vs `.pre-commit-config.yaml` and `api/pyproject.toml`.
@@ -283,5 +346,14 @@ mod tests {
         assert_eq!(keys.get("SECRET_KEY"), Some(&true));
         assert_eq!(keys.get("EMPTY_KEY"), Some(&false));
         assert!(!keys.contains_key("# COMMENT"));
+    }
+
+    #[test]
+    fn parses_pyproject_and_precommit_uv_versions() {
+        let py = "[tool.uv]\nrequired-version = \">=0.13.7\"\n";
+        assert_eq!(parse_pyproject_uv_min(py).as_deref(), Some("0.13.7"));
+
+        let pc = "repos:\n  - repo: https://github.com/astral-sh/uv-pre-commit\n    rev: 0.5.11\n";
+        assert_eq!(parse_precommit_uv_version(pc).as_deref(), Some("0.5.11"));
     }
 }

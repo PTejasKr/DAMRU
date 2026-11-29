@@ -1,6 +1,6 @@
 # Code of Conduct
 
-We are committed to providing a welcoming, respectful, and harassment-free experience for everyone contributing to Damru (`flagsmith-doctor`).
+We are committed to providing a welcoming, respectful, and harassment-free experience for everyone contributing to Damru .
 
 - Be constructive, collaborative, and considerate in reviews and discussions.
 - Focus on technical merit and user impact.

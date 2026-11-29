@@ -1,4 +1,4 @@
-# Contributing to Damru (`flagsmith-doctor`)
+# Contributing to Damru 
 
 Thank you for contributing to Damru.
 

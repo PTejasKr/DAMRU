@@ -17,6 +17,7 @@ import os
 import secrets
 import sys
 import threading
+import urllib.error
 import urllib.request
 from typing import Any
 
@@ -142,6 +143,7 @@ class FlagsmithOSSPlugin:
         }
         if self.admin_token:
             headers["X-Admin-Token"] = self.admin_token
+            headers["Authorization"] = f"Token {self.admin_token}"
         req = urllib.request.Request(
             f"{self.base_url}{path}",
             data=data,
@@ -158,7 +160,25 @@ class FlagsmithOSSPlugin:
         return self._request("GET", "/api/v1/flags/")
 
     def toggle_flag(self, flag_name: str) -> dict[str, Any]:
-        return self._request("POST", "/api/v1/admin/toggle", {"environment": self.env_key, "flag": flag_name})
+        try:
+            return self._request("POST", "/api/v1/admin/toggle", {"environment": self.env_key, "flag": flag_name})
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise
+            # Real Flagsmith Admin API fallback
+            states = self._request("GET", f"/api/v1/environments/{self.env_key}/featurestates/")
+            results = states.get("results", states) if isinstance(states, dict) else states
+            flags = self.list_flags()
+            target_fid = next((f["feature"]["id"] for f in flags if f.get("feature", {}).get("name") == flag_name), None)
+            target_state = next((s for s in results if s.get("feature") == target_fid or s.get("feature_name") == flag_name), None)
+            if not target_state:
+                raise RuntimeError(f"Flag '{flag_name}' not found in environment '{self.env_key}'") from exc
+            updated = self._request(
+                "PATCH",
+                f"/api/v1/environments/{self.env_key}/featurestates/{target_state['id']}/",
+                {"enabled": not bool(target_state.get("enabled", False))},
+            )
+            return {"environment": self.env_key, "flag": flag_name, "enabled": updated.get("enabled"), "value": updated.get("feature_state_value")}
 
     def render_dashboard(self) -> str:
         flags = self.list_flags()

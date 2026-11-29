@@ -1,32 +1,21 @@
-# DAMRU
+# DAMRU — `flagsmith-doctor`
 
-Cross-platform Flagsmith developer tooling, live experimentation workbench, and OSS flag management suite.
+[![CI](https://github.com/PTejasKr/DAMRU/actions/workflows/ci.yml/badge.svg)](https://github.com/PTejasKr/DAMRU/actions/workflows/ci.yml)
 
-## Repository Structure
+**Primary Project:** [`damru/`](./damru) (`flagsmith-doctor`) — a standalone Rust + TypeScript contributor-onboarding doctor for Flagsmith that checks prerequisites in parallel, selects the smoothest Docker Compose profile, orchestrates Flagsmith's Makefiles, and proves the local stack works end to end by creating, evaluating, and deleting a temporary `doctor-tmp-*` flag.
 
-- [`damru/`](./damru) — **`flagsmith-doctor` (Rust CLI + TypeScript F6 verifier)**: Checks prerequisites in parallel (`checks/*.toml`), selects the optimal Docker Compose profile (`low` vs `default`), orchestrates Flagsmith's Makefiles, and proves the local stack works end-to-end by creating, evaluating, and deleting a temporary `doctor-tmp-*` feature flag.
-- [`plugin-1/`](./plugin-1) — **Plugin 1 — Live Experimentation & Web Frontend**: Zero-dependency Node.js HTTP + SSE server with deterministic Flagsmith bucketing, Bayesian win-probability analytics, embeddable `/embed` widget, and interactive web UI.
-- [`track3-oss-flagsmith-plugin/`](./track3-oss-flagsmith-plugin) — **OSS Flagsmith Terminal Dashboard & VS Code Inline Inspector**: Python CLI dashboard (`flagsmith_cli_plugin.py`), self-hosted `docker-compose.yml`, and VS Code extension (`vscode-flagsmith-inline/`) for inspecting live feature flags inline.
+## Repository Layout
+
+- [`damru/`](./damru) — **Core Submission (`flagsmith-doctor`)**: Rust CLI, data-driven `checks/*.toml`, atomic `.flagsmith-doctor/status.json`, security protocols SP-01..SP-12, and `ts-verify` (F6 live Flagsmith verifier).
+- [`plugin-1/`](./plugin-1) — **Documentation & Live Showcase Web App** (hosted on Fly.io): Interactive web documentation for `flagsmith-doctor` with live `/api/doctor/status`, `/api/doctor/verify`, and Flagsmith experimentation telemetry.
+- [`plugin-3/`](./plugin-3) — **Companion Flagsmith Utilities**: Local Flagsmith `docker-compose.yml`, Python terminal dashboard (`flagsmith_cli_plugin.py`), and VS Code inline inspector (`vscode-flagsmith-inline/`).
 
 ## Quickstart
 
-### 1. `damru` (`flagsmith-doctor`)
 ```bash
-cd damru
-cargo build --release
-flagsmith-doctor check
-flagsmith-doctor setup --dry-run
-```
+# Run all test suites (plugin-1, damru/ts-verify, plugin-3)
+powershell -ExecutionPolicy Bypass -File .\test-all.ps1
 
-### 2. `plugin-1` (Web Frontend & Experimentation Server)
-```bash
-cd plugin-1
-node server.js
-# Open http://localhost:3001
-```
-
-### 3. `track3-oss-flagsmith-plugin` (OSS Terminal Dashboard)
-```bash
-cd track3-oss-flagsmith-plugin
-python flagsmith_cli_plugin.py
+# Run Damru F6 verification against local Flagsmith (http://localhost:8000)
+cd damru/ts-verify && npm test
 ```

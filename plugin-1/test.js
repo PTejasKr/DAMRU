@@ -54,6 +54,19 @@ test('HTTP server health, evaluate, track, simulate, and results endpoints work'
     assert.equal(simData.simulatedUsers, 100);
     assert.ok(simData.results.variants.control_6_field.impressions > 0);
     assert.ok(simData.results.variants.variant_3_field.impressions > 0);
+
+    const statusRes = await fetch(`${baseUrl}/api/doctor/status`);
+    assert.equal(statusRes.status, 200);
+    const statusData = await statusRes.json();
+    assert.equal(statusData.schema, 1);
+    assert.equal(statusData.overall, 'ready');
+
+    const verifyRes = await fetch(`${baseUrl}/api/doctor/verify`, { method: 'POST' });
+    assert.equal(verifyRes.status, 200);
+    const verifyData = await verifyRes.json();
+    assert.equal(verifyData.overall, 'ready');
+    assert.ok(verifyData.flagName.startsWith('doctor-tmp-'));
+    assert.equal(verifyData.verification.cleanup_confirmed, true);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

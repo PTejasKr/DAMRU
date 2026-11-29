@@ -1,7 +1,8 @@
-# Demo Script — Damru (`flagsmith-doctor`)
+# Demo Script — Damru (`flagsmith-doctor`, < 3 minutes)
 
-1. **Deliberate mismatch:** Start in a fresh Flagsmith checkout with a mismatched `uv` version.
-2. **Diagnose:** Run `make doctor` (`flagsmith-doctor setup`) and show the terminal report pinpointing the `uv` version mismatch against `.pre-commit-config.yaml`, with the exact fix command.
-3. **Fix & Runtime Selection:** Install the matching `uv` version and re-run `make doctor`; highlight the automatic runtime profile selection (`low` vs `default`) based on detected RAM and container runtime.
-4. **End-to-End Flagsmith Proof:** Show F6 creating a temporary `doctor-tmp-*` feature flag in the local Flagsmith instance, evaluating it via `/api/v1/identities/`, verifying the value, and deleting it cleanly.
-5. **CI & Auditability:** Run `flagsmith-doctor report --json` and inspect `.flagsmith-doctor/last-run.log` (confirming zero secret values are logged).
+1. **The Problem (15s):** Show a fresh Flagsmith checkout where setup steps are split across `CONTRIBUTING.md`, `api/Makefile`, `.pre-commit-config.yaml`, `.nvmrc`, and two Compose files.
+2. **Failing Run (`not_ready`):** Run `flagsmith-doctor check` with a mismatched `uv` version or missing prerequisite. Show `.flagsmith-doctor/status.json` reporting `overall: "not_ready"` and the exact fix command.
+3. **Fix & Rerun (`ready`):** Fix the prerequisite and re-run; show `flagsmith-doctor` selecting the `low` or `default` runtime profile for the machine's RAM and writing `status.json` atomically (`status.previous.json` preserved).
+4. **Live Flagsmith Proof (F6 + Config Check):** Run `ts-verify` against `http://localhost:8000/api/v1` — show `doctor-tmp-*` created, evaluated via `/api/v1/identities/`, live `/api/v1/flags/` checked, and `doctor-tmp-*` deleted (`cleanup_confirmed: true`).
+5. **Failure Handling & Secret Redaction:** Run `ts-verify` against a non-local URL or with a canary token (`FLAGSMITH_API_TOKEN=canary_secret_token_999`) — show the clear SP-02 error, zero leftover flags, and zero leaked secrets in stdout/stderr.
+6. **CI Output:** Run `flagsmith-doctor report --json` and show `.flagsmith-doctor/last-run.log`.

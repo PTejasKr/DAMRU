@@ -1,3 +1,4 @@
+version = 1
 id = "pre-commit-hooks"
 description = "pre-commit hooks installed"
 command = "pre-commit"

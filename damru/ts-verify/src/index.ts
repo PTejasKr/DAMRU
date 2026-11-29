@@ -4,6 +4,7 @@ export interface VerifyOptions {
   environmentKey: string;
   projectId?: number;
   expectedValue?: string;
+  expectedFlags?: string[];
   allowRemote?: boolean;
 }
 
@@ -13,6 +14,8 @@ export interface VerifyResult {
   createdId: number;
   evaluatedValue: string;
   deletedConfirmed: boolean;
+  liveFlagsCount: number;
+  missingExpectedFlags: string[];
   durationMs: number;
 }
 
@@ -146,12 +149,29 @@ export async function verifyFlagsmithEndToEnd(options: VerifyOptions): Promise<V
       throw new Error(`Temporary flag ${flagName} (id ${createdId}) deletion could not be confirmed`);
     }
 
+    // Read local Flagsmith environment configuration and compare against expected repo flags
+    const flagsRes = await apiJson<Array<{ feature?: { name?: string } }>>(
+      `${baseUrl}/flags/`,
+      {
+        method: 'GET',
+        headers: { 'X-Environment-Key': options.environmentKey },
+      }
+    );
+    const liveNames = new Set(
+      (Array.isArray(flagsRes.data) ? flagsRes.data : [])
+        .map((f) => f.feature?.name)
+        .filter((n): n is string => Boolean(n))
+    );
+    const missingExpectedFlags = (options.expectedFlags || []).filter((f) => !liveNames.has(f));
+
     return {
       healthy: true,
       flagName,
       createdId: createdId!,
       evaluatedValue,
       deletedConfirmed,
+      liveFlagsCount: liveNames.size,
+      missingExpectedFlags,
       durationMs: Date.now() - start,
     };
   } catch (err) {

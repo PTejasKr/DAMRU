@@ -14,7 +14,8 @@ use rayon::prelude::*;
 use sysinfo::System;
 
 use crate::checks::{
-    check_node_version, check_npm_version, check_uv_version, CheckResult, EnvironmentInfo, Status,
+    check_node_version, check_npm_version, check_uv_version, parse_precommit_uv_version,
+    parse_pyproject_uv_min, CheckResult, EnvironmentInfo, Status,
 };
 use crate::error::DoctorError;
 
@@ -86,11 +87,19 @@ pub fn detect_environment() -> EnvironmentInfo {
 
 pub fn run_all_checks(repo_root: &Path) -> Vec<CheckResult> {
     let nvmrc = fs::read_to_string(repo_root.join(".nvmrc")).ok();
+    let pyproject = fs::read_to_string(repo_root.join("api").join("pyproject.toml")).ok();
+    let precommit = fs::read_to_string(repo_root.join(".pre-commit-config.yaml")).ok();
+
+    let uv_min = pyproject
+        .as_deref()
+        .and_then(parse_pyproject_uv_min)
+        .unwrap_or_else(|| "0.13.7".into());
+    let uv_pinned = precommit.as_deref().and_then(parse_precommit_uv_version);
 
     let jobs: Vec<Box<dyn Fn() -> CheckResult + Send + Sync>> = vec![
-        Box::new(|| {
+        Box::new(move || {
             let uv_out = run_capture("uv", &["--version"]);
-            check_uv_version(uv_out.as_deref(), None, Some("0.13.7"))
+            check_uv_version(uv_out.as_deref(), uv_pinned.as_deref(), Some(&uv_min))
         }),
         Box::new(move || {
             let node_out = run_capture("node", &["--version"]);
