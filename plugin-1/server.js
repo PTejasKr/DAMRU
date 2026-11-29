@@ -102,7 +102,7 @@ const HTML_PAGE = `<!DOCTYPE html>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
   <style>
     :root {
       --pink: #ffced8;
@@ -119,7 +119,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       --muted-light: rgba(20, 17, 18, 0.62);
       --line-dark: rgba(255, 206, 216, 0.24);
       --line-light: rgba(20, 17, 18, 0.2);
-      --display: 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
+      --display: 'UnifrakturCook', 'UnifrakturMaguntia', Georgia, serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1328,7 +1328,7 @@ const HTML_PAGE = `<!DOCTYPE html>
         '.ssf-cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3cqw,44px) clamp(16px,2.4cqw,36px);padding:clamp(26px,5.4cqw,72px) clamp(18px,1.8cqw,26px) clamp(20px,3cqw,40px)}' +
         '.ssf-col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}' +
         '.ssf-tag{display:inline-block;margin-bottom:clamp(14px,1.6cqw,22px);padding:.28em .72em .32em;border-radius:999px;background:var(--ssf-cream);color:var(--ssf-ink);font-size:clamp(12px,1.05cqw,14px);font-weight:600;line-height:1.2}' +
-        '.ssf-big{font-size:clamp(19px,2.1cqw,30px);font-weight:800;line-height:1.16;letter-spacing:-.022em}' +
+        '.ssf-big{font-family:var(--display);font-size:clamp(19px,2.1cqw,30px);font-weight:700;line-height:1.18;letter-spacing:-.01em}' +
         '.ssf-line{display:block;overflow:hidden;overflow:clip;padding:0 .08em .06em;margin:0 -.08em -.06em}' +
         '.ssf-line>*{display:inline-block}' +
         '.ssf-big a,.ssf-big button{position:relative;text-align:left}' +
@@ -1502,7 +1502,7 @@ const HTML_PAGE = `<!DOCTYPE html>
 
       const io = new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) { root.classList.add('is-in'); io.disconnect(); }
-      }, { threshold: 0.2 });
+      }, { threshold: 0.05 });
       io.observe(root);
 
       const updateScroll = () => {
