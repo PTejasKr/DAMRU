@@ -1,0 +1,35 @@
+{
+  "name": "flagsmith-inline-inspector",
+  "displayName": "Flagsmith Inline Flag Inspector",
+  "description": "Track 03: Displays live self-hosted Flagsmith feature flag states inline in your editor.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onLanguage:javascript", "onLanguage:typescript", "onLanguage:python"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "flagsmith.refreshFlags",
+        "title": "Flagsmith: Refresh Live Flags"
+      }
+    ],
+    "configuration": {
+      "title": "Flagsmith Inline Inspector",
+      "properties": {
+        "flagsmith.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8000/api/v1",
+          "description": "Self-hosted Flagsmith API URL"
+        },
+        "flagsmith.environmentKey": {
+          "type": "string",
+          "default": "",
+          "description": "Flagsmith Environment API Key"
+        }
+      }
+    }
+  }
+}

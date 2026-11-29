@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: flagsmith_password
+      POSTGRES_USER: flagsmith
+      POSTGRES_DB: flagsmith
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flagsmith"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  flagsmith:
+    image: flagsmith/flagsmith:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://flagsmith:flagsmith_password@postgres:5432/flagsmith
+      ALLOW_REGISTRATION_WITHOUT_INVITE: "true"
+      ENV: prod
+      DJANGO_ALLOWED_HOSTS: "*"
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
