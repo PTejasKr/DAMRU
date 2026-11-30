@@ -2,6 +2,7 @@ import json
 import unittest
 import urllib.error
 import urllib.request
+from typing import Any
 from flagsmith_cli_plugin import FlagsmithOSSPlugin, start_local_mock_server
 
 
