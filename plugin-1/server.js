@@ -617,11 +617,11 @@ const HTML_PAGE = `<!DOCTYPE html>
           </div>
         </div>
         <div class="dropdown-links">
-          <a href="#intro" data-transition="Overview" onclick="closeMenu()">Overview</a>
-          <a href="#workflow" data-transition="Workflow" onclick="closeMenu()">Workflow</a>
-          <a href="#experiment" data-transition="Experiment" onclick="closeMenu()">Experiment</a>
-          <a href="#context-menus" data-transition="Modules" onclick="closeMenu()">Modules</a>
-          <a href="#security" data-transition="Security" onclick="closeMenu()">Security</a>
+          <a href="/" data-transition="Overview" onclick="closeMenu()">Overview</a>
+          <a href="/workflow" onclick="closeMenu()">Workflow</a>
+          <a href="/experiment" onclick="closeMenu()">Experiment</a>
+          <a href="/modules" onclick="closeMenu()">Modules</a>
+          <a href="/security" onclick="closeMenu()">Security</a>
         </div>
         <h2 class="drawer-wordmark">Damru</h2>
       </div>
@@ -636,10 +636,10 @@ const HTML_PAGE = `<!DOCTYPE html>
       <h2 class="mega-wordmark" id="heroBrand">Damru</h2>
       <div class="utility-row">
         <div class="utility-nav">
-          <a href="#workflow" data-transition="Workflow">Workflow</a>
-          <a href="#experiment" data-transition="Experiment">Experiment</a>
-          <a href="#context-menus" data-transition="Modules">Modules</a>
-          <a href="#security" data-transition="Security">Security</a>
+          <a href="/workflow">Workflow</a>
+          <a href="/experiment">Experiment</a>
+          <a href="/modules">Modules</a>
+          <a href="/security">Security</a>
         </div>
         <a href="#experiment" class="pill-btn pill-btn-lg solid-red" data-transition="Verify">TRY OUT <span class="pill-circle"></span></a>
       </div>
@@ -1411,10 +1411,10 @@ const HTML_PAGE = `<!DOCTYPE html>
         { fruit: 'orange', x: 96, y: 84, size: 0.44, rotate: 6, shape: 'oval' },
       ];
       const links = [
-        { label: 'Workflow', href: '#workflow' },
-        { label: 'Experiment', href: '#experiment' },
-        { label: 'Modules', href: '#context-menus' },
-        { label: 'Security', href: '#security' },
+        { label: 'Workflow', href: '/workflow' },
+        { label: 'Experiment', href: '/experiment' },
+        { label: 'Modules', href: '/modules' },
+        { label: 'Security', href: '/security' },
       ];
       let wordIndex = 0, redraw = false, fruits = stickers.map((s) => s.fruit);
       const SCRIPT_UNIT = 0.0052, SCRIPT_PAD_L = 70, SCRIPT_PAD_R = 90;
@@ -1588,6 +1588,517 @@ const HTML_PAGE = `<!DOCTYPE html>
 </body>
 </html>`;
 
+const REPO_BLOB = 'https://github.com/PTejasKr/DAMRU/blob/main';
+const REPO_TREE = 'https://github.com/PTejasKr/DAMRU/tree/main';
+
+const codeLink = (filePath, label) =>
+  `<a class="code-link" href="${REPO_BLOB}/${filePath}" target="_blank" rel="noopener noreferrer"><code>${label || filePath}</code> &nearr;</a>`;
+
+const treeLink = (dirPath, label) =>
+  `<a class="code-link" href="${REPO_TREE}/${dirPath}" target="_blank" rel="noopener noreferrer"><code>${label || dirPath}</code> &nearr;</a>`;
+
+const DOC_PAGES = {
+  workflow: {
+    title: 'Workflow',
+    eyebrow: '01 / LIFECYCLE & ORCHESTRATION',
+    lead: 'Damru replaces scattered Flagsmith setup docs with a deterministic four-phase CLI workflow: parallel machine checks, profile-aware Docker orchestration, live flag verification, and atomic JSON reporting.',
+    sourceFiles: [
+      { path: 'damru/src/main.rs', label: 'damru/src/main.rs' },
+      { path: 'damru/src/checks.rs', label: 'damru/src/checks.rs' },
+      { path: 'damru/src/orchestrator.rs', label: 'damru/src/orchestrator.rs' },
+      { path: 'damru/src/runtime.rs', label: 'damru/src/runtime.rs' },
+      { path: 'damru/src/report.rs', label: 'damru/src/report.rs' },
+    ],
+    sections: [
+      {
+        tag: 'PHASE 01 — DIAGNOSE',
+        heading: 'Parallel Prerequisite & Runtime Checks',
+        tone: 'cream',
+        paragraphs: [
+          `When you run <code>damru check</code>, the CLI executes environment and toolchain probes concurrently rather than failing on the first missing binary. Checks are defined declaratively as TOML manifests inside ${treeLink('damru/checks', 'damru/checks/')} and evaluated by ${codeLink('damru/src/checks.rs')}.`,
+          `Each check inspects Docker Compose v2 availability, Node.js major version (&ge; 24), npm (&ge; 11.10), <code>uv</code> installation and version alignment with <code>pre-commit</code>, and host memory/CPU headroom. Results are classified into <code>pass</code>, <code>warn</code>, or <code>fail</code> so non-blocking warnings never halt local onboarding.`
+        ],
+        list: [
+          `Declarative TOML check definitions: ${codeLink('damru/checks/docker-compose-v2.toml')}, ${codeLink('damru/checks/node-major-24.toml')}, ${codeLink('damru/checks/uv-installed.toml')}`,
+          `Environment discovery &amp; Flagsmith checkout detection: ${codeLink('damru/src/lib.rs')}`,
+          `Dry-run &amp; explanation flags (<code>--dry-run</code>, <code>--explain</code>) preview every step before execution in ${codeLink('damru/src/main.rs')}`
+        ]
+      },
+      {
+        tag: 'PHASE 02 — ORCHESTRATE',
+        heading: 'Profile Selection & Flagsmith Stack Setup',
+        tone: 'dark',
+        paragraphs: [
+          `During <code>damru setup</code>, ${codeLink('damru/src/runtime.rs')} inspects available host resources (or respects <code>--profile low|default</code>) to pick the right Docker Compose profile. Low-memory machines automatically skip heavy optional services so the core Flagsmith API and database start reliably.`,
+          `Next, ${codeLink('damru/src/envfile.rs')} safely hydrates local <code>.env</code> configuration from templates without overwriting existing secrets, and ${codeLink('damru/src/orchestrator.rs')} invokes ${codeLink('damru/api-Makefile.doctor.mk')} using argument-array subprocesses.`
+        ],
+        code: `damru check --explain\ndamru setup --profile low\ndamru verify --json`
+      },
+      {
+        tag: 'PHASE 03 — VERIFY',
+        heading: 'End-to-End Live Flag Round-Trip',
+        tone: 'cream',
+        paragraphs: [
+          `Container healthchecks alone do not prove Flagsmith can evaluate flags. The <code>verify</code> command in ${codeLink('damru/src/main.rs')} and the TypeScript verifier in ${codeLink('damru/ts-verify/src/index.ts')} perform a real REST API round-trip against <code>localhost:8000</code>.`,
+          `Damru creates a temporary feature flag (e.g., <code>doctor-tmp-&lt;timestamp&gt;</code>), evaluates it for a synthetic identity via <code>/api/v1/identities/</code>, asserts the returned value matches, deletes the temporary flag, and confirms a subsequent lookup returns HTTP <code>404</code>.`
+        ],
+        list: [
+          `Rust CLI verification &amp; cleanup orchestration: ${codeLink('damru/src/main.rs')}`,
+          `TypeScript SDK &amp; API verification harness: ${codeLink('damru/ts-verify/src/cli.ts')} and ${codeLink('damru/ts-verify/src/index.ts')}`,
+          `Web-triggered live verification endpoint: <code>POST /api/doctor/verify</code> in ${codeLink('plugin-1/server.js')}`
+        ]
+      },
+      {
+        tag: 'PHASE 04 — REPORT',
+        heading: 'Atomic Status & Deterministic CI Exit Codes',
+        tone: 'dark',
+        paragraphs: [
+          `Every run writes an atomic, secret-redacted <code>status.json</code> snapshot via ${codeLink('damru/src/report.rs')}. Passing <code>--json</code> emits machine-readable diagnostics for CI pipelines and powers the <code>GET /api/doctor/status</code> endpoint.`
+        ],
+        table: {
+          headers: ['Exit Code', 'State', 'Meaning in Local &amp; CI Runs'],
+          rows: [
+            ['0', 'pass', 'All prerequisite checks, setup steps, and live flag evaluation cleared'],
+            ['1', 'warn', 'Non-blocking warnings detected; Flagsmith stack remains usable'],
+            ['2', 'fail', 'Prerequisite, Docker Compose, or live flag verification failed'],
+            ['3', 'usage', 'Invalid CLI arguments, unsafe remote URL, or missing config']
+          ]
+        }
+      }
+    ]
+  },
+
+  experiment: {
+    title: 'Experiment',
+    eyebrow: '02 / A/B ENGINE, BAYESIAN STATS & SSE',
+    lead: 'Plugin 1 pairs Flagsmith feature flags with deterministic SHA-256 local bucketing, Bayesian Beta-Binomial win probabilities, and a real-time Server-Sent Events (SSE) telemetry stream.',
+    sourceFiles: [
+      { path: 'plugin-1/flagsmith-experiment-plugin.js', label: 'plugin-1/flagsmith-experiment-plugin.js' },
+      { path: 'plugin-1/server.js', label: 'plugin-1/server.js' },
+      { path: 'plugin-1/test.js', label: 'plugin-1/test.js' },
+    ],
+    sections: [
+      {
+        tag: 'BUCKETING ENGINE',
+        heading: 'Flagsmith API Evaluation with Deterministic Local Fallback',
+        tone: 'cream',
+        paragraphs: [
+          `The core <code>FlagsmithExperimentClient</code> class in ${codeLink('plugin-1/flagsmith-experiment-plugin.js')} accepts a Flagsmith Environment API key (<code>FLAGSMITH_ENV_KEY</code>) and base URL (<code>FLAGSMITH_API_URL</code>). When configured, <code>evaluate(userId)</code> queries Flagsmith’s <code>/identities/?identifier=...</code> endpoint for the <code>signup_form_variant</code> flag.`,
+          `If no environment key is present or the upstream API is unreachable, the client transparently falls back to <code>bucketLocally(userId)</code>. It hashes <code>\${flagName}:\${userId}</code> with SHA-256 and takes <code>readUInt32BE(0) % variants.length</code>, guaranteeing sticky, deterministic assignment across <code>control_6_field</code> and <code>variant_3_field</code>.`
+        ],
+        list: [
+          `Identifier validation: <code>SAFE_ID_REGEX = /^[a-zA-Z0-9_.-]{1,128}$/</code> prevents injection and oversized keys`,
+          `Bounded memory: <code>MAX_ASSIGNMENTS = 50000</code> evicts oldest entries in <code>this.assignments</code> so long-lived servers never leak RAM`,
+          `Unit tests covering deterministic bucketing &amp; conversion tracking: ${codeLink('plugin-1/test.js')}`
+        ]
+      },
+      {
+        tag: 'STATISTICAL MODEL',
+        heading: 'Conversion Tracking & Bayesian Win Probability',
+        tone: 'dark',
+        paragraphs: [
+          `Whenever a user submits the signup form or simulated traffic runs, <code>trackConversion(userId, eventName)</code> increments variant conversion counts only for recorded impressions, preventing phantom conversion inflation.`,
+          `The <code>getResults()</code> method computes per-variant conversion rates, relative lift, and Bayesian Beta-Binomial win probabilities (<code>recommendedWinner</code>) in ${codeLink('plugin-1/flagsmith-experiment-plugin.js')}. Every evaluation, conversion, simulation, or reset triggers <code>broadcastResults()</code> in ${codeLink('plugin-1/server.js')}, pushing live JSON frames over <code>GET /api/stream</code>.`
+        ],
+        code: `GET  /api/evaluate?userId=usr_123\nPOST /api/track     { "userId": "usr_123", "eventName": "signup_completed" }\nGET  /api/stream    text/event-stream (live SSE updates)`
+      },
+      {
+        tag: 'HTTP API & EMBED',
+        heading: 'Endpoints & Live /embed Widget',
+        tone: 'cream',
+        paragraphs: [
+          `The experimentation server in ${codeLink('plugin-1/server.js')} exposes both JSON REST endpoints and an iframe-ready <code>/embed</code> micro-dashboard (served with <code>X-Frame-Options: SAMEORIGIN</code>) that subscribes directly to <code>/api/stream</code>.`
+        ],
+        table: {
+          headers: ['Endpoint', 'Method', 'Purpose'],
+          rows: [
+            ['/api/evaluate', 'GET', 'Assigns or fetches variant for userId and records an impression'],
+            ['/api/track', 'POST', 'Records a conversion event for an evaluated userId'],
+            ['/api/results', 'GET', 'Returns impressions, conversions, lift, and Bayesian win probabilities'],
+            ['/api/stream', 'GET', 'Server-Sent Events stream pushing live result snapshots'],
+            ['/api/simulate', 'POST', 'Generates 10–5000 synthetic visitors to test statistical convergence'],
+            ['/api/extract', 'GET', 'Fetches live flags from Flagsmith API or local experiment engine'],
+            ['/embed', 'GET', 'Lightweight real-time experiment card designed for iframe embedding']
+          ]
+        }
+      }
+    ]
+  },
+
+  modules: {
+    title: 'Modules',
+    eyebrow: '03 / DAMRU SUITE ARCHITECTURE',
+    lead: 'Damru is organized into modular components across Rust, TypeScript, Node.js, and Python—each focused on one job: diagnosing environments, running experiments, toggling flags, or surfacing live state in your editor.',
+    sourceFiles: [
+      { path: 'damru/src/lib.rs', label: 'damru/src/lib.rs' },
+      { path: 'damru/ts-verify/src/index.ts', label: 'damru/ts-verify/src/index.ts' },
+      { path: 'plugin-1/server.js', label: 'plugin-1/server.js' },
+      { path: 'plugin-3/flagsmith_cli_plugin.py', label: 'plugin-3/flagsmith_cli_plugin.py' },
+      { path: 'plugin-3/vscode-flagsmith-inline/extension.js', label: 'plugin-3/vscode-flagsmith-inline/extension.js' },
+    ],
+    sections: [
+      {
+        tag: 'MODULE 01 — RUST CLI',
+        heading: 'Damru CLI & TypeScript Verifier',
+        tone: 'cream',
+        paragraphs: [
+          `The core CLI binary lives in ${codeLink('damru/src/main.rs')} and ${codeLink('damru/src/lib.rs')}, built with Clap for subcommand parsing and Tokio/parallel execution for fast diagnostics. Interactive terminal status rendering lives in ${codeLink('damru/src/tui.rs')}, while typed failure modes are centralized in ${codeLink('damru/src/error.rs')}.`,
+          `Alongside the Rust binary, ${codeLink('damru/ts-verify/src/index.ts')} and ${codeLink('damru/ts-verify/src/cli.ts')} provide a TypeScript verification harness tested via ${codeLink('damru/ts-verify/test.js')}.`
+        ],
+        list: [
+          `Install &amp; build scripts: ${codeLink('damru/install.sh')}, ${codeLink('damru/Cargo.toml')}, ${codeLink('damru/rust-toolchain.toml')}`,
+          `Docker &amp; Makefile integration: ${codeLink('damru/api-Makefile.doctor.mk')}`,
+          `CI workflows: ${codeLink('.github/workflows/damru-ci.yml')}, ${codeLink('.github/workflows/damru-release.yml')}`
+        ]
+      },
+      {
+        tag: 'MODULE 02 — PLUGIN 1',
+        heading: 'Experimentation Workbench & Web Server',
+        tone: 'dark',
+        paragraphs: [
+          `Plugin 1 is a zero-dependency Node.js HTTP server (${codeLink('plugin-1/server.js')}) paired with ${codeLink('plugin-1/flagsmith-experiment-plugin.js')}. It serves the Damru showcase UI, the live A/B signup workbench, SSE telemetry, and the <code>/embed</code> widget.`,
+          `It is packaged for container deployment with ${codeLink('plugin-1/Dockerfile')} and deployed on Fly.io via ${codeLink('plugin-1/fly.toml')}, with automated tests in ${codeLink('plugin-1/test.js')} and ${codeLink('plugin-1/security_test.js')}.`
+        ]
+      },
+      {
+        tag: 'MODULE 03 — PLUGIN 3',
+        heading: 'Terminal Dashboard & Flagsmith API Server',
+        tone: 'cream',
+        paragraphs: [
+          `Written in Python (${codeLink('plugin-3/flagsmith_cli_plugin.py')}), Plugin 3 provides both a terminal CLI to inspect/toggle/export Flagsmith flags across <code>development</code> and <code>production</code> environments and a built-in Flagsmith-compatible HTTP mock server (<code>--serve --port 8000</code>) for offline development.`,
+          `It includes Docker Compose orchestration in ${codeLink('plugin-3/docker-compose.yml')} and test suites in ${codeLink('plugin-3/test_plugin3_cli.py')} and ${codeLink('plugin-3/test_real_api_fallback.py')}.`
+        ]
+      },
+      {
+        tag: 'MODULE 04 — EDITOR EXTENSION',
+        heading: 'VS Code Inline Flag Inspector',
+        tone: 'dark',
+        paragraphs: [
+          `The VS Code extension in ${codeLink('plugin-3/vscode-flagsmith-inline/extension.js')} (manifest ${codeLink('plugin-3/vscode-flagsmith-inline/package.json')}) scans open source files for Flagsmith SDK calls and renders live flag values and enabled/disabled states inline above the call site, backed by tests in ${codeLink('plugin-3/vscode-flagsmith-inline/test.js')}.`
+        ]
+      }
+    ]
+  },
+
+  security: {
+    title: 'Security',
+    eyebrow: '04 / ZERO-LEAK CLI & HARDENED WEB SERVER',
+    lead: 'Damru treats local developer machines and CI runners as untrusted boundaries: secrets are redacted before hitting disk, remote URLs are blocked by default, subprocesses avoid shells, and HTTP endpoints enforce strict headers and payload limits.',
+    sourceFiles: [
+      { path: 'SECURITY.md', label: 'SECURITY.md' },
+      { path: 'damru/src/security.rs', label: 'damru/src/security.rs' },
+      { path: 'damru/src/envfile.rs', label: 'damru/src/envfile.rs' },
+      { path: 'plugin-1/security_test.js', label: 'plugin-1/security_test.js' },
+      { path: 'plugin-1/server.js', label: 'plugin-1/server.js' },
+    ],
+    sections: [
+      {
+        tag: 'CLI GUARDRAILS — SP-01 & SP-02',
+        heading: 'Secret Redaction & Local-Only URL Gating',
+        tone: 'cream',
+        paragraphs: [
+          `In ${codeLink('damru/src/security.rs')}, <code>redact_secrets(input, known_secrets)</code> scrubs known secret strings and any line containing <code>token=</code>, <code>password=</code>, <code>secret=</code>, or <code>api_key=</code>—replacing values with <code>[REDACTED]</code> before logs or atomic <code>status.json</code> reports are written.`,
+          `<code>validate_local_base_url(url, allow_remote)</code> enforces that Flagsmith endpoints resolve strictly to loopback hosts (<code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>) unless <code>--allow-remote</code> is explicitly passed, preventing accidental credential exfiltration.`
+        ],
+        list: [
+          `Secret redaction &amp; URL validation: ${codeLink('damru/src/security.rs')}`,
+          `Safe <code>.env</code> template creation without clobbering secrets: ${codeLink('damru/src/envfile.rs')}`,
+          `Supply-chain &amp; dependency audit policy: ${codeLink('damru/deny.toml')} and ${codeLink('SECURITY.md')}`
+        ]
+      },
+      {
+        tag: 'SUBPROCESS & FLAG HYGIENE',
+        heading: 'Argument-Array Execution & Guaranteed Cleanup',
+        tone: 'dark',
+        paragraphs: [
+          `All external commands in ${codeLink('damru/src/orchestrator.rs')} and ${codeLink('damru/src/main.rs')} are invoked via Rust’s <code>std::process::Command</code> with explicit argument arrays rather than shell interpolation, eliminating command injection vectors from paths or environment values.`,
+          `During live verification (<code>damru verify</code> and <code>POST /api/doctor/verify</code>), temporary test flags are deleted inside a guaranteed cleanup block (<code>try / finally</code>) and verified with a follow-up <code>404</code> check so test flags never linger in Flagsmith.`
+        ]
+      },
+      {
+        tag: 'WEB SERVER HARDENING',
+        heading: 'CSP, Prototype Pollution & Payload Bounds',
+        tone: 'cream',
+        paragraphs: [
+          `Every HTML and API response from ${codeLink('plugin-1/server.js')} sends strict <code>SECURITY_HEADERS</code>, enforces a <code>16 KB</code> request body cap (<code>MAX_BODY_BYTES = 16 * 1024</code>), uses null-prototype objects (<code>Object.create(null)</code>) for variant stats, and validates static asset paths against <code>ASSETS_DIR</code> to block directory traversal.`,
+          `All HTTP security invariants are continuously verified by ${codeLink('plugin-1/security_test.js')}.`
+        ],
+        table: {
+          headers: ['Defense', 'Enforcement in plugin-1/server.js', 'Verified By'],
+          rows: [
+            ['Response Headers', 'nosniff, X-Frame-Options: DENY, no-referrer, no-store, strict CSP', 'security_test.js'],
+            ['Body Size Cap', 'Rejects POST bodies > 16 KB with HTTP 413 Payload too large', 'security_test.js'],
+            ['XSS &amp; ID Validation', 'SAFE_ID_REGEX /^[a-zA-Z0-9_.-]{1,128}$/ on all userId inputs', 'security_test.js'],
+            ['Prototype Pollution', 'Object.create(null) for stats + Map for user assignments', 'flagsmith-experiment-plugin.js'],
+            ['Path Traversal', 'path.resolve() prefix check against ASSETS_DIR + MIME allowlist', 'server.js']
+          ]
+        }
+      }
+    ]
+  }
+};
+
+function renderDocPage(slug) {
+  const page = DOC_PAGES[slug];
+  const navOrder = [
+    { slug: 'workflow', label: 'Workflow' },
+    { slug: 'experiment', label: 'Experiment' },
+    { slug: 'modules', label: 'Modules' },
+    { slug: 'security', label: 'Security' },
+  ];
+
+  const renderSection = (sec) => {
+    const isDark = sec.tone === 'dark';
+    const paras = (sec.paragraphs || []).map((p) => `<p class="doc-p">${p}</p>`).join('');
+    const listHtml = sec.list
+      ? `<ul class="doc-list">${sec.list.map((item) => `<li>${item}</li>`).join('')}</ul>`
+      : '';
+    const codeHtml = sec.code
+      ? `<pre class="doc-pre mono"><code>${sec.code}</code></pre>`
+      : '';
+    const tableHtml = sec.table
+      ? `<div class="doc-table-wrap"><table class="doc-table"><thead><tr>${sec.table.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((r) => `<tr>${r.map((c, idx) => `<td${idx === 0 ? ' class="mono"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      : '';
+
+    return `<section class="doc-band ${isDark ? 'is-dark' : 'is-cream'}">
+      <div class="doc-container">
+        <div class="doc-card ${isDark ? 'card-dark' : 'card-cream'}">
+          <div class="doc-tag mono">${sec.tag}</div>
+          <h2 class="doc-h2">${sec.heading}</h2>
+          ${paras}
+          ${listHtml}
+          ${codeHtml}
+          ${tableHtml}
+        </div>
+      </div>
+    </section>`;
+  };
+
+  const sourcePills = page.sourceFiles
+    .map((f) => `<a class="src-pill mono" href="${REPO_BLOB}/${f.path}" target="_blank" rel="noopener noreferrer">${f.label} &nearr;</a>`)
+    .join('');
+
+  const pageSwitcher = navOrder
+    .map((n) => `<a class="switch-pill${n.slug === slug ? ' active' : ''}" href="/${n.slug}">${n.label}</a>`)
+    .join('');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Damru — ${page.title}</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #ffced8;
+      --rose: #ffdddd;
+      --cream: #fff4de;
+      --peach: #ffe8c4;
+      --red: #dc2626;
+      --dark: #000000;
+      --dark-elevated: #0d0b0c;
+      --ink-dark: #141112;
+      --ink-light: #fff4de;
+      --muted-dark: rgba(255, 244, 222, 0.72);
+      --muted-light: rgba(20, 17, 18, 0.72);
+      --display: 'UnifrakturCook', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--sans); background: var(--dark); color: var(--ink-light); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    .mono { font-family: var(--mono); }
+    a { color: inherit; }
+
+    /* Floating Pink Pill Nav */
+    .floating-nav-wrap {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 1200; width: min(740px, calc(100vw - 24px));
+    }
+    .floating-nav {
+      height: 48px; background: var(--pink); color: var(--ink-dark);
+      border-radius: 999px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px; box-shadow: 0 12px 36px rgba(0,0,0,0.38); position: relative; z-index: 2;
+    }
+    .nav-brand { font-family: var(--display); font-size: 20px; font-weight: 700; text-decoration: none; letter-spacing: 0.01em; }
+    .menu-toggle {
+      display: inline-flex; align-items: center; gap: 10px; border: 0; background: transparent;
+      color: var(--ink-dark); cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 8px 14px;
+    }
+    .menu-bars { display: inline-flex; flex-direction: column; gap: 4px; width: 14px; }
+    .menu-bars span { display: block; height: 1.5px; background: var(--ink-dark); border-radius: 2px; transition: transform 0.35s var(--ease-out-expo); }
+    .floating-nav-wrap.open .menu-bars span:first-child { transform: translateY(2.75px) rotate(45deg); }
+    .floating-nav-wrap.open .menu-bars span:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+    .nav-github-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 999px; color: var(--ink-dark); text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .nav-github-link:hover { background: rgba(20,17,18,0.08); transform: scale(1.08); }
+    .nav-dropdown {
+      position: absolute; top: 0; left: 0; right: 0; background: var(--pink); color: var(--ink-dark);
+      border-radius: 28px; padding: 66px 28px 26px; box-shadow: 0 28px 80px rgba(0,0,0,0.55);
+      opacity: 0; pointer-events: none; transform: translateY(-10px) scale(0.98);
+      transition: opacity 0.35s var(--ease-out-expo), transform 0.45s var(--ease-out-expo); z-index: 1;
+    }
+    .floating-nav-wrap.open .nav-dropdown { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .dropdown-links { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .dropdown-links a {
+      font-family: var(--sans); font-size: clamp(22px, 3vw, 30px); font-weight: 500;
+      text-decoration: none; color: var(--ink-dark); padding: 4px 0; transition: transform 0.25s ease, color 0.2s ease;
+    }
+    .dropdown-links a:hover { transform: translateX(8px); color: var(--red); }
+
+    /* Hero Band */
+    .doc-hero {
+      padding: 132px 24px 64px;
+      background:
+        radial-gradient(60% 60% at 85% 15%, rgba(220, 38, 38, 0.16), transparent 65%),
+        radial-gradient(50% 50% at 12% 20%, rgba(255, 206, 216, 0.12), transparent 60%),
+        var(--dark);
+      border-bottom: 1px solid rgba(255, 206, 216, 0.16);
+    }
+    .doc-container { max-width: 960px; margin: 0 auto; }
+    .doc-breadcrumb { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--pink); text-decoration: none; margin-bottom: 18px; }
+    .doc-breadcrumb:hover { text-decoration: underline; }
+    .doc-eyebrow { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); margin-bottom: 10px; }
+    .doc-h1 { font-family: var(--display); font-size: clamp(52px, 8vw, 96px); font-weight: 700; line-height: 0.96; margin: 0 0 22px; color: var(--cream); }
+    .doc-lead { font-size: clamp(17px, 2vw, 21px); line-height: 1.6; color: var(--muted-dark); max-width: 760px; margin: 0 0 28px; }
+    .src-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .src-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; text-decoration: none;
+      padding: 7px 13px; border-radius: 999px; background: rgba(255, 206, 216, 0.1);
+      border: 1px solid rgba(255, 206, 216, 0.28); color: var(--pink); transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .src-pill:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-1px); }
+    .switcher-row { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(255, 244, 222, 0.12); }
+    .switch-pill {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; padding: 9px 18px; border-radius: 999px;
+      border: 1px solid rgba(255, 244, 222, 0.24); color: var(--ink-light); transition: all 0.2s ease;
+    }
+    .switch-pill:hover { border-color: var(--pink); color: var(--pink); }
+    .switch-pill.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* Content Bands */
+    .doc-band { padding: 56px 24px; }
+    .doc-band.is-cream { background: var(--cream); color: var(--ink-dark); }
+    .doc-band.is-dark { background: var(--dark); color: var(--ink-light); }
+    .doc-card { border-radius: 24px; padding: clamp(24px, 4vw, 44px); }
+    .card-cream { background: #fffaf0; border: 1px solid rgba(20, 17, 18, 0.12); box-shadow: 0 14px 40px rgba(20, 17, 18, 0.06); }
+    .card-dark { background: var(--dark-elevated); border: 1px solid rgba(255, 206, 216, 0.2); }
+    .doc-tag { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; font-weight: 500; }
+    .is-dark .doc-tag { color: var(--pink); }
+    .doc-h2 { font-family: var(--display); font-size: clamp(30px, 4.2vw, 44px); font-weight: 700; line-height: 1.08; margin: 0 0 18px; }
+    .doc-p { font-size: 16px; line-height: 1.72; margin: 0 0 16px; }
+    .is-cream .doc-p { color: var(--ink-dark); }
+    .is-dark .doc-p { color: var(--muted-dark); }
+    .doc-p:last-child { margin-bottom: 0; }
+    .doc-list { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15px; line-height: 1.65; }
+    .is-dark .doc-list { color: var(--muted-dark); }
+    code {
+      font-family: var(--mono); font-size: 0.88em; padding: 2px 6px; border-radius: 6px;
+      background: rgba(220, 38, 38, 0.09); color: #991b1b;
+    }
+    .is-dark code, .doc-hero code { background: rgba(255, 206, 216, 0.14); color: var(--pink); }
+    .code-link { text-decoration: none; border-bottom: 1px dashed currentColor; transition: color 0.2s ease; }
+    .code-link:hover { color: var(--red); }
+    .is-dark .code-link:hover { color: #fff; }
+    .doc-pre {
+      margin: 20px 0 0; padding: 18px 20px; border-radius: 14px; overflow-x: auto;
+      background: #141112; color: var(--cream); border: 1px solid rgba(255, 206, 216, 0.22);
+      font-size: 13px; line-height: 1.65;
+    }
+    .doc-pre code { background: transparent; color: inherit; padding: 0; }
+    .doc-table-wrap { margin-top: 20px; overflow-x: auto; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    .doc-table th, .doc-table td { padding: 12px 14px; border-bottom: 1px solid rgba(20, 17, 18, 0.14); vertical-align: top; line-height: 1.5; }
+    .is-dark .doc-table th, .is-dark .doc-table td { border-bottom-color: rgba(255, 244, 222, 0.14); }
+    .doc-table th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
+
+    /* Footer */
+    .doc-footer {
+      background: var(--cream); color: var(--ink-dark);
+      border-top: 1px solid rgba(20, 17, 18, 0.12);
+      padding: 36px 24px;
+    }
+    .doc-footer-inner {
+      max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 16px; font-size: 14px;
+    }
+    .doc-footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .doc-footer-links a { text-decoration: none; color: var(--muted-light); font-weight: 500; }
+    .doc-footer-links a:hover { color: var(--red); }
+
+    @media (max-width: 640px) {
+      .doc-hero { padding: 108px 16px 44px; }
+      .doc-band { padding: 36px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-nav-wrap" id="floatingNavWrap">
+    <nav class="floating-nav">
+      <a href="/" class="nav-brand">Damru</a>
+      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="navDropdown" onclick="document.getElementById('floatingNavWrap').classList.toggle('open')">
+        <span>MENU</span>
+        <span class="menu-bars"><span></span><span></span></span>
+      </button>
+      <a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer" class="nav-github-link" aria-label="GitHub Repository">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+    </nav>
+    <div class="nav-dropdown" id="navDropdown">
+      <div class="dropdown-links">
+        <a href="/">Overview</a>
+        <a href="/workflow">Workflow</a>
+        <a href="/experiment">Experiment</a>
+        <a href="/modules">Modules</a>
+        <a href="/security">Security</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="doc-hero">
+    <div class="doc-container">
+      <a href="/" class="doc-breadcrumb mono">&larr; Back to Damru Overview</a>
+      <div class="doc-eyebrow mono">${page.eyebrow}</div>
+      <h1 class="doc-h1">${page.title}</h1>
+      <p class="doc-lead">${page.lead}</p>
+      <div class="src-row">${sourcePills}</div>
+      <div class="switcher-row">${pageSwitcher}</div>
+    </div>
+  </header>
+
+  <main>
+    ${page.sections.map(renderSection).join('\n')}
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <span class="mono" style="font-size:12px">&copy; 2026 Damru &mdash; Built with Flagsmith</span>
+      <div class="doc-footer-links">
+        <a href="/">Home</a>
+        <a href="/workflow">Workflow</a>
+        <a href="/experiment">Experiment</a>
+        <a href="/modules">Modules</a>
+        <a href="/security">Security</a>
+        <a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+}
+
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0;
@@ -1678,6 +2189,15 @@ function createServer(client = new FlagsmithExperimentClient()) {
         'Content-Type': 'text/html; charset=utf-8',
       });
       return res.end(HTML_PAGE);
+    }
+
+    const docSlug = url.pathname.replace(/^\/+|\/+$/g, '');
+    if (req.method === 'GET' && Object.hasOwn(DOC_PAGES, docSlug)) {
+      res.writeHead(200, {
+        ...SECURITY_HEADERS,
+        'Content-Type': 'text/html; charset=utf-8',
+      });
+      return res.end(renderDocPage(docSlug));
     }
 
     if (req.method === 'GET' && url.pathname === '/embed') {
