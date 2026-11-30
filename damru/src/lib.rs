@@ -5,6 +5,7 @@ pub mod orchestrator;
 pub mod report;
 pub mod runtime;
 pub mod security;
+pub mod tui;
 
 use std::fs;
 use std::path::Path;

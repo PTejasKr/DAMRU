@@ -77,6 +77,8 @@ enum Commands {
         #[arg(long)]
         json: bool,
     },
+    /// Launch the interactive, animated Clay TUI for Damru & plugins
+    Tui,
 }
 
 fn find_ts_verify_dir(repo_root: &Path) -> Option<PathBuf> {
@@ -200,6 +202,13 @@ fn main() -> ExitCode {
             let ok = run_ts_verify(&cwd);
             ExitCode::from(if ok { 0 } else { 2 })
         }
+        Some(Commands::Tui) => match flagsmith_doctor::tui::run_tui(cwd) {
+            Ok(()) => ExitCode::from(0),
+            Err(e) => {
+                eprintln!("TUI error: {e}");
+                ExitCode::from(2)
+            }
+        },
         Some(Commands::Check) | None => {
             let env = detect_environment();
             let plan = select_runtime_profile(&env, cli.profile.map(Into::into));
