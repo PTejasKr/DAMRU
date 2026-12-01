@@ -72,9 +72,14 @@ test('HTTP server health, evaluate, track, simulate, and results endpoints work'
     assert.equal(faviconRes.status, 200);
     assert.equal(faviconRes.headers.get('content-type'), 'image/png');
 
-    const wallRes = await fetch(`${baseUrl}/assets/hero/hero-wallpaper.png`);
-    assert.equal(wallRes.status, 200);
-    assert.equal(wallRes.headers.get('content-type'), 'image/png');
+    const studioRes = await fetch(`${baseUrl}/assets/hero/hero-studio.jpg`);
+    assert.equal(studioRes.status, 200);
+    assert.equal(studioRes.headers.get('content-type'), 'image/jpeg');
+
+    for (const docPath of ['/workflow', '/experiment', '/modules', '/security']) {
+      const docRes = await fetch(`${baseUrl}${docPath}`);
+      assert.equal(docRes.status, 200);
+    }
 
     const iconRes = await fetch(`${baseUrl}/assets/hero/icon.png`);
     assert.equal(iconRes.status, 200);

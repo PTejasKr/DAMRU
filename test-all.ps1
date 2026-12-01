@@ -1,6 +1,8 @@
 # Runs every test suite in the DAMRU repository.
 # Launch with test-all.bat (double-click), or from PowerShell:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\test-all.ps1
+#   powershell -NoProfile -ExecutionPolicy Bypass -File .\test-all.ps1 -Live
+param([switch]$Live)
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $script:failures = @()
@@ -20,7 +22,11 @@ function Require-Tool([string]$name) {
 
 function Invoke-Step {
     param([string]$Label, [string]$Dir, [scriptblock]$Command)
-    Write-Host ""
+    if ($Live) {
+    Invoke-Step "Live self-hosted Flagsmith E2E (ts-verify + plugin-3 + plugin-1)" "." { node scripts/verify-live-flagsmith.mjs }
+}
+
+Write-Host ""
     Write-Host "=== $Label ===" -ForegroundColor Cyan
     Push-Location (Join-Path $root $Dir)
     try {
@@ -58,9 +64,17 @@ if (Get-Command cargo -ErrorAction SilentlyContinue) {
     Invoke-Step "damru Rust: clippy" "damru" { cargo clippy --all-targets -- -D warnings }
     Invoke-Step "damru Rust: tests" "damru" { cargo test --all }
 } else {
-    Write-Host ""
+    if ($Live) {
+    Invoke-Step "Live self-hosted Flagsmith E2E (ts-verify + plugin-3 + plugin-1)" "." { node scripts/verify-live-flagsmith.mjs }
+}
+
+Write-Host ""
     Write-Host "SKIPPED: damru Rust tests (cargo not installed). Install from https://rustup.rs" -ForegroundColor Yellow
     $script:failures += "damru Rust tests (cargo missing)"
+}
+
+if ($Live) {
+    Invoke-Step "Live self-hosted Flagsmith E2E (ts-verify + plugin-3 + plugin-1)" "." { node scripts/verify-live-flagsmith.mjs }
 }
 
 Write-Host ""

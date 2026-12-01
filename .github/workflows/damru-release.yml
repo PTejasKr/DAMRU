@@ -3,6 +3,7 @@ name: damru Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -34,6 +35,7 @@ jobs:
           cargo build --release --target ${{ matrix.target }}
           mkdir -p dist
           cp target/${{ matrix.target }}/release/flagsmith-doctor* dist/ || true
+          cp -r ts-verify dist/ts-verify || true
       - uses: actions/upload-artifact@v4
         with:
           name: bin-${{ matrix.target }}

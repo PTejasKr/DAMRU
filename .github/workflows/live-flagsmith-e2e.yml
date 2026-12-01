@@ -1,0 +1,37 @@
+name: Live Self-Hosted Flagsmith E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  live-flagsmith-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build damru TypeScript verifier
+        working-directory: damru/ts-verify
+        run: |
+          npm ci
+          npm run build
+
+      - name: Start self-hosted Flagsmith stack
+        run: docker compose -f plugin-3/docker-compose.yml up -d
+
+      - name: Run live Flagsmith E2E suite (ts-verify + plugin-3 + plugin-1)
+        run: node scripts/verify-live-flagsmith.mjs
+
+      - name: Tear down Flagsmith stack
+        if: always()
+        run: docker compose -f plugin-3/docker-compose.yml down -v

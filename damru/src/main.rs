@@ -81,77 +81,124 @@ enum Commands {
     Tui,
 }
 
+fn has_ts_verify(dir: &Path) -> bool {
+    dir.join("package.json").exists() || dir.join("dist").join("cli.js").exists()
+}
+
 fn find_ts_verify_dir(repo_root: &Path) -> Option<PathBuf> {
     if let Ok(val) = std::env::var("FLAGSMITH_DOCTOR_TS_VERIFY") {
         let p = PathBuf::from(val);
-        if p.exists() {
+        if has_ts_verify(&p) {
             return Some(p);
         }
     }
-    let candidates = [
-        repo_root.join("ts-verify"),
-        repo_root.join("damru").join("ts-verify"),
-        PathBuf::from("ts-verify"),
-        PathBuf::from("damru/ts-verify"),
-    ];
-    for c in &candidates {
-        if c.join("package.json").exists() {
-            return Some(c.clone());
-        }
+
+    let mut seeds = vec![repo_root.to_path_buf()];
+    if let Ok(cwd) = std::env::current_dir() {
+        seeds.push(cwd);
     }
     if let Ok(exe) = std::env::current_exe() {
         if let Some(parent) = exe.parent() {
-            let p1 = parent.join("ts-verify");
-            if p1.join("package.json").exists() {
-                return Some(p1);
-            }
-            if let Some(grand) = parent.parent() {
-                let p2 = grand.join("ts-verify");
-                if p2.join("package.json").exists() {
-                    return Some(p2);
-                }
+            seeds.push(parent.to_path_buf());
+            let share = parent.join("share").join("damru").join("ts-verify");
+            if has_ts_verify(&share) {
+                return Some(share);
             }
         }
     }
+
+    for seed in seeds {
+        let mut cur = Some(seed.as_path());
+        for _ in 0..6 {
+            let Some(dir) = cur else { break };
+            for rel in ["ts-verify", "damru/ts-verify"] {
+                let candidate = dir.join(rel);
+                if has_ts_verify(&candidate) {
+                    return Some(candidate);
+                }
+            }
+            cur = dir.parent();
+        }
+    }
+
+    for home_var in ["HOME", "USERPROFILE"] {
+        if let Ok(home) = std::env::var(home_var) {
+            let p = PathBuf::from(home).join(".damru").join("ts-verify");
+            if has_ts_verify(&p) {
+                return Some(p);
+            }
+        }
+    }
+
+    for sys_dir in [
+        "/usr/local/share/damru/ts-verify",
+        "/opt/homebrew/share/damru/ts-verify",
+    ] {
+        let p = PathBuf::from(sys_dir);
+        if has_ts_verify(&p) {
+            return Some(p);
+        }
+    }
+
     None
 }
 
 fn run_ts_verify(repo_root: &Path) -> bool {
-    let verify_dir = match find_ts_verify_dir(repo_root) {
-        Some(d) => d,
-        None => {
-            eprintln!("TypeScript verifier directory (ts-verify) not found.");
-            return false;
-        }
-    };
-
-    let cli = verify_dir.join("dist").join("cli.js");
-    if !cli.exists() {
-        println!("Building TypeScript verifier...");
-        let npm = if cfg!(windows) { "npm.cmd" } else { "npm" };
-        let build_status = Command::new(npm)
-            .arg("run")
-            .arg("build")
-            .current_dir(&verify_dir)
-            .status();
-        match build_status {
-            Ok(s) if s.success() => {}
-            _ => {
-                eprintln!(
-                    "TypeScript verifier not built. Run 'npm --prefix {} run build'",
-                    verify_dir.display()
-                );
-                return false;
+    if let Some(verify_dir) = find_ts_verify_dir(repo_root) {
+        let cli = verify_dir.join("dist").join("cli.js");
+        if !cli.exists() {
+            println!("Building TypeScript verifier...");
+            let npm = if cfg!(windows) { "npm.cmd" } else { "npm" };
+            let build_status = Command::new(npm)
+                .arg("run")
+                .arg("build")
+                .current_dir(&verify_dir)
+                .status();
+            match build_status {
+                Ok(s) if s.success() => {}
+                _ => {
+                    eprintln!(
+                        "TypeScript verifier not built. Run 'npm --prefix {} run build'",
+                        verify_dir.display()
+                    );
+                    return false;
+                }
             }
         }
+
+        let node = if cfg!(windows) { "node.exe" } else { "node" };
+        return Command::new(node)
+            .arg(cli)
+            .status()
+            .map(|s| s.success())
+            .unwrap_or(false);
     }
 
-    let node = if cfg!(windows) { "node.exe" } else { "node" };
-    Command::new(node)
-        .arg(cli)
+    let bin = if cfg!(windows) {
+        "flagsmith-verify.cmd"
+    } else {
+        "flagsmith-verify"
+    };
+    if let Ok(status) = Command::new(bin).status() {
+        return status.success();
+    }
+
+    let npx = if cfg!(windows) {
+        "npx.cmd"
+    } else {
+        "npx"
+    };
+    if let Ok(status) = Command::new(npx)
+        .args(["--yes", "@ptejaskr/flagsmith-verify"])
         .status()
-        .map(|s| s.success())
-        .unwrap_or(false)
+    {
+        return status.success();
+    }
+
+    eprintln!(
+        "TypeScript verifier (ts-verify) not found. Place ts-verify next to the binary, in ~/.damru/ts-verify, or set FLAGSMITH_DOCTOR_TS_VERIFY."
+    );
+    false
 }
 
 fn main() -> ExitCode {

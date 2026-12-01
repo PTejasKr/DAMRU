@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "damru/**"
+  workflow_dispatch:
 
 jobs:
   rust:
