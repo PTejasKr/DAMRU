@@ -21,8 +21,10 @@ services:
     environment:
       DATABASE_URL: postgresql://flagsmith:flagsmith_password@postgres:5432/flagsmith
       ALLOW_REGISTRATION_WITHOUT_INVITE: "true"
+      PREVENT_SIGNUP: "false"
+      ENABLE_ADMIN_ACCESS_USER_PASS: "true"
       DJANGO_SECRET_KEY: "damru-local-compose-secret-key"
-      ENV: local
+      ENV: prod
       DJANGO_ALLOWED_HOSTS: "*"
     ports:
       - "8000:8000"

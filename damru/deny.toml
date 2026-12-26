@@ -1,7 +1,10 @@
+version = 2
+
 [graph]
 targets = []
 
 [advisories]
+unmaintained = "workspace"
 yanked = "warn"
 
 [licenses]
