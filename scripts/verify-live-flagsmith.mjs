@@ -153,6 +153,19 @@ async function run() {
   assert.ok(toggled, 'plugin-3 list should include signup_form_variant from real Flagsmith');
   assert.equal(toggled.enabled, false, 'signup_form_variant should be toggled from true to false');
 
+  // Toggle back to true so plugin-1 evaluates the enabled flag from Flagsmith API
+  const pyListBack = execFileSync(pyBin, [
+    pyScript,
+    '--url', BASE_URL,
+    '--env', envKey,
+    '--admin-token', token,
+    '--toggle', 'signup_form_variant',
+    '--json',
+  ], { encoding: 'utf8' });
+  const parsedBack = JSON.parse(pyListBack);
+  const restored = parsedBack.find((f) => (f.feature?.name || f.name) === 'signup_form_variant');
+  assert.equal(restored.enabled, true, 'signup_form_variant should be toggled back to true');
+
   console.log('[4/4] Verifying plugin-1 experiment server against real Flagsmith...');
   const port = 3099;
   const serverProc = spawn(process.execPath, [path.join(ROOT, 'plugin-1', 'server.js')], {
