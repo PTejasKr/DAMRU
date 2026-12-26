@@ -9,10 +9,12 @@
  *   3. plugin-1/server.js (health mode=flagsmith-api, /api/extract, /api/evaluate, /api/doctor/verify)
  */
 
-const assert = require('node:assert/strict');
-const { execFileSync, spawn } = require('node:child_process');
-const path = require('node:path');
+import assert from 'node:assert/strict';
+import { execFileSync, spawn } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const BASE_URL = (process.env.FLAGSMITH_BASE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
 const API_URL = `${BASE_URL}/api/v1`;
