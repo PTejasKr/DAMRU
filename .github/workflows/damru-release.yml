@@ -63,6 +63,6 @@ jobs:
         run: |
           sha256sum flagsmith-doctor-* sbom.cdx.json > SHA256SUMS
           cosign sign-blob --yes --output-signature SHA256SUMS.sig --output-certificate SHA256SUMS.pem SHA256SUMS
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: artifacts/*
