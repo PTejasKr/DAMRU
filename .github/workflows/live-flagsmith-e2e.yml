@@ -32,6 +32,10 @@ jobs:
       - name: Run live Flagsmith E2E suite (ts-verify + plugin-3 + plugin-1)
         run: node scripts/verify-live-flagsmith.mjs
 
+      - name: Dump Flagsmith logs on failure
+        if: failure()
+        run: docker compose -f plugin-3/docker-compose.yml logs --tail=80
+
       - name: Tear down Flagsmith stack
         if: always()
         run: docker compose -f plugin-3/docker-compose.yml down -v

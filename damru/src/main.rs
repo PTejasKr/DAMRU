@@ -184,9 +184,7 @@ fn run_ts_verify(repo_root: &Path) -> bool {
         return status.success();
     }
 
-    eprintln!(
-        "TypeScript verifier (ts-verify) not found. Place ts-verify next to the binary, in ~/.damru/ts-verify, or set FLAGSMITH_DOCTOR_TS_VERIFY."
-    );
+    eprintln!("TypeScript verifier (ts-verify) not found; set FLAGSMITH_DOCTOR_TS_VERIFY.");
     false
 }
 
