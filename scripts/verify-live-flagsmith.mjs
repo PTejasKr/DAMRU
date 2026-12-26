@@ -25,14 +25,14 @@ async function waitForFlagsmith(timeoutMs = 120000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
-      const res = await fetch(`${API_URL}/`, { signal: AbortSignal.timeout(3000) });
+      const res = await fetch(`${BASE_URL}/health`, { signal: AbortSignal.timeout(3000) });
       if (res.ok) return;
     } catch {
       // Retry until ready
     }
     await sleep(2000);
   }
-  throw new Error(`Flagsmith API at ${API_URL}/ did not become ready within ${timeoutMs / 1000}s`);
+  throw new Error(`Flagsmith at ${BASE_URL}/health did not become ready within ${timeoutMs / 1000}s`);
 }
 
 async function apiJson(url, options = {}) {

@@ -79,9 +79,21 @@ export async function verifyFlagsmithEndToEnd(options: VerifyOptions): Promise<V
   let deletedConfirmed = false;
 
   try {
-    const rootCheck = await fetch(`${baseUrl}/`, { signal: AbortSignal.timeout(5000) });
-    if (!rootCheck.ok) {
-      throw new Error(`Flagsmith API health check failed with HTTP ${rootCheck.status}`);
+    const origin = new URL(baseUrl).origin;
+    let healthy = false;
+    for (const healthUrl of [`${origin}/health`, `${baseUrl}/`]) {
+      try {
+        const check = await fetch(healthUrl, { signal: AbortSignal.timeout(5000) });
+        if (check.ok) {
+          healthy = true;
+          break;
+        }
+      } catch {
+        // Try next health endpoint
+      }
+    }
+    if (!healthy) {
+      throw new Error(`Flagsmith API health check failed at ${origin}/health and ${baseUrl}/`);
     }
 
     const adminHeaders = {
