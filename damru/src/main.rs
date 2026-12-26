@@ -130,10 +130,7 @@ fn find_ts_verify_dir(repo_root: &Path) -> Option<PathBuf> {
         }
     }
 
-    for sys_dir in [
-        "/usr/local/share/damru/ts-verify",
-        "/opt/homebrew/share/damru/ts-verify",
-    ] {
+    for sys_dir in ["/usr/local/share/damru/ts-verify", "/opt/homebrew/share/damru/ts-verify"] {
         let p = PathBuf::from(sys_dir);
         if has_ts_verify(&p) {
             return Some(p);
@@ -174,20 +171,12 @@ fn run_ts_verify(repo_root: &Path) -> bool {
             .unwrap_or(false);
     }
 
-    let bin = if cfg!(windows) {
-        "flagsmith-verify.cmd"
-    } else {
-        "flagsmith-verify"
-    };
+    let bin = if cfg!(windows) { "flagsmith-verify.cmd" } else { "flagsmith-verify" };
     if let Ok(status) = Command::new(bin).status() {
         return status.success();
     }
 
-    let npx = if cfg!(windows) {
-        "npx.cmd"
-    } else {
-        "npx"
-    };
+    let npx = if cfg!(windows) { "npx.cmd" } else { "npx" };
     if let Ok(status) = Command::new(npx)
         .args(["--yes", "@ptejaskr/flagsmith-verify"])
         .status()

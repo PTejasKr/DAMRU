@@ -14,7 +14,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
 
       - uses: actions/setup-python@v5
         with:
@@ -23,7 +23,7 @@ jobs:
       - name: Build damru TypeScript verifier
         working-directory: damru/ts-verify
         run: |
-          npm ci
+          npm ci || npm install --no-audit --no-fund
           npm run build
 
       - name: Start self-hosted Flagsmith stack

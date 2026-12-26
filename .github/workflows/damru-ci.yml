@@ -38,10 +38,10 @@ jobs:
           fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
       - name: Dependency audit
-        working-directory: damru
-        run: |
-          cargo install cargo-audit --locked
-          cargo audit
+        uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          cargo_lock: damru/Cargo.lock
       - name: Licence and source policy
         uses: EmbarkStudios/cargo-deny-action@v2
         with:
