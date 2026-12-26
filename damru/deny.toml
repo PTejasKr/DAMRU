@@ -1,6 +1,10 @@
 [graph]
 targets = []
 
+[advisories]
+unmaintained = "none"
+yanked = "warn"
+
 [licenses]
 confidence-threshold = 0.8
 allow = [

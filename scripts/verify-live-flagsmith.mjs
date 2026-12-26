@@ -120,7 +120,18 @@ async function run() {
   await waitForFlagsmith();
 
   console.log('[2/4] Bootstrapping org, project, environment key, and seed flag...');
-  const { token, projectId, envKey } = await bootstrapFlagsmith();
+  let bootstrapped = null;
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      bootstrapped = await bootstrapFlagsmith();
+      break;
+    } catch (err) {
+      if (attempt === 5) throw err;
+      console.log(`      Bootstrap attempt ${attempt} failed (${err.message}); retrying in 3s...`);
+      await sleep(3000);
+    }
+  }
+  const { token, projectId, envKey } = bootstrapped;
   console.log(`      Bootstrapped project=${projectId}`);
 
   console.log('[3/4] Running damru/ts-verify F6 end-to-end check against real Flagsmith...');
