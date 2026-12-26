@@ -2,7 +2,6 @@
 targets = []
 
 [advisories]
-unmaintained = "none"
 yanked = "warn"
 
 [licenses]

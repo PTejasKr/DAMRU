@@ -22,7 +22,7 @@ services:
       DATABASE_URL: postgresql://flagsmith:flagsmith_password@postgres:5432/flagsmith
       ALLOW_REGISTRATION_WITHOUT_INVITE: "true"
       DJANGO_SECRET_KEY: "damru-local-compose-secret-key"
-      ENV: prod
+      ENV: local
       DJANGO_ALLOWED_HOSTS: "*"
     ports:
       - "8000:8000"
