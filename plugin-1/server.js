@@ -1557,7 +1557,7 @@ function renderDocPage(slug) {
   <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
   <style>
     :root {
       --pink: #ffced8;
@@ -1571,7 +1571,7 @@ function renderDocPage(slug) {
       --ink-light: #fff4de;
       --muted-dark: rgba(255, 244, 222, 0.72);
       --muted-light: rgba(20, 17, 18, 0.72);
-      --display: 'UnifrakturCook', Georgia, serif;
+      --display: 'UnifrakturCook', 'UnifrakturMaguntia', Georgia, serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1617,10 +1617,10 @@ function renderDocPage(slug) {
     .floating-nav-wrap.open .nav-dropdown { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
     .dropdown-links { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
     .dropdown-links a {
-      font-family: var(--sans); font-size: clamp(22px, 3vw, 30px); font-weight: 500;
+      display: block; font-family: var(--display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; line-height: 1.15;
       text-decoration: none; color: var(--ink-dark); padding: 4px 0; transition: transform 0.25s ease, color 0.2s ease;
     }
-    .dropdown-links a:hover { transform: translateX(8px); color: var(--red); }
+    .dropdown-links a:hover, .dropdown-links a.active { transform: translateX(8px); color: var(--red); }
 
     /* Hero Band */
     .doc-hero {
@@ -1713,8 +1713,8 @@ function renderDocPage(slug) {
   <div class="floating-nav-wrap" id="floatingNavWrap">
     <nav class="floating-nav">
       <a href="/" class="nav-brand">Damru</a>
-      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="navDropdown" onclick="document.getElementById('floatingNavWrap').classList.toggle('open')">
-        <span>MENU</span>
+      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="navDropdown" onclick="toggleDocMenu()">
+        <span id="menuLabel">MENU</span>
         <span class="menu-bars"><span></span><span></span></span>
       </button>
       <a href="https://github.com/PTejasKr/DAMRU" target="_blank" rel="noopener noreferrer" class="nav-github-link" aria-label="GitHub Repository">
@@ -1723,11 +1723,11 @@ function renderDocPage(slug) {
     </nav>
     <div class="nav-dropdown" id="navDropdown">
       <div class="dropdown-links">
-        <a href="/">Overview</a>
-        <a href="/workflow">Workflow</a>
-        <a href="/experiment">Experiment</a>
-        <a href="/modules">Modules</a>
-        <a href="/security">Security</a>
+        <a href="/" onclick="closeDocMenu()">Overview</a>
+        <a href="/workflow" class="${slug === 'workflow' ? 'active' : ''}" onclick="closeDocMenu()">Workflow</a>
+        <a href="/experiment" class="${slug === 'experiment' ? 'active' : ''}" onclick="closeDocMenu()">Experiment</a>
+        <a href="/modules" class="${slug === 'modules' ? 'active' : ''}" onclick="closeDocMenu()">Modules</a>
+        <a href="/security" class="${slug === 'security' ? 'active' : ''}" onclick="closeDocMenu()">Security</a>
       </div>
     </div>
   </div>
@@ -1760,6 +1760,25 @@ function renderDocPage(slug) {
       </div>
     </div>
   </footer>
+  <script>
+    const docNavWrap = document.getElementById('floatingNavWrap');
+    const docMenuBtn = document.getElementById('menuToggleBtn');
+    const docMenuLabel = document.getElementById('menuLabel');
+    function toggleDocMenu() {
+      const isOpen = docNavWrap.classList.toggle('open');
+      docMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      docMenuLabel.textContent = isOpen ? 'CLOSE' : 'MENU';
+    }
+    function closeDocMenu() {
+      docNavWrap.classList.remove('open');
+      docMenuBtn.setAttribute('aria-expanded', 'false');
+      docMenuLabel.textContent = 'MENU';
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDocMenu(); });
+    document.addEventListener('click', (e) => {
+      if (docNavWrap.classList.contains('open') && !docNavWrap.contains(e.target)) closeDocMenu();
+    });
+  </script>
 </body>
 </html>`;
 }
